@@ -2,6 +2,10 @@
 
 Completed changes are recorded here; unfinished work stays in [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-15 — The site's chat runs chatkit 0.44
+
+- `@bitbaum/chatkit` goes from 0.22 to 0.44 (`^0.44.0`), and `site/dist/chat.js` is rebuilt from it. The chat on the home page, every project page and `/hire/` gets the package's later fixes, among them the microphone and Improve respecting a box's length limit (0.28.1) and the box keeping one shape inside the site's own styles (0.39.1, 0.40.1). The changelog from 0.22 to 0.44 lists nothing that breaks for this site, and its code did not change. There is no other box on the site where a person writes prose: the remaining fields are the email field for a person's reply and two search boxes.
+
 ## 2026-11-12 — What two adversarial reviews found
 
 The two changes below were read again by reviewers told to break them. Ten findings held; a scan of every page at twice the text size, added to settle two of them, found more of the same kind. The fixes were then reviewed the same way before they were opened for merge, and that review found nine more that held, all made by the fixes themselves: six in what a visitor sees and three in the new checks. All are fixed here, and each now has a check.
