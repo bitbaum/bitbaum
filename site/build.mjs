@@ -468,7 +468,7 @@ function shell({ title, description, path, body, nav, script, image }) {
   // renders is part of the page: a venture shows its own screenshot, every
   // other page the studio card (site/og.mjs).
   const ogImage = `${SITE}${image ?? "/og/studio.png"}`;
-  // The header carries four destinations and one action; everything else is
+  // The header carries five destinations and one action; everything else is
   // in the menu (phones) and the footer. Solon's pattern, which reads well:
   // six links wrapped onto two rows made the phone header 164px tall.
   // Three destinations and one action, as on Solon. A visitor comes to get
@@ -478,6 +478,7 @@ function shell({ title, description, path, body, nav, script, image }) {
   const items = [
     ["/work/", "Work"],
     ["/builders/", "Builders"],
+    ["/academy/", "Academy"],
     ["/packages/", "Packages"],
     [HIRE, "Studio"],
   ];
@@ -506,9 +507,9 @@ function shell({ title, description, path, body, nav, script, image }) {
   // One map of the site, rendered twice: as the phone menu and as the footer.
   // Two hand-kept lists drift; this cannot.
   const sections = [
-    // The first group opens with the header's own four, in the header's order,
+    // The first group opens with the header's own five, in the header's order,
     // so the phone menu and the desk header are one list.
-    ["Explore", [["/work/", "Work"], ["/builders/", "Builders"], ["/packages/", "Packages"], ["/map/", "The map"], ["/studio/", "About bitbaum"], ["/roadmap/", "Roadmap"], ["/changelog/", "Changelog"], [ARTICLES, "Writing ↗"]]],
+    ["Explore", [["/work/", "Work"], ["/builders/", "Builders"], ["/academy/", "Academy"], ["/packages/", "Packages"], ["/map/", "The map"], ["/studio/", "About bitbaum"], ["/roadmap/", "Roadmap"], ["/changelog/", "Changelog"], [ARTICLES, "Writing ↗"]]],
     ["Builders", [["/builders/#join", "Become a builder"], ["/builders/#builders", "Find a builder"], ["/academy/", "Systems design course"], ["/portal/", "Open your application or request"], [BUILDER_SIGN_IN, "Builder sign-in ↗"], [GITHUB, "GitHub ↗"], [CONTRIBUTING, "Contributing ↗"]]],
     ["The studio", [[HIRE, "Hire the studio"], [`${HIRE}#waitlist`, "Join the waitlist"], [LOKI_START, "Build it yourself (free Loki) ↗"]]],
   ];
