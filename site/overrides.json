@@ -281,13 +281,23 @@
         "AI agents"
       ],
       "order": 13,
-      "shot": false,
       "story": "Give it a link, a PDF or pasted text and it shows who speaks, what each of them claims and which passages the argument rests on. Or write your own piece there and let the evidence check it.",
       "identity": {
         "problem": "An article mixes reporting, quotation and argument. Who is speaking, which figures have a source and which step the conclusion rests on are hard to see from the text alone.",
         "solution": "Two model passes and one check in code: an inventory of the voices, claims and figures, then an assessment against a published catalogue of writing techniques. Every passage the model cites is searched for in the text and dropped if it is not there. It never applies political labels in its own voice, and it says plainly that a model's reading is not a fact-check.",
         "vision": "One page per article to read it, ask about it, check it and answer it, including pieces people write on BiasLens themselves."
       }
+    },
+    "kivvi": {
+      "name": "Kivvi",
+      "what": "An ERP for goods with a second life",
+      "stage": "development",
+      "tags": [
+        "Circular economy",
+        "Local business"
+      ],
+      "order": 4,
+      "story": "For second-hand shops, IT refurbishers, repair caf\u00e9s and vintage shops: every item tracked on its own, with its condition, repairs and cost from intake to sale, and Swiss QR invoices and donation receipts from the same record. Mobile intake and stock management are still being built."
     }
   },
   "extras": [],
@@ -544,7 +554,8 @@
             "retires": "Usable things ending up as waste, or lost for good.",
             "ventures": [
               "evig",
-              "sbb-fundbuero"
+              "sbb-fundbuero",
+              "kivvi"
             ]
           },
           {

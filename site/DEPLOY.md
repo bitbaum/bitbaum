@@ -7,7 +7,8 @@ page per venture, a packages page and a studio page — static HTML in `site/dis
 pages carry their content; a few parts ask at run time: the chat and the
 intake (Loki), the builder directory and the portal (Loki), the feedback
 widget (Loki), and the painted sky, which looks up the weather for the
-visitor's time-zone city once per visit (open-meteo.com, `site/sky.mjs`). The package catalogue's optional browser enhancement uses `listkit`
+visitor's time-zone city once per visit (open-meteo.com, `site/sky.mjs`). The work and package catalogues' optional browser enhancement uses
+`@bitbaum/searchkit` for what a typed word finds and `listkit`
 for search, category/adoption facets, sorting, and shareable URL state; its
 cards remain present without JavaScript. Caddy serves `/opt/bitbaum/app` on
 the box with clean directory URLs.
