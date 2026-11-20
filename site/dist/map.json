@@ -202,6 +202,28 @@
       }
     },
     {
+      "slug": "kivvi",
+      "name": "kivvi",
+      "what": "The ERP that knows things have a history.",
+      "stack": null,
+      "layer": "product",
+      "status": "live",
+      "owner": "bitbaum",
+      "since": null,
+      "urls": {
+        "live": "https://kivvi.orangecat.ch",
+        "repo": "https://github.com/bitbaum/kivvi",
+        "orangecat": null,
+        "solon": null
+      },
+      "identity": {
+        "problem": "Generic ERPs do not fit the needs of secondhand businesses, leading to operational drag and limiting their ability to scale their impact.",
+        "solution": "Kivvi provides a native ERP system for secondhand businesses, handling intake, condition grading, repair workflows, and impact tracking, with a focus on automation and compliance with Swiss law and regulations.",
+        "mission": "Kivvi exists to solve the problem of generic ERPs not fitting the needs of secondhand businesses, providing a system that understands the unique workflows of these businesses.",
+        "vision": "To become the operating system for the circular economy, enabling businesses to scale their impact."
+      }
+    },
+    {
       "slug": "petvity",
       "name": "petvity",
       "what": "Global pet care platform — owners manage multi-species pet profiles, track physical and emotional health KPIs, connect with vets and sitters, access a marketplace, and list pets for adoption.",

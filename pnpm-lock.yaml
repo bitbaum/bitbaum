@@ -17,6 +17,9 @@ importers:
       '@bitbaum/design-tokens':
         specifier: 1.7.1
         version: 1.7.1
+      '@bitbaum/searchkit':
+        specifier: ^0.2.3
+        version: 0.2.3(react@19.3.0)
       listkit:
         specifier: npm:@bitbaum/listkit@^0.2.2
         version: '@bitbaum/listkit@0.2.2'
@@ -67,6 +70,14 @@ packages:
   '@bitbaum/listkit@0.2.2':
     resolution: {integrity: sha512-MS7SpPodTaxXYccXW565M3sIYaDCHSpWFlJB77FdkE/fM7uktxn0u25p0BSWC97i4U6uCqPedYVt1xV34sGXnQ==}
     engines: {node: '>=20'}
+
+  '@bitbaum/searchkit@0.2.3':
+    resolution: {integrity: sha512-eUN4f2kxn53Z0gz2f94NVcc+mt+taKnpmUr49tCLULKfx+Z/BYfc/tljOD+MUQIC4n/HMxEicey5GjhGOl5fvw==}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@bitbaum/threadkit@0.1.2':
     resolution: {integrity: sha512-DzM0A/xlOfJStLpoiqleJUEbLSatxAUpUXihvgz5U+ZABLnQ7nCdMT32dz0C6nyKXEXfrnnEakbsChluTFXwSA==}
@@ -349,6 +360,10 @@ snapshots:
   '@bitbaum/design-tokens@1.7.1': {}
 
   '@bitbaum/listkit@0.2.2': {}
+
+  '@bitbaum/searchkit@0.2.3(react@19.3.0)':
+    optionalDependencies:
+      react: 19.3.0
 
   '@bitbaum/threadkit@0.1.2': {}
 
