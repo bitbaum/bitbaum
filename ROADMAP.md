@@ -81,7 +81,7 @@ Develop a studio-owned course through one transferable practical module and revi
 - [ ] Calibrate the rubric with a real candidate and reviewer before expanding the course
 
 ### Operate builder qualification and assignment
-Application, course completion, studio approval and availability are separate states with useful next actions.
+Application, optional course credential, studio approval and availability are separate states with useful next actions. Course participation is not required for review or approval.
 - [x] Add private application/qualification records with review reasons
 - [x] Give reviewers course-evidence review and explicit approve/decline/request-information actions
 - [x] Publish only approved, consenting builder profiles and maintain real availability
