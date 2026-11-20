@@ -126,6 +126,9 @@ const PRIVATE_SCRIPT = '<script type="module" src="/private.js"></script>';
 // The one place "build it yourself" leads: Loki's free brief. Every door on
 // the site uses this, so the free tool is never three different addresses.
 const LOKI_START = "https://loki.orangecat.ch/commission";
+// Where an approved builder who connected an account opens their application
+// without the private link. It is Loki's page: accounts live there, not here.
+const BUILDER_SIGN_IN = "https://loki.orangecat.ch/studio/partner";
 
 const ARTICLES = "https://orangecat.ch/articles";
 
@@ -429,12 +432,16 @@ export function ventures(map, cfg, origin, packages, live = {}) {
 // Pages that are one person's: the owner's private projects and a portal that
 // opens a private request. They work by link; a search engine has no reason
 // to list them, and the sitemap used to hand them over.
-const UNLISTED = ["/private/", "/portal/", "/partners/"];
+const UNLISTED = ["/private/", "/portal/", "/partners/", "/404.html"];
 const DOORS_ON = ["/work/", "/builders/", "/studio/", "/academy/", "/packages/", "/map/", "/roadmap/", "/changelog/"];
+// The builders page and the course are read by builders: their next step is
+// the application, not "Start a project".
+const BUILDER_PAGES = ["/builders/", "/academy/"];
 function doors(path) {
   const here = (p) => (p === path ? "" : p);
+  const first = BUILDER_PAGES.includes(path) ? ["/builders/#join", "Apply as a builder", true] : ["/#start", "Start a project", true];
   const items = [
-    ["/#start", "Start a project", true],
+    first,
     [here("/work/") && "/work/", "See the work", false],
     ["/#ask", "Ask the Cat or Loki", false],
   ].filter(([h]) => h);
@@ -442,7 +449,13 @@ function doors(path) {
 }
 
 function shell({ title, description, path, body, nav, script, image }) {
-  if (DOORS_ON.includes(path) && !body.includes('aria-label="Where next"')) body = body.replace(/\s*<\/main>\s*$/, `\n${doors(path)}  </main>`);
+  // The doors go in before the page's closing </main>, wherever that is: a
+  // page that ends with a script after it (/packages/) used to lose them.
+  if (DOORS_ON.includes(path) && !body.includes('aria-label="Where next"')) {
+    const end = body.lastIndexOf("</main>");
+    if (end < 0) throw new Error(`${path} has no </main> to put its doors before`);
+    body = `${body.slice(0, end).replace(/\s*$/, "")}\n${doors(path)}  ${body.slice(end)}`;
+  }
   // Guests get a stage of their own after the opening section. Text can grow,
   // fonts can enlarge, and a phone can rotate without a creature sitting on it.
   if (path !== "/") {
@@ -462,10 +475,13 @@ function shell({ title, description, path, body, nav, script, image }) {
   // six links wrapped onto two rows made the phone header 164px tall.
   // Three destinations and one action, as on Solon. A visitor comes to get
   // something built; "Start a project" is where every path begins.
+  // One word per destination, and the same word in the header, the menu and
+  // the footer: "Studio" is where the studio is hired, "About" is what it is.
   const items = [
-    ["/work/", "The work"],
+    ["/work/", "Work"],
     ["/builders/", "Builders"],
-    ["/hire/", "Studio"],
+    ["/packages/", "Packages"],
+    [HIRE, "Studio"],
   ];
   const cur = (href) => (nav === href ? ' aria-current="page"' : "");
   const themeSwitch = `<div class="theme" role="group" aria-label="Colour theme">
@@ -492,9 +508,11 @@ function shell({ title, description, path, body, nav, script, image }) {
   // One map of the site, rendered twice: as the phone menu and as the footer.
   // Two hand-kept lists drift; this cannot.
   const sections = [
-    ["Explore", [["/work/", "The work"], ["/map/", "The map"], ["/builders/", "Builders"], ["/studio/", "About bitbaum"], ["/roadmap/", "Roadmap"], ["/changelog/", "Changelog"], [ARTICLES, "Writing ↗"]]],
-    ["Build with us", [["/builders/#join", "Become a builder"], ["/academy/", "Systems design pilot"], ["/portal/", "Open your portal"], ["/packages/", "Packages (for developers)"], [GITHUB, "GitHub ↗"], [CONTRIBUTING, "Contributing ↗"]]],
-    ["The studio", [[HIRE, "Engagements and rates"], [`${HIRE}#waitlist`, "Join the waitlist"], [LOKI_START, "Build it yourself (free Loki)"]]],
+    // The first group opens with the header's own four, in the header's order,
+    // so the phone menu and the desk header are one list.
+    ["Explore", [["/work/", "Work"], ["/builders/", "Builders"], ["/packages/", "Packages"], ["/map/", "The map"], ["/studio/", "About bitbaum"], ["/roadmap/", "Roadmap"], ["/changelog/", "Changelog"], [ARTICLES, "Writing ↗"]]],
+    ["Builders", [["/builders/#join", "Become a builder"], ["/builders/#builders", "Find a builder"], ["/academy/", "Systems design course"], ["/portal/", "Open your application or request"], [BUILDER_SIGN_IN, "Builder sign-in ↗"], [GITHUB, "GitHub ↗"], [CONTRIBUTING, "Contributing ↗"]]],
+    ["The studio", [[HIRE, "Hire the studio"], [`${HIRE}#waitlist`, "Join the waitlist"], [LOKI_START, "Build it yourself (free Loki) ↗"]]],
   ];
   const sectionLinks = (links) =>
     links.map(([href, t]) => `<a href="${esc(href)}"${cur(href)}${href.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)}</a>`).join("\n          ");
@@ -561,8 +579,10 @@ addEventListener("error", function (e) {
   })();
 <\/script>
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+<noscript><style>.menu-btn[data-menu-toggle] { display: none; }</style></noscript>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -575,24 +595,25 @@ ${SKY_LIFE}
       <nav class="top-links" aria-label="Site">
 ${items.map(([href, t]) => `        <a href="${href}"${cur(href)}>${t}</a>`).join("\n")}
       </nav>
-      <a class="btn primary top-cta" href="/#start">Start a project ${ARROW}</a>
+      <a class="btn-frame top-cta" href="${path === HIRE ? "#waitlist" : "/#start"}">Start a project ${ARROW}</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <noscript><a class="menu-btn menu-fallback" href="#site-map" aria-label="Menu: the site map at the foot of the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></noscript>
     </div>
   </header>
 ${body}
-  <footer>
+  <footer id="site-map">
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="mark" href="/">${MARK}bitbaum</a>
-          <p>AI-native products on infrastructure that is open by construction. Built in Zürich.</p>
+          <p>A studio in Zürich, and a place for builders who work with agents. Agents do the typing; a person owns the judgement.</p>
           ${themeSwitch}
           ${weatherSwitch}
         </div>
 ${sections.map(([title, links]) => `        <nav aria-label="${esc(title)}">
-          <h2 class="label">${esc(title)}</h2>
+          <p class="label">${esc(title)}</p>
           ${sectionLinks(links)}
         </nav>`).join("\n")}
       </div>
@@ -603,10 +624,10 @@ ${sections.map(([title, links]) => `        <nav aria-label="${esc(title)}">
     <div class="wrap">
       <div class="menu-actions">
         <a class="btn primary" href="/#start">Start a project ${ARROW}</a>
-        <a class="btn secondary" href="/#ask">Ask anything ${ARROW}</a>
+        <a class="btn secondary" href="/builders/">Become a builder</a>
       </div>
 ${sections.map(([title, links]) => `      <nav aria-label="${esc(title)}">
-        <h2 class="label">${esc(title)}</h2>
+        <p class="label">${esc(title)}</p>
         ${sectionLinks(links)}
       </nav>`).join("\n")}
       <div class="menu-theme"><span class="label">Theme and weather</span>${themeSwitch}${weatherSwitch}</div>
@@ -675,7 +696,7 @@ ${stages.map(([, st]) => `                  <div><dt>${esc(st.plural)}</dt><dd>$
 ${all.map((v) => card(v, { filterable: true })).join("\n")}
           </div>
           <p class="empty" id="work-empty" hidden>Nothing at that intersection yet. <button type="button" class="linkish" data-clear>Clear the filter</button> to see everything.</p>
-          <p class="private-door"><a class="textlink" href="/private/">Client work not yet public — for the studio owner ${ARROW}</a></p>
+          <p class="private-door"><a class="textlink" href="/private/">Work that is not public yet — for the studio owner ${ARROW}</a></p>
         </div>
       </div>
     </section>`;
@@ -694,7 +715,16 @@ const CHAT_SCRIPT = `  <script>
       function load() {
         if (done) return; done = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/chatkit.css"; document.head.appendChild(l);
-        var s = document.createElement("script"); s.type = "module"; s.src = "/chat.js"; document.body.appendChild(s);
+        var s = document.createElement("script"); s.type = "module"; s.src = "/chat.js";
+        // The box's own words say "needs JavaScript". When JavaScript is on and
+        // the script did not arrive, say that instead, with a way to try again.
+        s.onerror = function () {
+          document.querySelectorAll("[data-chat],[data-intake]").forEach(function (m) {
+            m.innerHTML = '<p class="caption">This box did not load. <button type="button" class="linkish" data-chat-retry>Try again</button></p>';
+            m.querySelector("[data-chat-retry]").addEventListener("click", function () { location.reload(); });
+          });
+        };
+        document.body.appendChild(s);
       }
       var el = document.querySelector("[data-chat],[data-intake]");
       if (el && "IntersectionObserver" in window) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "1200px 0px" }).observe(el);
@@ -823,9 +853,11 @@ export function homePage(all, packages, cfg, origin, readings, hire) {
     },
     {
       n: "02", key: "builder", title: "Hire a builder",
-      price: "Their own quote", when: "Applications open · none approved yet", open: false,
-      body: "Independent builders the studio approved on their work. You hire and pay them directly; the first will be listed here once approved.",
-      cta: "Meet the builders", href: "/builders/",
+      // The card speaks to someone hiring. "Applications open" was a line for
+      // builders, and "Meet the builders" led to an empty list.
+      price: "Their own quote", when: "None listed yet", open: false,
+      body: "Independent builders, approved by the studio on work they have shipped. You hire and pay them directly; the studio takes no cut. The first profiles appear once approved.",
+      cta: "How builders are approved", href: "/builders/",
     },
     {
       n: "03", key: "studio", title: "The bitbaum studio",
@@ -855,11 +887,13 @@ ${glassHero({
     // The rabbit only leads somewhere worth landing: the pages every visitor
     // should see, and the projects that are live and shown with a screenshot.
     burrowTo: ["/work/", "/studio/", "/builders/", ...all.filter((v) => ["product", "pilot"].includes(v.stage) && v.shot).map((v) => `/${v.slug}/`)],
-    kicker: "AI-native execution studio &middot; Zürich",
+    // Two readers, two doors, on the first screen: someone with a project,
+    // and someone who builds. The work itself is one line down and in the nav.
+    kicker: "Builders in the loop &middot; Zürich",
     lines: ["One trunk.", "Many products."],
-    lede: "We take products from idea to a running service — and give you the same system, so you can build your own.",
+    lede: "A studio, and a place for builders who work with agents. Build yours with the studio's own system, join as an independent builder, or put your project on the waitlist.",
     actions: `            <a class="btn-frame-accent" href="#start">Start a project ${ARROW}</a>
-            <a class="btn-frame" href="/work/">See the work</a>`,
+            <a class="btn-frame" href="/builders/">Become a builder</a>`,
   })}
 
     <section class="section paths-section" id="start">
@@ -897,40 +931,74 @@ ${tools}
       </div>
     </section>
 
-${askSection}
-
-    <section class="dev-band" id="join">
+    <section class="section join-section" id="join">
       <div class="wrap">
-        <p><span class="label">Open source</span> The MIT packages behind these products, like ${pkgLine}, are yours to use. <a class="textlink" href="/packages/">Explore packages ${ARROW}</a></p>
+        <div class="home-section-head">
+          <div><span class="kicker quiet">For builders</span><h2 class="headline-caps section-title">Build here, under your own name.</h2></div>
+          <a class="textlink" href="/builders/">How it works ${ARROW}</a>
+        </div>
+        <ol class="steps">
+          <li><span class="path-n">01</span><span class="step-title">Your customer, your price</span><p>An approved builder is hired and paid by the customer directly. You agree the scope and the price; the studio takes no cut.</p></li>
+          <li><span class="path-n">02</span><span class="step-title">The studio's own parts</span><p>Loki directs the agents, and ${pkgCount} open packages cover what a product needs first: sign-in, chat, search, mail and design. A project starts from parts that already run.</p></li>
+          <li><span class="path-n">03</span><span class="step-title">Approved on your work</span><p>Show something you built. A person at the studio reads it and answers in your private application. No exam; the course is optional.</p></li>
+        </ol>
+        <div class="bleed-actions quiet-actions"><a class="btn primary" href="/builders/#join">Become a builder ${ARROW}</a><a class="btn secondary" href="/packages/">Explore the packages</a></div>
+        <p class="caption join-open"><span class="label">Open source</span> The MIT packages behind these products, like ${pkgLine}, are yours to use.</p>
       </div>
     </section>
+
+${askSection}
+
   </main>`;
   return shell({
     title: "bitbaum — one trunk, many products",
-    description: "An AI-native execution studio in Zürich: products taken from idea to a running service on shared open packages, and Loki, the same system, for anyone who wants to build their own.",
+    description: "A studio in Zürich, and a place for builders who work with agents. Agents do the typing and a person owns the judgement: build with Loki, join as an independent builder, or join the studio's waitlist.",
     path: "/", body, nav: "/", script: CHAT_SCRIPT,
   });
 }
 
 // ── builders ────────────────────────────────────────────────────────────────
-export function buildersPage() {
+export function buildersPage(packages = {}) {
+  const pkgCount = (packages.packages ?? []).length;
+  // What a builder gets, in the order they would ask. Every line is something
+  // the portal and the directory already do; nothing here promises work.
+  const gets = [
+    ["Your own name", "You work under your own name, agree your own scope and price, and are paid by the customer directly. Applying costs nothing, and the studio takes no cut."],
+    ["The studio's system", `Loki directs the agents, and ${pkgCount} open packages cover sign-in, chat, search, mail and design, so a project starts from parts that already run. <a href="/packages/">The packages</a>`],
+    ["A profile people can check", "Once approved you propose a profile: your name, what you build, a link to your work, your rate, and whether you are available. The studio reviews it, and it is listed here only with your consent and while you are available."],
+    ["Briefs with a scope", "A brief the studio assigns to you arrives in your private application with its scope. You deliver previews there, and the customer accepts an exact version."],
+  ].map(([h, t]) => `          <div class="depth-block"><span class="label">${h}</span><p>${t}</p></div>`).join("\n");
   const body = `  <main id="main">
 ${fullBleed({ scene: "mycelium", cast: "partners", under: true, strong: true, body: `        <div class="bleed-copy rise">
           <span class="kicker">Builders</span><h1 class="headline-caps">Build here.</h1>
           <p class="bleed-lede">Builders in the loop: agents do the typing, and an independent builder the studio approved on their work owns the judgement. Work under your own name and agree your own scope and price.</p>
           <div class="bleed-actions"><a class="btn-frame-accent" href="#join">Become a builder ${ARROW}</a><a class="btn-frame" href="#builders">Find a builder</a></div>
+          <p class="bleed-note">Already applied? <a href="/portal/">Open your application</a> &middot; <a href="${esc(BUILDER_SIGN_IN)}" rel="noopener">Builder sign-in</a></p>
         </div>` })}
+    <section class="section" id="why"><div class="wrap">
+      <span class="kicker quiet">What you get</span><h2 class="headline-caps section-title">Your name. The studio's parts.</h2>
+      <div class="depth-blocks pairs">
+${gets}
+      </div>
+      <p class="caption">No builder is listed yet and nobody is promised work: the first applications are being reviewed. Loki, OrangeCat and Solon are tools you may use, never a condition.</p>
+    </div></section>
+    <section class="section" id="how"><div class="wrap"><span class="kicker quiet">How approval works</span><h2 class="headline-caps section-title">Show your work. A person decides.</h2>
+      <ol class="steps"><li><span class="path-n">01</span><span class="step-title">Show what you have built</span><p>Say who you are and link the work: a live product, a repository, a site you made for someone. For an experienced builder that is the whole application.</p></li><li><span class="path-n">02</span><span class="step-title">The studio decides</span><p>A person reads your work and answers in your private application, and by email if you give an address. No exam is required.</p></li><li><span class="path-n">03</span><span class="step-title">The course, if you want it</span><p>The <a href="/academy/">systems design course</a> ends in a capstone exam reviewed against a published rubric. Pass it and your profile shows the credential. Take it to learn, to prove it, or not at all.</p></li></ol>
+    </div></section>
+    <section class="section" id="join"><div class="wrap portal-layout"><div><span class="kicker quiet">Become a builder</span><h2 class="headline-caps section-title">Show what you build.</h2><p class="lede">Write it or say it: who you are, what you build, where the studio can see your work. No account and no course needed.</p>
+      <ol class="next-steps" aria-label="What happens next">
+        <li><strong>Now</strong> One message opens your private application. Its link appears here, and goes to your email if you give one.</li>
+        <li><strong>Then</strong> A person at the studio reads your work and answers in the application.</li>
+        <li><strong>Approved</strong> You propose your profile and set your availability; the studio reviews it before it is listed. You can connect an account so a lost link is never a lost profile.</li>
+      </ol>
+      <p><a class="textlink" href="/academy/">The optional course and its exam</a></p></div>${intakeMount({ purpose: "partner", prompt: "Hello. Who are you, what do you build, and where can the studio see your work? Write it or say it — one message opens your private application. Loki may ask a question or two; a person at the studio reads it and answers there." })}</div></section>
     <section class="section" id="builders"><div class="wrap">
       <span class="kicker quiet">Available builders</span><h2 class="headline-caps section-title">Hire a builder.</h2>
       <div class="portal-grid" data-partner-directory data-api-origin="${esc(LOKI_FEEDBACK.origin)}"><noscript><p>The directory needs JavaScript to check current availability. <a href="${HIRE}#waitlist">Send the studio a brief</a> or <a href="${LOKI_START}">use free Loki</a>.</p></noscript></div>
       <p class="caption">Builders are independent. Customers contract with and pay the builder directly. The studio takes no cut. Loki, OrangeCat and Solon are optional tools.</p>
     </div></section>
-    <section class="section" id="how"><div class="wrap"><span class="kicker quiet">How approval works</span><h2 class="headline-caps section-title">Show your work. A person decides.</h2>
-      <ol class="steps"><li><span class="path-n">01</span><span class="step-title">Show what you have built</span><p>Say who you are and link the work: a live product, a repository, a site you made for someone. For an experienced builder that is the whole application.</p></li><li><span class="path-n">02</span><span class="step-title">The studio decides</span><p>A person reads your work and answers in your private application, and by email if you give an address. No exam is required.</p></li><li><span class="path-n">03</span><span class="step-title">The course, if you want it</span><p>The <a href="/academy/">systems design course</a> ends in a capstone exam reviewed against a published rubric. Pass it and your profile shows the credential. Take it to learn, to prove it, or not at all.</p></li></ol>
-    </div></section>
-    <section class="section" id="join"><div class="wrap portal-layout"><div><span class="kicker quiet">Become a builder</span><h2 class="headline-caps section-title">Show what you build.</h2><p class="lede">Write it or say it — who you are, what you build, where the studio can see your work. One message opens a private application where the studio answers and, later, assigned briefs live. No account and no course needed.</p><p><a class="textlink" href="/academy/">The optional course and its exam</a></p></div>${intakeMount({ purpose: "partner", prompt: "Hello. Who are you, what do you build, and where can the studio see your work? Write it or say it — one message opens your private application, and a person at the studio answers it there." })}</div></section>
   </main>`;
-  return shell({ title: "Builders — bitbaum", description: "Hire an approved independent builder, or apply with the work you have built.", path: "/builders/", body, nav: "/builders/", script: CHAT_SCRIPT + PORTAL_SCRIPT });
+  return shell({ title: "Builders — bitbaum", description: "Build here under your own name: how the studio approves independent builders, what an approved builder gets, and the directory of builders to hire.", path: "/builders/", body, nav: "/builders/", script: CHAT_SCRIPT + PORTAL_SCRIPT });
 }
 
 // A page that moved. The box serves files, not redirects, so the old address
@@ -960,12 +1028,19 @@ export function portalPage() {
   return shell({ title: "Your project portal — bitbaum", description: "Follow your private Bitbaum brief, builder application and preview review.", path: "/portal/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Your private request</span><h1 class="headline-caps section-title">Project portal.</h1><div data-studio-portal data-api-origin="${esc(LOKI_FEEDBACK.origin)}" data-course="${esc(JSON.stringify(COURSE))}"><p>Opening your request…</p><noscript><p>The private portal needs JavaScript. Keep the complete link from your receipt and open it in a browser with JavaScript enabled.</p></noscript></div></div></section></main>`, script: PORTAL_SCRIPT });
 }
 export function privatePage() {
-  return shell({ title: "Private projects — bitbaum", description: "Client work, visible to the studio owner only.", path: "/private/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Client work</span><h1 class="headline-caps section-title">Private projects.</h1><p class="lede">Work built for clients who have not agreed to be shown in public. Only the studio owner sees it here, signed in to Loki; each client sees only their own preview, through its own link.</p><div data-private data-api-origin="${esc(LOKI_FEEDBACK.origin)}"><noscript><p>Private projects need JavaScript and a Loki sign-in.</p></noscript></div></div></section></main>`, script: PRIVATE_SCRIPT });
+  return shell({ title: "Private projects — bitbaum", description: "Work that is not public yet, visible to the studio owner only.", path: "/private/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Not public yet</span><h1 class="headline-caps section-title">Private projects.</h1><p class="lede">Work built for people who have not agreed to be shown in public. Only the studio owner sees it here, signed in to Loki; each of them sees only their own preview, through its own link.</p><div data-private data-api-origin="${esc(LOKI_FEEDBACK.origin)}"><noscript><p>Private projects need JavaScript and a Loki sign-in.</p></noscript></div></div></section></main>`, script: PRIVATE_SCRIPT });
+}
+
+// What a wrong address shows. The box used to answer it with an empty page:
+// no header, no way on. This file is that answer once Caddy is told to serve
+// it for a missing path (site/DEPLOY.md, "Caddy on the box").
+export function notFoundPage() {
+  return shell({ title: "Nothing at this address — bitbaum", description: "This page moved or never existed.", path: "/404.html", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Not found</span><h1 class="headline-caps section-title">Nothing at this address.</h1><p class="lede">The page moved or never existed. Everything the site has is one step from here.</p><div class="bleed-actions quiet-actions"><a class="btn primary" href="/work/">See the work ${ARROW}</a><a class="btn secondary" href="/builders/">Builders</a><a class="btn secondary" href="/packages/">Packages</a><a class="btn secondary" href="${HIRE}">Hire the studio</a></div><p class="caption">Looking for a private request? <a class="textlink" href="/portal/">Open your portal</a>.</p></div></section></main>` });
 }
 
 export function academyPage() {
   const lesson = renderRecord(readFileSync(join(here, "course", "first-lesson.md"), "utf8"));
-  return shell({ title: "Systems design pilot — bitbaum", description: "Bitbaum's optional systems design course: the first lesson, the capstone exam and its rubric.", path: "/academy/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Optional course · pilot</span><h1 class="headline-caps section-title">Design a system people can use.</h1><p class="lede">Agents do most of the building now; someone still has to judge what they built. This course teaches that judgement: one practical lesson so far, and a capstone exam reviewed by a person against the rubric below. It is optional for builders. Pass it and the credential shows on your profile; skip it and you are judged on your work, as everyone is.</p><div class="record">${lesson}<h2>Submit evidence for each dimension</h2>${COURSE.modules.map((m) => `<h3>${esc(m.title)}</h3><p>${esc(m.prompt)}</p>`).join("\n")}</div><div class="bleed-actions quiet-actions"><a class="btn primary" href="/builders/#join">Apply as a builder ${ARROW}</a><a class="btn secondary" href="/portal/">Submit your capstone in your application</a><a class="textlink" href="/roadmap/">Follow course development</a></div></div></section></main>` });
+  return shell({ title: "Systems design course — bitbaum", description: "Bitbaum's optional systems design course: the first lesson, the capstone exam and its rubric.", path: "/academy/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Systems design course · pilot</span><h1 class="headline-caps section-title">Design a system people can use.</h1><p class="lede">Agents do most of the building now; someone still has to judge what they built. This course teaches that judgement: one practical lesson so far, and a capstone exam reviewed by a person against the rubric below. It is optional for builders. Pass it and the credential shows on your profile; skip it and you are judged on your work, as everyone is.</p><div class="record">${lesson}<h2>Submit evidence for each dimension</h2>${COURSE.modules.map((m) => `<h3>${esc(m.title)}</h3><p>${esc(m.prompt)}</p>`).join("\n")}</div><div class="bleed-actions quiet-actions"><a class="btn primary" href="/builders/#join">Apply as a builder ${ARROW}</a><a class="btn secondary" href="/portal/">Already applied? Open your application</a></div><p class="caption">The capstone is submitted from your builder application, so the course starts with applying. <a class="textlink" href="/roadmap/">Follow course development</a></p></div></section></main>` });
 }
 export function recordPage(kind) {
   // Drawn, not read: the roadmap as a board of horizons with progress, the
@@ -1186,11 +1261,11 @@ export function studioPage() {
   const body = `  <main id="main">
     <section data-lodge class="stage stage-floored hero compact">
       <div class="wrap">
-        <span class="eyebrow">The studio</span>
+        <span class="eyebrow">About bitbaum</span>
         <h1 class="display-1">Bit, and Baum.</h1>
         <p class="lede">Bit for software. Baum, German for tree, for the shape: many branches from one trunk, so a small group ships like a large one and the next person starts in the middle, not at the beginning.</p>
         <div class="actions">
-          <a class="btn primary" href="/#join">Build with us ${ARROW}</a>
+          <a class="btn primary" href="/builders/">Build with us ${ARROW}</a>
           <a class="btn secondary" href="/work/">See the work</a>
         </div>
       </div>
@@ -1215,7 +1290,7 @@ ${facts}
       </div>
     </section>
   </main>`;
-  return shell({ title: "The studio — bitbaum", description: "What Bitbaum builds, how its projects differ in readiness, and where the public numbers come from.", path: "/studio/", body, nav: "/studio/" });
+  return shell({ title: "About bitbaum", description: "What Bitbaum builds, how its projects differ in readiness, and where the public numbers come from.", path: "/studio/", body, nav: "/studio/" });
 }
 
 // ── hire ────────────────────────────────────────────────────────────────────
@@ -1258,8 +1333,6 @@ ${fullBleed({ scene: "rings", under: true, body: `        <div class="bleed-copy
             <a class="btn-frame" href="#build-yourself">Build it yourself now</a>
           </div>
         </div>` })}
-
-${buildYourselfBand(all, hire)}
 
     <section class="section" id="engagements">
       <div class="wrap">
@@ -1323,9 +1396,19 @@ ${hire.waitlist.promises.map((w) => `          <article class="card text">
             </div>
           </article>`).join("\n")}
         </div>
+        <div class="portal-layout door-layout">
+          <ol class="next-steps" aria-label="What happens when you send it">
+            <li><strong>On send</strong> Your words are saved as a private request before anything answers. Sending books no work and agrees no price.</li>
+            <li><strong>In seconds</strong> Loki, the studio's assistant, may ask what exists today, what must work and whether there is a deadline. Answer, or say "send it".</li>
+            <li><strong>A person</strong> Someone at the studio reads all of it. What happens next shows on your private link: a portal with replies and previews once a website is named, a page that follows your note until then. Leave an email address and a link to follow it is sent there too.</li>
+            <li><strong>A slot</strong> When one opens, the list is worked in the order it was joined.</li>
+          </ol>
 ${intakeMount({ prompt: hire.waitlist.prompt, offerId: hire.commissioningOffer })}
+        </div>
       </div>
     </section>
+
+${buildYourselfBand(all, hire)}
   </main>`;
   return shell({
     title: "Hire the studio — bitbaum",
@@ -1352,10 +1435,11 @@ export function render({ map, packages, origin, readings, cfg, hire, live = {}, 
   files.set("index.html", homePage(all, packages, cfg, origin, readings, hire));
   files.set("work/index.html", workPage(all, cfg));
   files.set("map/index.html", loopsPage(all, cfg, packages));
-  files.set("builders/index.html", buildersPage());
+  files.set("builders/index.html", buildersPage(packages));
   files.set("partners/index.html", movedPage("/partners/", "/builders/"));
   files.set("portal/index.html", portalPage());
   files.set("academy/index.html", academyPage());
+  files.set("404.html", notFoundPage());
   files.set("roadmap/index.html", recordPage("roadmap"));
   files.set("changelog/index.html", recordPage("changelog"));
   files.set("portal.js", readFileSync(join(here, "portal", "portal.js"), "utf8"));

@@ -53,8 +53,10 @@ addEventListener("error", function (e) {
   })();
 </script>
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+<noscript><style>.menu-btn[data-menu-toggle] { display: none; }</style></noscript>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -65,14 +67,16 @@ addEventListener("error", function (e) {
     <div class="wrap">
       <a class="mark" href="/"><svg viewBox="0 0 100 100" role="img" aria-label="bitbaum"><path d="M50.0 86.5L50.0 54.6M50.0 54.6L37.9 36.6M37.9 36.6L24.2 31.1M24.2 31.1L14.4 33.1M24.2 31.1L18.6 22.7M37.9 36.6L37.9 21.8M37.9 21.8L32.2 13.5M37.9 21.8L43.5 13.5M50.0 54.6L62.1 36.6M62.1 36.6L62.1 21.8M62.1 21.8L56.5 13.5M62.1 21.8L67.8 13.5M62.1 36.6L75.8 31.1M75.8 31.1L81.4 22.7M75.8 31.1L85.6 33.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>bitbaum</a>
       <nav class="top-links" aria-label="Site">
-        <a href="/work/">The work</a>
+        <a href="/work/">Work</a>
         <a href="/builders/">Builders</a>
+        <a href="/packages/">Packages</a>
         <a href="/hire/" aria-current="page">Studio</a>
       </nav>
-      <a class="btn primary top-cta" href="/#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn-frame top-cta" href="#waitlist">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <noscript><a class="menu-btn menu-fallback" href="#site-map" aria-label="Menu: the site map at the foot of the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></noscript>
     </div>
   </header>
   <main id="main">
@@ -95,36 +99,6 @@ addEventListener("error", function (e) {
       </div>
     </section>
     <div class="art-stage" data-art-stage aria-hidden="true"><div class="art-ground"></div>  <div class="guest guest-owl" aria-hidden="true"><span class="owl-perch"><img class="fig fig-owl" src="/art/owl.webp" width="433" height="419" alt="" loading="lazy" decoding="async" draggable="false"></span><span class="owl-flying" hidden><img class="fig fig-owl-fly" src="/art/owl-fly.webp" width="440" height="384" alt="" loading="lazy" decoding="async" draggable="false"></span></div></div>
-
-    <section class="section build-band" id="build-yourself">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="stack-head"><span class="eyebrow">Studio engagements are at capacity.</span><h2 class="display-2">Build it yourself — with the same system.</h2></div>
-          <p class="lede">The studio is at capacity. You can build independently with free Loki. If you need payment or collective decisions, explore OrangeCat or Solon; you choose which tools fit your work.</p>
-        </div>
-        <div class="build-paths">
-          <a class="build-path" href="https://loki.orangecat.ch">
-            <span class="label">Build it</span>
-            <span class="build-path-name">Loki</span>
-            <span class="build-path-line">Describe what you want; a fleet of AI agents builds, tests and ships it, and you approve what goes live. The system that built everything on this site.</span>
-            <span class="build-path-go">Open loki.orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
-          </a>
-          <a class="build-path" href="https://orangecat.ch">
-            <span class="label">Earn from it</span>
-            <span class="build-path-name">OrangeCat</span>
-            <span class="build-path-line">Sell it and get paid: pay links, services and backing, settled in Bitcoin straight to your wallet. Nobody holds your money but you.</span>
-            <span class="build-path-go">Open orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
-          </a>
-          <a class="build-path" href="https://solon.orangecat.ch">
-            <span class="label">Decide it together</span>
-            <span class="build-path-name">Solon</span>
-            <span class="build-path-line">Run it with others: proposals and one-click votes for a team, a co-op or a community, with a record everyone can see.</span>
-            <span class="build-path-go">Open solon.orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
-          </a>
-        </div>
-        <p class="build-wait">Rather have the studio build it? Engagements start from CHF 2,400 per day. <a class="textlink" href="/hire/">See the rates</a> and <a class="textlink" href="/hire/#waitlist">join the waitlist</a> to hear first when a slot opens.</p>
-      </div>
-    </section>
 
     <section class="section" id="engagements">
       <div class="wrap">
@@ -200,7 +174,7 @@ addEventListener("error", function (e) {
           </details>
           <details>
             <summary>How long is the wait?</summary>
-            <p>We do not know, and would rather say that than invent a date. The list is worked in the order it was joined, and the only email it produces is the one saying a slot has opened. Joining costs nothing and commits you to nothing.</p>
+            <p>We do not know, and would rather say that than invent a date. The list is worked in the order it was joined. An email address is optional: leave one and a link to follow your request is sent to it, and the studio's answers in a portal reach you there as well. Joining costs nothing and commits you to nothing.</p>
           </details>
           <details>
             <summary>What happens if you become unavailable?</summary>
@@ -226,13 +200,13 @@ addEventListener("error", function (e) {
       <div class="wrap">
         <div class="section-head">
           <h2 class="display-2">Join the waitlist</h2>
-          <p class="lede">One message, typed or spoken, is the whole request. It opens a private portal where replies, status and previews appear — no account needed. When a slot opens, the list is worked in the order it was joined.</p>
+          <p class="lede">One message, typed or spoken, is the whole request. You get a private link back, no account needed: a portal with replies, status and previews once a website is named, a page that follows your note until then. When a slot opens, the list is worked in the order it was joined.</p>
         </div>
         <div class="grid">
           <article class="card text">
             <div class="card-body">
-              <span class="card-name">A reply from a person</span>
-              <span class="card-what">The request lands in the same system the work is run from, with everything you wrote attached. The answer comes from someone who read it, not an autoresponder.</span>
+              <span class="card-name">Questions now, then a person reads it all</span>
+              <span class="card-what">Loki, the studio's assistant, may ask a question or two straight away so the brief is complete. The request lands in the same system the work is run from, and a person at the studio reads everything you wrote. What happens next shows on your private link.</span>
             </div>
           </article>
           <article class="card text">
@@ -248,18 +222,56 @@ addEventListener("error", function (e) {
             </div>
           </article>
         </div>
-        <div class="chat-mount intake-mount" data-intake data-fc-avoid data-purpose="studio" data-origin="https://loki.orangecat.ch" data-token="fcw_a182d39f6ef4ec8d616ef58e4ca5a693" data-offer-id="rescue" data-prompt="Hello. What would you like done? If it is about a website that exists, paste its address and say what should change; if it is something new, just describe it. A sentence is enough — and your email if you would like a reply.">
+        <div class="portal-layout door-layout">
+          <ol class="next-steps" aria-label="What happens when you send it">
+            <li><strong>On send</strong> Your words are saved as a private request before anything answers. Sending books no work and agrees no price.</li>
+            <li><strong>In seconds</strong> Loki, the studio's assistant, may ask what exists today, what must work and whether there is a deadline. Answer, or say "send it".</li>
+            <li><strong>A person</strong> Someone at the studio reads all of it. What happens next shows on your private link: a portal with replies and previews once a website is named, a page that follows your note until then. Leave an email address and a link to follow it is sent there too.</li>
+            <li><strong>A slot</strong> When one opens, the list is worked in the order it was joined.</li>
+          </ol>
+        <div class="chat-mount intake-mount" data-intake data-fc-avoid data-purpose="studio" data-origin="https://loki.orangecat.ch" data-token="fcw_a182d39f6ef4ec8d616ef58e4ca5a693" data-offer-id="rescue" data-prompt="Hello. What would you like done? If it is about a website that exists, paste its address and say what should change; if it is something new, just describe it. A sentence is enough, and your email if you want a link to it sent to you. Loki may ask a question or two; a person at the studio reads every word.">
           <p class="caption">The waitlist needs JavaScript to reach the studio. <a class="textlink" href="/academy/">Read the pilot course</a> or <a class="textlink" href="/work/">browse every project</a> in the meantime.</p>
+        </div>
         </div>
       </div>
     </section>
+
+    <section class="section build-band" id="build-yourself">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="stack-head"><span class="eyebrow">Studio engagements are at capacity.</span><h2 class="display-2">Build it yourself — with the same system.</h2></div>
+          <p class="lede">The studio is at capacity. You can build independently with free Loki. If you need payment or collective decisions, explore OrangeCat or Solon; you choose which tools fit your work.</p>
+        </div>
+        <div class="build-paths">
+          <a class="build-path" href="https://loki.orangecat.ch">
+            <span class="label">Build it</span>
+            <span class="build-path-name">Loki</span>
+            <span class="build-path-line">Describe what you want; a fleet of AI agents builds, tests and ships it, and you approve what goes live. The system that built everything on this site.</span>
+            <span class="build-path-go">Open loki.orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="build-path" href="https://orangecat.ch">
+            <span class="label">Earn from it</span>
+            <span class="build-path-name">OrangeCat</span>
+            <span class="build-path-line">Sell it and get paid: pay links, services and backing, settled in Bitcoin straight to your wallet. Nobody holds your money but you.</span>
+            <span class="build-path-go">Open orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="build-path" href="https://solon.orangecat.ch">
+            <span class="label">Decide it together</span>
+            <span class="build-path-name">Solon</span>
+            <span class="build-path-line">Run it with others: proposals and one-click votes for a team, a co-op or a community, with a record everyone can see.</span>
+            <span class="build-path-go">Open solon.orangecat.ch <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+        <p class="build-wait">Rather have the studio build it? Engagements start from CHF 2,400 per day. <a class="textlink" href="/hire/">See the rates</a> and <a class="textlink" href="/hire/#waitlist">join the waitlist</a> to hear first when a slot opens.</p>
+      </div>
+    </section>
   </main>
-  <footer>
+  <footer id="site-map">
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="mark" href="/"><svg viewBox="0 0 100 100" role="img" aria-label="bitbaum"><path d="M50.0 86.5L50.0 54.6M50.0 54.6L37.9 36.6M37.9 36.6L24.2 31.1M24.2 31.1L14.4 33.1M24.2 31.1L18.6 22.7M37.9 36.6L37.9 21.8M37.9 21.8L32.2 13.5M37.9 21.8L43.5 13.5M50.0 54.6L62.1 36.6M62.1 36.6L62.1 21.8M62.1 21.8L56.5 13.5M62.1 21.8L67.8 13.5M62.1 36.6L75.8 31.1M75.8 31.1L81.4 22.7M75.8 31.1L85.6 33.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>bitbaum</a>
-          <p>AI-native products on infrastructure that is open by construction. Built in Zürich.</p>
+          <p>A studio in Zürich, and a place for builders who work with agents. Agents do the typing; a person owns the judgement.</p>
           <div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-set-theme="light" title="Light" aria-label="Light">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg>
@@ -281,29 +293,31 @@ addEventListener("error", function (e) {
       </button>
         </div>
         <nav aria-label="Explore">
-          <h2 class="label">Explore</h2>
-          <a href="/work/">The work</a>
-          <a href="/map/">The map</a>
+          <p class="label">Explore</p>
+          <a href="/work/">Work</a>
           <a href="/builders/">Builders</a>
+          <a href="/packages/">Packages</a>
+          <a href="/map/">The map</a>
           <a href="/studio/">About bitbaum</a>
           <a href="/roadmap/">Roadmap</a>
           <a href="/changelog/">Changelog</a>
           <a href="https://orangecat.ch/articles" rel="noopener">Writing ↗</a>
         </nav>
-        <nav aria-label="Build with us">
-          <h2 class="label">Build with us</h2>
+        <nav aria-label="Builders">
+          <p class="label">Builders</p>
           <a href="/builders/#join">Become a builder</a>
-          <a href="/academy/">Systems design pilot</a>
-          <a href="/portal/">Open your portal</a>
-          <a href="/packages/">Packages (for developers)</a>
+          <a href="/builders/#builders">Find a builder</a>
+          <a href="/academy/">Systems design course</a>
+          <a href="/portal/">Open your application or request</a>
+          <a href="https://loki.orangecat.ch/studio/partner" rel="noopener">Builder sign-in ↗</a>
           <a href="https://github.com/bitbaum" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/bitbaum/.github/blob/main/CONTRIBUTING.md" rel="noopener">Contributing ↗</a>
         </nav>
         <nav aria-label="The studio">
-          <h2 class="label">The studio</h2>
-          <a href="/hire/" aria-current="page">Engagements and rates</a>
+          <p class="label">The studio</p>
+          <a href="/hire/" aria-current="page">Hire the studio</a>
           <a href="/hire/#waitlist">Join the waitlist</a>
-          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki)</a>
+          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki) ↗</a>
         </nav>
       </div>
       <p class="foot-note">bitbaum is built in Zürich, in the open.</p>
@@ -313,32 +327,34 @@ addEventListener("error", function (e) {
     <div class="wrap">
       <div class="menu-actions">
         <a class="btn primary" href="/#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn secondary" href="/#ask">Ask anything <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn secondary" href="/builders/">Become a builder</a>
       </div>
       <nav aria-label="Explore">
-        <h2 class="label">Explore</h2>
-        <a href="/work/">The work</a>
-          <a href="/map/">The map</a>
+        <p class="label">Explore</p>
+        <a href="/work/">Work</a>
           <a href="/builders/">Builders</a>
+          <a href="/packages/">Packages</a>
+          <a href="/map/">The map</a>
           <a href="/studio/">About bitbaum</a>
           <a href="/roadmap/">Roadmap</a>
           <a href="/changelog/">Changelog</a>
           <a href="https://orangecat.ch/articles" rel="noopener">Writing ↗</a>
       </nav>
-      <nav aria-label="Build with us">
-        <h2 class="label">Build with us</h2>
+      <nav aria-label="Builders">
+        <p class="label">Builders</p>
         <a href="/builders/#join">Become a builder</a>
-          <a href="/academy/">Systems design pilot</a>
-          <a href="/portal/">Open your portal</a>
-          <a href="/packages/">Packages (for developers)</a>
+          <a href="/builders/#builders">Find a builder</a>
+          <a href="/academy/">Systems design course</a>
+          <a href="/portal/">Open your application or request</a>
+          <a href="https://loki.orangecat.ch/studio/partner" rel="noopener">Builder sign-in ↗</a>
           <a href="https://github.com/bitbaum" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/bitbaum/.github/blob/main/CONTRIBUTING.md" rel="noopener">Contributing ↗</a>
       </nav>
       <nav aria-label="The studio">
-        <h2 class="label">The studio</h2>
-        <a href="/hire/" aria-current="page">Engagements and rates</a>
+        <p class="label">The studio</p>
+        <a href="/hire/" aria-current="page">Hire the studio</a>
           <a href="/hire/#waitlist">Join the waitlist</a>
-          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki)</a>
+          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki) ↗</a>
       </nav>
       <div class="menu-theme"><span class="label">Theme and weather</span><div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-set-theme="light" title="Light" aria-label="Light">
@@ -372,7 +388,16 @@ addEventListener("error", function (e) {
       function load() {
         if (done) return; done = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/chatkit.css"; document.head.appendChild(l);
-        var s = document.createElement("script"); s.type = "module"; s.src = "/chat.js"; document.body.appendChild(s);
+        var s = document.createElement("script"); s.type = "module"; s.src = "/chat.js";
+        // The box's own words say "needs JavaScript". When JavaScript is on and
+        // the script did not arrive, say that instead, with a way to try again.
+        s.onerror = function () {
+          document.querySelectorAll("[data-chat],[data-intake]").forEach(function (m) {
+            m.innerHTML = '<p class="caption">This box did not load. <button type="button" class="linkish" data-chat-retry>Try again</button></p>';
+            m.querySelector("[data-chat-retry]").addEventListener("click", function () { location.reload(); });
+          });
+        };
+        document.body.appendChild(s);
       }
       var el = document.querySelector("[data-chat],[data-intake]");
       if (el && "IntersectionObserver" in window) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "1200px 0px" }).observe(el);

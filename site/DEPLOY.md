@@ -3,8 +3,11 @@
 **Why this site exists and who it serves: [PURPOSE.md](PURPOSE.md).** Read it before adding a section.
 
 The studio's front door. A focused home page, a filterable work catalogue, a
-page per venture, a packages page and a studio page — static HTML in `site/dist/`, no framework, no runtime
-fetch. The work and package catalogues' optional browser enhancement uses
+page per venture, a packages page and a studio page — static HTML in `site/dist/`, no framework. The
+pages carry their content; a few parts ask at run time: the chat and the
+intake (Loki), the builder directory and the portal (Loki), the feedback
+widget (Loki), and the painted sky, which looks up the weather for the
+visitor's time-zone city once per visit (open-meteo.com, `site/sky.mjs`). The work and package catalogues' optional browser enhancement uses
 `@bitbaum/searchkit` for what a typed word finds and `listkit`
 for search, category/adoption facets, sorting, and shareable URL state; its
 cards remain present without JavaScript. Caddy serves `/opt/bitbaum/app` on
@@ -148,9 +151,11 @@ PLAYWRIGHT=/path/to/node_modules/playwright node site/shots.mjs orangecat  # one
 ## Design
 
 `site/styles.css`, tokens first. The values are the ones the products
-themselves ship — OrangeCat and Loki: near-black ground, Inter at a heavy
-weight with tight tracking for statements, one orange for actions. bitbaum
-looks like the things it lists. Every rule below the tokens names a role.
+themselves ship: Inter at a heavy weight with tight tracking for statements,
+ink for an action inside a page, and one green (`--baum`) for the action a
+screen is for. Orange is OrangeCat's and Bitcoin's and is used for neither
+here. One button family (`.btn`, `.btn-frame`, `.btn-frame-accent`) shares one
+box. Every rule below the tokens names a role.
 
 ## Build and publish
 
@@ -202,13 +207,25 @@ non-blocking runtime notice that `actions/cache@v4` declares Node 20 and is
 being forced onto Node 24. This did not fail or materially delay that run;
 update the action when the workflow dependencies are next reviewed.
 
-### Caddy headers (owned on the box)
+### Caddy on the box
 
 `/etc/caddy/apps.d/bitbaum.caddy` should keep at least:
 
 - `Cache-Control: public, max-age=0, must-revalidate`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `X-Content-Type-Options: nosniff`
+
+It should also answer a missing address with the page the build writes for it
+(`site/dist/404.html`), keeping the 404 status. Measured 2026-11-12, a wrong
+address returned an empty body. In the site's block:
+
+```
+handle_errors {
+	@missing expression {err.status_code} == 404
+	rewrite @missing /404.html
+	file_server
+}
+```
 
 `publish.sh` asserts those on `/packages/`. A Content-Security-Policy that
 blocks inline scripts is a follow-on once the remaining FOUC theme boot is
@@ -218,8 +235,8 @@ hashed or moved; interactive modules already live at `/theme.mjs`,
 ---
 
 created_date: 2026-06-01
-last_modified_date: 2026-09-30
-last_modified_summary: Current chat and commissioning assets; responsive and intake gates; published commissioning contract verification.
+last_modified_date: 2026-11-12
+last_modified_summary: What the pages ask for at run time; one button family and the green accent; the page for a missing address and the Caddy block that serves it.
 
 
 ## Generator package receipt

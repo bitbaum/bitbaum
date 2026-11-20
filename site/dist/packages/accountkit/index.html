@@ -53,8 +53,10 @@ addEventListener("error", function (e) {
   })();
 </script>
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+<noscript><style>.menu-btn[data-menu-toggle] { display: none; }</style></noscript>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -65,14 +67,16 @@ addEventListener("error", function (e) {
     <div class="wrap">
       <a class="mark" href="/"><svg viewBox="0 0 100 100" role="img" aria-label="bitbaum"><path d="M50.0 86.5L50.0 54.6M50.0 54.6L37.9 36.6M37.9 36.6L24.2 31.1M24.2 31.1L14.4 33.1M24.2 31.1L18.6 22.7M37.9 36.6L37.9 21.8M37.9 21.8L32.2 13.5M37.9 21.8L43.5 13.5M50.0 54.6L62.1 36.6M62.1 36.6L62.1 21.8M62.1 21.8L56.5 13.5M62.1 21.8L67.8 13.5M62.1 36.6L75.8 31.1M75.8 31.1L81.4 22.7M75.8 31.1L85.6 33.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>bitbaum</a>
       <nav class="top-links" aria-label="Site">
-        <a href="/work/">The work</a>
+        <a href="/work/">Work</a>
         <a href="/builders/">Builders</a>
+        <a href="/packages/" aria-current="page">Packages</a>
         <a href="/hire/">Studio</a>
       </nav>
-      <a class="btn primary top-cta" href="/#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn-frame top-cta" href="/#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <noscript><a class="menu-btn menu-fallback" href="#site-map" aria-label="Menu: the site map at the foot of the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></noscript>
     </div>
   </header>
   <main id="main">
@@ -110,13 +114,13 @@ addEventListener("error", function (e) {
     </section>
     <section class="wrap pkg-reference-section" id="documentation" aria-labelledby="documentation-title">
       <h2 id="documentation-title">API and examples</h2>
-      <p class="caption">Documentation from <a href="https://github.com/bitbaum/accountkit/blob/90f8e06f43cfbd4ea20104b6fdb07eeb7e24323a/">source commit <code>90f8e06f43cf</code></a> · 2026-11-10. Source documentation can include work beyond the registry release.</p>
-      <ul class="pkg-doc-toc" aria-label="Documentation topics"><li><a href="#api-install">Install</a></li><li><a href="#api-password-recovery">Password recovery</a></li><li><a href="#api-use">Use</a></li><li><a href="#api-what-is-shared-and-not-configurable">What is shared, and not configurable</a></li><li><a href="#api-theming">Theming</a></li><li><a href="#api-accounts-bitbaum-accountkit-auth">Accounts (`@bitbaum/accountkit/auth`)</a></li><li><a href="#api-verify">Verify</a></li><li><a href="#api-sign-in-with-orangecat-bitbaum-accountkit-orangecat">Sign in with OrangeCat — `@bitbaum/accountkit/orangecat`</a></li><li><a href="#api-password-entry">Password entry</a></li></ul>
+      <p class="caption">Documentation from <a href="https://github.com/bitbaum/accountkit/blob/d40b44dbcee5d022f533bbff45837c1040f653b8/">source commit <code>d40b44dbcee5</code></a> · 2026-11-13. Source documentation can include work beyond the registry release.</p>
+      <ul class="pkg-doc-toc" aria-label="Documentation topics"><li><a href="#api-install">Install</a></li><li><a href="#api-password-recovery">Password recovery</a></li><li><a href="#api-use">Use</a></li><li><a href="#api-a-static-site-or-a-session-on-another-origin">A static site, or a session on another origin</a></li><li><a href="#api-what-is-shared-and-not-configurable">What is shared, and not configurable</a></li><li><a href="#api-theming">Theming</a></li><li><a href="#api-accounts-bitbaum-accountkit-auth">Accounts (`@bitbaum/accountkit/auth`)</a></li><li><a href="#api-verify">Verify</a></li><li><a href="#api-sign-in-with-orangecat-bitbaum-accountkit-orangecat">Sign in with OrangeCat — `@bitbaum/accountkit/orangecat`</a></li><li><a href="#api-password-entry">Password entry</a></li></ul>
       <details class="pkg-document"><summary>Read the package documentation</summary><div class="record"><p>One account for every bitbaum product: the account menu (who is signed in, where to go, how to sign out), and <strong>Sign in with OrangeCat</strong> (<code>@bitbaum/accountkit/orangecat</code>).</p>
 <p>Each product had written its own — Loki's <code>AccountMenu</code>, OrangeCat's <code>UserProfileDropdown</code> — and each had learned half of what the other had. Loki took initials only from the name; OrangeCat never rebuilt a name from the email address; OrangeCat had arrow keys and a 44px target, Loki had neither; Loki's public pages had no menu at all, so a signed-in person could not find sign-out. This is the one menu, with both halves.</p>
 <p>It knows nothing about how you sign in. NextAuth, Supabase, better-auth: you pass the person, the places, and a sign-out function.</p>
 <h2 id="api-install">Install</h2>
-<p>Use the current verified installation command on the <a href="https://bitbaum.orangecat.ch/packages/accountkit/">AccountKit package page</a>. Fleet's <a href="https://github.com/bitbaum/fleet/blob/main/registers/packages.json">package registry</a> is the source for the verified artifact and install transport; npm may lag a verified Git release. <a href="https://github.com/bitbaum/accountkit/blob/90f8e06f43cfbd4ea20104b6fdb07eeb7e24323a/CHANGELOG.md">Release history</a> distinguishes the registration designs shipped in different versions.</p>
+<p>Use the current verified installation command on the <a href="https://bitbaum.orangecat.ch/packages/accountkit/">AccountKit package page</a>. Fleet's <a href="https://github.com/bitbaum/fleet/blob/main/registers/packages.json">package registry</a> is the source for the verified artifact and install transport; npm may lag a verified Git release. <a href="https://github.com/bitbaum/accountkit/blob/d40b44dbcee5d022f533bbff45837c1040f653b8/CHANGELOG.md">Release history</a> distinguishes the registration designs shipped in different versions.</p>
 <p><code>dist/</code> is committed, so the <code>github:</code> install needs no build step and no <code>allowBuilds</code> entry.</p>
 <h2 id="api-password-recovery">Password recovery</h2>
 <p><code>SignInForm</code> includes password recovery when <code>signInMethods(env, mail.configured)</code> reports <code>passwordReset</code>. It uses the product's Better Auth client and sends the reset link back to its existing <code>signInPath</code>, preserving the local <code>next</code> path. That page must remain reachable when signed out and must render <code>SignInForm</code> when the reset callback carries <code>token</code> or <code>error=INVALID_TOKEN</code>. The form removes the token from browser history after reading it. Products with a separate reset route can render <code>PasswordRecoveryForm</code> from <code>@bitbaum/accountkit/auth/react</code>.</p>
@@ -143,9 +147,43 @@ import { AccountMenu } from &quot;@bitbaum/accountkit&quot;;</code></pre>
   onSignOut={() => signOut({ callbackUrl: &quot;/sign-in&quot; })}
   renderLink={(props) => &lt;Link {...props} />}
 /></code></pre>
-<ul><li><strong><code>onSignOut</code></strong> may return a promise. While it runs the row says so; if it rejects, the menu stays open and says sign-out did not complete. A sign-out that fails silently is the one thing this menu must never do.</li><li><strong><code>renderLink</code></strong> keeps your router (Next <code>&lt;Link></code>); the default is a plain <code>&lt;a></code>.</li><li><strong><code>extra</code></strong> is for rows that are not places, such as a theme switch.</li><li><strong><code>labels</code></strong> translates every string: <code>labels={{ trigger: &quot;Konto: {name}&quot;, signOut: &quot;Abmelden&quot; }}</code>.</li></ul>
+<ul><li><strong><code>onSignOut</code></strong> may return a promise. While it runs the row says so; if it rejects, the menu stays open and says sign-out did not complete. A sign-out that fails silently is the one thing this menu must never do.</li><li><strong><code>renderLink</code></strong> keeps your router (Next <code>&lt;Link></code>); the default is a plain <code>&lt;a></code>.</li><li><strong><code>extra</code></strong> is for rows that are not places, such as a theme switch.</li><li><strong><code>shown</code></strong> on an item or a group, and <strong><code>extraShown</code></strong> for <code>extra</code>: <code>&quot;always&quot;</code> (the default) or <code>&quot;narrow&quot;</code>, shown below 768px only. For a row that repeats a control the header itself carries from that width up, such as a theme toggle that is <code>hidden md:inline-flex</code> in the header: on a phone the menu row is the only way to it, on a desktop it would be the same control twice. The package's stylesheet hides it in a media query, so the server render and the first paint are already right (no width is read in script, nothing flashes), the arrow keys step over a hidden row, and a group whose <code>shown</code> is <code>&quot;narrow&quot;</code>, or whose every item's is, goes with its divider.</li></ul>
+<p><code></code><code>tsx groups={[ { id: &quot;places&quot;, items: places }, { id: &quot;appearance&quot;, shown: &quot;narrow&quot;, items: [{ id: &quot;theme&quot;, label: &quot;Appearance: Auto&quot;, onSelect: cycleTheme }] }, ]} </code><code></code></p>
+<ul><li><strong><code>accounts</code></strong> and <strong><code>onSwitchAccount</code></strong> list the other accounts this person can become (a second identity, a work account) under who is signed in, and switch on a tap. Each is <code>{ id, user, note? }</code>; <code>note</code> says what the account is to the person (&quot;Main account&quot;) and leads its second line. Their email is never shown. <code>onSwitchAccount(id)</code> may return a promise: the row says it is switching, and if it rejects the menu stays open and says the switch did not complete, as sign-out does. With no accounts, or no <code>onSwitchAccount</code>, the menu is unchanged. An account may carry <code>waiting</code>, a count of what waits there (unread messages, notifications): it is shown at the end of its row, capped at 99+, and as a dot on the trigger so it is known before the menu is opened.</li><li><strong><code>labels</code></strong> translates every string: <code>labels={{ trigger: &quot;Konto: {name}&quot;, signOut: &quot;Abmelden&quot; }}</code>.</li></ul>
+<h2 id="api-a-static-site-or-a-session-on-another-origin">A static site, or a session on another origin</h2>
+<p>A site with no accounts of its own (static files) shows the account of the product that holds it. That product answers a small JSON summary with credentialed CORS for the site's origin, at least <code>{ &quot;signedIn&quot;: false }</code> or <code>{ &quot;signedIn&quot;: true, &quot;user&quot;: { &quot;name&quot;, &quot;handle&quot;, &quot;image&quot; } }</code>. Three pieces, all from the browser-safe <code>.</code> entry:</p>
+<ul><li><strong><code>AccountControl</code></strong> is the header control in all three states: <code>state=&quot;loading&quot;</code> is an empty box the trigger's exact size (hidden from assistive technology, not focusable), so nothing moves when the answer arrives; <code>state={null}</code> is one &quot;Sign in&quot; link, the trigger's height, in the same slot; a person is <code>AccountMenu</code>, unchanged, with the rest of the props. The link's text is <code>signIn.label</code>, else <code>labels.signIn</code>, else &quot;Sign in&quot;. A <code>javascript:</code> href becomes <code>#</code>.</li><li><strong><code>accountSignInHtml({ href, label })</code></strong> returns byte for byte what <code>AccountControl</code> renders signed out, with <code>href</code> and <code>label</code> escaped, so a page can print the signed-out state without React and mount the control over it later.</li><li><strong><code>fetchAccountSummary(url, { signal?, fetch?, timeoutMs? })</code></strong> is a GET with <code>credentials: &quot;include&quot;</code> and <code>cache: &quot;no-store&quot;</code>. It resolves the parsed body when the answer is 2xx JSON with a boolean <code>signedIn</code>, and <code>null</code> on a network or CORS failure, an abort, a timeout, a non-2xx status, a body that is not JSON or one without <code>signedIn</code>, or an injected <code>fetch</code> that resolves to something that is not a response. The promise never rejects, never retries and stores nothing, so the header fails closed to &quot;Sign in&quot;. <code>timeoutMs</code> (default 8000; 0, a negative number or <code>Infinity</code> turns it off) bounds the whole read, body included, so a stalled server cannot leave the header loading for ever; it is combined with your <code>signal</code> (<code>AbortSignal.any</code> where the runtime has it, by hand otherwise), and whichever fires first resolves <code>null</code>.</li></ul>
+<pre><code>import { useEffect, useState } from &quot;react&quot;;
+import { AccountControl, accountSignInHtml, fetchAccountSummary } from &quot;@bitbaum/accountkit&quot;;
+
+type Summary =
+  | { signedIn: false; links: { signIn: string } }
+  | { signedIn: true; user: { name: string; handle: string; image: string | null }; links: { signIn: string; signOut: string } };
+
+// Printed into the header by the build, before any script runs:
+//   accountSignInHtml({ href: &quot;https://accounts.example/sign-in&quot; })
+
+function Account() {
+  const [summary, setSummary] = useState&lt;Summary | null | &quot;loading&quot;>(&quot;loading&quot;);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchAccountSummary&lt;Summary>(&quot;https://accounts.example/api/session&quot;, { signal: controller.signal }).then(setSummary);
+    return () => controller.abort();
+  }, []);
+  const state = summary === &quot;loading&quot; ? &quot;loading&quot; : summary?.signedIn ? summary.user : null;
+  return (
+    &lt;AccountControl
+      state={state}
+      signIn={{ href: summary &amp;&amp; summary !== &quot;loading&quot; ? summary.links.signIn : &quot;https://accounts.example/sign-in&quot; }}
+      onSignOut={() => {
+        if (summary !== &quot;loading&quot; &amp;&amp; summary?.signedIn) location.assign(summary.links.signOut);
+      }}
+    />
+  );
+}</code></pre>
+<p><code>returnPath(from, fallback = &quot;/&quot;)</code> is exported from <code>.</code> as well (it is the same function <code>./orangecat</code> exports): it accepts only a same-origin path and refuses protocol-relative paths, backslashes, control characters and absolute URLs.</p>
 <h2 id="api-what-is-shared-and-not-configurable">What is shared, and not configurable</h2>
-<ul><li><strong>The name is never built from the email.</strong> No name: <code>@handle</code>. No handle: &quot;Account&quot;.</li><li><strong>Initials come from the name only.</strong> No name and no photo: a person glyph.</li><li><strong>A photo that fails to load</strong> falls back to initials, then the glyph.</li><li><strong>44px</strong> trigger and rows. The panel never runs off a 320–390px screen.</li><li><strong>Escape</strong> closes and returns focus to the trigger, wherever focus was. <strong>Arrows</strong>, <strong>Home</strong> and <strong>End</strong> move between items. A click outside closes.</li></ul>
+<ul><li><strong>The name is never built from the email.</strong> No name: <code>@handle</code>. No handle: &quot;Account&quot;.</li><li><strong>Initials come from the name only.</strong> No name and no photo: a person glyph.</li><li><strong>A photo that fails to load</strong> falls back to initials, then the glyph.</li><li><strong>44px</strong> trigger and rows. The panel's width is capped by the screen and it aligns to the trigger's inside edge. Where the trigger is not the last control in its row (a menu button after it), the open panel is measured and moved back inside the screen; where it already fits, it is not moved. It is measured again while open when the window resizes and, without a window resize, when the panel or the row it sits in changes size or a control is added to or removed from that row (a <code>ResizeObserver</code> and a <code>MutationObserver</code>, where the runtime has them). The browser check holds it inside 320 and 390px with a 44px control before or after the trigger, for both <code>align</code> values.</li><li><strong>Escape</strong> closes and returns focus to the trigger, wherever focus was. <strong>Arrows</strong>, <strong>Home</strong> and <strong>End</strong> move between items. A click outside closes.</li></ul>
 <h2 id="api-theming">Theming</h2>
 <p>Every colour, radius and font is an <code>--acct-*</code> variable. The defaults read <code>@bitbaum/design-tokens</code> at zero specificity, so apps on those tokens match with no work and an app's own <code>:root</code> always wins. An app whose tokens are full colours rather than HSL triplets (Loki's are OKLCH) maps them once:</p>
 <pre><code>:root {
@@ -280,6 +318,33 @@ export const { GET, POST } = compat.route;</code></pre>
       <h2 id="changelog-title">Changelog and releases</h2>
       <details class="pkg-document"><summary>Read the repository changelog</summary><div class="record"><p>This maintained file was started on 2026-10-27. The entries below were reconstructed from the linked published releases; they are retrospective records, not claims that this file existed at release time.</p>
 <h2 id="change-unreleased">Unreleased</h2>
+<h3 id="change-2026-11-13-rows-shown-only-below-768px-shown-narrow">2026-11-13: rows shown only below 768px (<code>shown: &quot;narrow&quot;</code>)</h3>
+<ul><li><code>AccountMenu</code>: an item or a group may carry <code>shown: &quot;always&quot; | &quot;narrow&quot;</code></li></ul>
+<p>(default <code>&quot;always&quot;</code>, so every product is unchanged), and <code>extra</code> has the same choice as <code>extraShown</code>. A <code>&quot;narrow&quot;</code> row is in the menu below 768px only. Found in OrangeCat's app-shell audit (2026-11-12): from md up its header carries a theme toggle and the menu also showed &quot;Appearance&quot;, the same control twice at one width; on a phone the header toggle is hidden and the menu row is the only one, so it must stay there. OrangeCat hid the row with a width read in script, which is wrong on the server render and flashes. The package's stylesheet now hides it in a <code>@media (min-width: 768px)</code> rule; the arrow keys skip a row that is not laid out, and a hidden group takes its divider with it (the first group still shown after the identity block draws no line of its own). <code>groupShown(group)</code> and the type <code>AccountRowShown</code> are exported. The browser check opens a new demo row at 390, 767, 768 and 1280px, light and dark: the narrow rows are shown and reached by the arrows below 768px, hidden and skipped from 768px, one divider between the groups shown, nothing scrolls sideways. Render tests cover <code>groupShown</code> and the media query.</p>
+<h3 id="change-2026-11-12-orangecat-first-among-the-continue-with-buttons">2026-11-12: OrangeCat first among the &quot;Continue with …&quot; buttons</h3>
+<ul><li>Fix: on a product with both OrangeCat and the shared sign-in switched on,</li></ul>
+<p>&quot;Continue with Google or GitHub&quot; stood directly above &quot;Continue with OrangeCat&quot;, and read as that button's heading (found on BiasLens's sign-in at 1920px, 2026-11-12). <code>OidcButtons</code> now lists OrangeCat, the fleet's own account, first, then the shared sign-in, then a product's own GitHub app. The render test fails on the old order. Nothing else about the buttons, their words or their classes changes.</p>
+<h3 id="change-2026-11-12-accountcontrol-fetchaccountsummary-the-panel-kept-on-screen">2026-11-12: AccountControl, fetchAccountSummary, the panel kept on screen</h3>
+<p>These entries are this change alone; the ones under &quot;Earlier unreleased entries&quot; below predate it (some of them shipped in 0.29.0).</p>
+<ul><li>Fix: the open <code>AccountMenu</code> panel ran off the screen when the trigger was</li></ul>
+<p>not the last control in its row. Found 2026-11-12 in Bitbaum's header, where a menu button follows the trigger: at 390px the panel's left edge was at -112px and its text was cut off. The panel was pinned to the trigger's edge, which fits only when nothing follows it. The menu now measures the open panel and, only if it crosses an edge, moves it back inside the screen (<code>--acct-shift</code>, an offset of the edge the panel is pinned by, so the move is made in layout: moved with a transform, the panel sat on screen while the page still scrolled sideways on Chromium 156, and it follows the text direction); a panel that already fits is not moved, so a trigger that is last looks exactly as before. The browser check opens four new demo rows (a 44px control before or after the trigger, <code>align</code> end and start) at 320 and 390px, light and dark: the panel's left is at least 0, its right at most the viewport, nothing scrolls sideways, and arrows, End and Escape still work. It failed on the old stylesheet (left -54px at 320). It also checks that a last trigger's panel still ends on the trigger's edge.</p>
+<ul><li><code>AccountControl</code>: one header control for all three states, so a product</li></ul>
+<p>stops writing its own signed-out corner (Loki and Heidi each did). <code>state=&quot;loading&quot;</code> is an empty box the trigger's exact size, hidden from assistive technology and not focusable, so nothing moves when the session answer arrives; <code>state={null}</code> is one &quot;Sign in&quot; link (<code>.acct-signin</code>), the trigger's height, to <code>signIn.href</code>; a person renders <code>AccountMenu</code> unchanged. The link's text is <code>signIn.label</code>, else the new optional label <code>signIn</code>, else &quot;Sign in&quot;. <code>accountSignInHtml({ href, label })</code> returns the same signed-out markup byte for byte, escaped, for a static page to print without React. Render tests compare the two, check the escaping of hostile input and that a <code>javascript:</code> href becomes <code>#</code>; the browser check measures the loading box against the signed-in trigger and &quot;Sign in&quot; at 44px.</p>
+<ul><li><code>fetchAccountSummary(url, { signal?, fetch? })</code>: reads a session held on</li></ul>
+<p>another origin. A GET with <code>credentials: &quot;include&quot;</code> and <code>cache: &quot;no-store&quot;</code> that resolves the body when it is 2xx JSON with a boolean <code>signedIn</code>, and <code>null</code> on a network or CORS failure, a non-2xx status, a body that is not JSON or one without <code>signedIn</code>, or an injected <code>fetch</code> that resolves to something that is not a response; the promise never rejects. No retries, nothing stored. <code>timeoutMs</code> (default 8000; 0, less or <code>Infinity</code> turns it off) bounds the whole read, body included, and is combined with the caller's <code>signal</code> (<code>AbortSignal.any</code> where the runtime has it, by hand otherwise): whichever fires first aborts the request and the promise resolves <code>null</code>, so a server that stalls cannot leave a header loading for ever. Unit tests with an injected fetch cover each case, the request's method, credentials and cache, a fetch and a body that never settle, the default of 8000ms, the caller's abort with a timeout armed, and the hand-made combination.</p>
+<ul><li>The open panel is placed again while it stays open when the header row</li></ul>
+<p>changes without a window resize: a <code>ResizeObserver</code> (where the runtime has one) on the panel, the row the menu sits in (the nearest flex or grid ancestor) and that row's controls, and a <code>MutationObserver</code> for controls added to or removed from the row; both are disconnected when the menu closes or unmounts. The browser check opens the menu in the &quot;followed&quot; rows, then adds another 44px control after the trigger, and separately widens the one already there, without resizing the window: the panel stays inside 320 and 390px. Before, its left edge was at -47px at 320.</p>
+<ul><li><code>returnPath</code> is exported from the browser-safe <code>.</code> entry too. It was only</li></ul>
+<p>reachable through <code>./orangecat</code>, which imports <code>node:crypto</code>, so a static page could not use it. It is the same function; new tests check that protocol-relative paths, backslashes, control characters and absolute URLs fall back, and that no <code>node:</code> import reaches the <code>.</code> entry.</p>
+<ul><li>The browser check honours <code>CHROMIUM_PATH</code>, for a machine whose Chromium is</li></ul>
+<p>not the one this Playwright version downloads.</p>
+<h3 id="change-earlier-unreleased-entries">Earlier unreleased entries</h3>
+<ul><li><code>AccountMenu</code> shows what waits in another account. An account in</li></ul>
+<p><code>accounts</code> may carry <code>waiting</code>, a count (unread messages, notifications). It is shown at the end of that account's row, capped at 99+, and as a dot beside the trigger, so a person knows before opening the menu. The trigger's accessible name says so too. Zero, absent or not a positive number shows nothing, and so does a count with no <code>onSwitchAccount</code>. Two new labels (<code>waiting</code>, <code>waitingElsewhere</code>).</p>
+<ul><li>The shared sign-in (Morulia) and OrangeCat are told the page's language.</li></ul>
+<p><code>OidcButtons</code>, <code>SignInForm</code> and <code>SignUpForm</code> send OIDC <code>ui_locales</code> on their authorize request: the new optional <code>locale</code> prop, or else the page's <code>&lt;html lang></code>, so an app that passes nothing still sends the right language. A sign-in started on Heidi's German pages from an English browser used to land on an English provider page. GitHub is not sent it. <code>uiLocalesFor</code> is exported.</p>
+<ul><li><code>AccountMenu</code> switches accounts. New optional <code>accounts</code> (each</li></ul>
+<p><code>{ id, user, note? }</code>) and <code>onSwitchAccount(id)</code>: the other accounts a person can become are listed under who is signed in, each a face (photo, initials from the name, or a glyph), a name and one line with the note and the handle, never the email. A tap switches; while the promise is pending the row says so, and a switch that rejects keeps the menu open and says it did not complete. Arrow keys reach the rows. Three new labels (<code>switchAccount</code>, <code>switching</code>, <code>switchFailed</code>). Without the new props the menu renders exactly as before. Built for OrangeCat's identities, where one person holds several accounts.</p>
 <ul><li>The optional <code>@bitbaum/mail-kit</code> peer accepts 0.3 and 0.4 as well as 0.2.</li></ul>
 <p>Both added only new exports (<code>renderMail</code>, unsubscribe signing, the SMTP transport); the three AccountKit calls (<code>conventionalFrom</code>, <code>isMailConfigured</code>, <code>sendMail</code>) are unchanged, and AccountKit's own tests already run against 0.3.0. Apps on mail-kit 0.3 or 0.4 no longer get a peer conflict.</p>
 <ul><li>Screens for a product's own codes (#67). <code>SignInForm</code> takes <code>codeDoor</code>: a</li></ul>
@@ -392,18 +457,18 @@ export const { GET, POST } = compat.route;</code></pre>
 <ul><li>Enforced enabled second factors across sign-in methods.</li><li>Added regression coverage for preserving existing accounts when mail is enabled.</li><li>Updated shared package dependency floors.</li></ul>
 <p><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.6.3">Published release and comparison</a>.</p>
 <p>Other releases and earlier changes remain available in the <a href="https://github.com/bitbaum/accountkit/releases">release archive</a> and <a href="https://github.com/bitbaum/accountkit/commits/main">commit history</a>.</p></div></details>
-      <ol class="pkg-releases"><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.27.1">v0.27.1</a><time datetime="2026-11-10T10:37:29Z">2026-11-10</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-0-what-s-changed">What's Changed</h2>
+      <ol class="pkg-releases"><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.30.0">v0.30.0</a><time datetime="2026-11-13T11:07:21Z">2026-11-13</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-0-what-s-changed">What's Changed</h2>
+<p>* feat(menu): AccountControl, a panel that stays on screen, remote session read by @catomean in https://github.com/bitbaum/accountkit/pull/92 * fix(auth): OrangeCat first among the &quot;Continue with …&quot; buttons by @catomean in https://github.com/bitbaum/accountkit/pull/93 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/94 * feat(menu): rows shown only below 768px (shown: &quot;narrow&quot;) by @catomean in https://github.com/bitbaum/accountkit/pull/95</p>
+<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.29.0...v0.30.0</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.29.0">v0.29.0</a><time datetime="2026-11-12T05:23:19Z">2026-11-12</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-1-what-s-changed">What's Changed</h2>
+<p>* feat(oidc): the shared sign-in and OrangeCat are told the page's language (ui_locales) by @catomean in https://github.com/bitbaum/accountkit/pull/90 * feat(menu): AccountMenu shows what waits in another account by @catomean in https://github.com/bitbaum/accountkit/pull/91</p>
+<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.28.0...v0.29.0</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.28.0">v0.28.0</a><time datetime="2026-11-12T03:56:13Z">2026-11-12</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-2-what-s-changed">What's Changed</h2>
+<p>* feat(menu): AccountMenu switches accounts by @catomean in https://github.com/bitbaum/accountkit/pull/89</p>
+<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.27.1...v0.28.0</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.27.1">v0.27.1</a><time datetime="2026-11-10T10:37:29Z">2026-11-10</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-3-what-s-changed">What's Changed</h2>
 <p>* chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/80 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/81 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/82 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/83 * docs(agents): the org rules block, generated from bitbaum/fleet by @catomean in https://github.com/bitbaum/accountkit/pull/84 * chore(deps-dev): bump the dev group with 6 updates by @dependabot[bot] in https://github.com/bitbaum/accountkit/pull/85 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/86 * chore(deps): one @bitbaum/* glob in minimumReleaseAgeExclude by @catomean in https://github.com/bitbaum/accountkit/pull/87 * fix(peer): accept @bitbaum/mail-kit 0.3 and 0.4 as the optional mail peer by @catomean in https://github.com/bitbaum/accountkit/pull/88</p>
-<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.27.0...v0.27.1</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.27.0">v0.27.0</a><time datetime="2026-11-02T23:54:33Z">2026-11-02</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-1-what-s-changed">What's Changed</h2>
+<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.27.0...v0.27.1</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.27.0">v0.27.0</a><time datetime="2026-11-02T23:54:33Z">2026-11-02</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-4-what-s-changed">What's Changed</h2>
 <p>* feat(screens): a product's own code to sign in, and a claim form (#67) by @catomean in https://github.com/bitbaum/accountkit/pull/79</p>
-<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.26.1...v0.27.0</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.26.1">v0.26.1</a><time datetime="2026-11-02T23:14:52Z">2026-11-02</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-2-what-s-changed">What's Changed</h2>
-<p>* chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/77 * fix(client): Lightning's client plugin no longer breaks createAuthClient by @catomean in https://github.com/bitbaum/accountkit/pull/78</p>
-<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.26.0...v0.26.1</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.26.0">v0.26.0</a><time datetime="2026-11-02T22:49:11Z">2026-11-02</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-3-what-s-changed">What's Changed</h2>
-<p>* chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/72 * feat(mail): the shared mailer takes a product's own template and own mail by @catomean in https://github.com/bitbaum/accountkit/pull/73 * chore(deps): raise shared package floors to published versions by @catomean in https://github.com/bitbaum/accountkit/pull/74 * feat(auth): Lightning login (LNURL-auth, LUD-04), opt-in per deployment by @catomean in https://github.com/bitbaum/accountkit/pull/75 * feat(screens): a product's own GitHub app on the shared screens by @catomean in https://github.com/bitbaum/accountkit/pull/76</p>
-<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.25.0...v0.26.0</p></div></details></li><li><div class="pkg-release-head"><a href="https://github.com/bitbaum/accountkit/releases/tag/v0.25.0">v0.25.0</a><time datetime="2026-11-02T21:32:29Z">2026-11-02</time></div><details><summary>Release notes</summary><div class="record"><h2 id="release-4-what-s-changed">What's Changed</h2>
-<p>* feat(auth): the sign-in link's email also carries a code to type on the page by @catomean in https://github.com/bitbaum/accountkit/pull/70</p>
-<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.24.1...v0.25.0</p></div></details></li></ol>
-      <details class="pkg-document"><summary>Recent source changes</summary><p>Repository activity can include unreleased work; it is not a list of deployed changes.</p><ol class="pkg-source-changes"><li><a href="https://github.com/bitbaum/accountkit/commit/90f8e06f43cfbd4ea20104b6fdb07eeb7e24323a">release v0.27.1</a> <time datetime="2026-11-10T10:37:27Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/d17836057a28b8dff92814afb429bbac48309226">fix(peer): accept @bitbaum/mail-kit 0.3 and 0.4 as the optional mail peer (#88)</a> <time datetime="2026-11-10T10:30:01Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/572a0267e12d419a48c5db13baeb7ca416f44993">chore(deps): exempt every @bitbaum package from minimumReleaseAge with one glob (#87)</a> <time datetime="2026-11-10T07:17:44Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/2a89c46fc247f4fa3d810bb5b567c27fcd717306">chore(deps): raise shared package floors to published versions (#86)</a> <time datetime="2026-11-10T06:04:25Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/76eb7dea9aaff2084674c8df2df063a2f5e18a01">chore(deps-dev): bump the dev group with 6 updates (#85)</a> <time datetime="2026-11-08T02:44:47Z">2026-11-08</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/b1de89ae863637417313f9c099dd31cce7412222">docs(agents): the org rules block, generated from bitbaum/fleet (#84)</a> <time datetime="2026-11-06T08:49:47Z">2026-11-06</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/fb7ea2f69e1c769a402e72f5ff1f21fe7e017188">chore(deps): raise shared package floors to published versions (#83)</a> <time datetime="2026-11-03T08:38:08Z">2026-11-03</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/6471c8ff176dd6485563847b28c196019ea2283c">chore(deps): raise shared package floors to published versions (#82)</a> <time datetime="2026-11-03T08:15:38Z">2026-11-03</time></li></ol></details>
+<p><strong>Full Changelog</strong>: https://github.com/bitbaum/accountkit/compare/v0.26.1...v0.27.0</p></div></details></li></ol>
+      <details class="pkg-document"><summary>Recent source changes</summary><p>Repository activity can include unreleased work; it is not a list of deployed changes.</p><ol class="pkg-source-changes"><li><a href="https://github.com/bitbaum/accountkit/commit/d40b44dbcee5d022f533bbff45837c1040f653b8">release v0.30.0</a> <time datetime="2026-11-13T11:07:19Z">2026-11-13</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/f1c5c7c16ca722d0d9b3e6c123abeee16ae74650">feat(menu): rows shown only below 768px (shown: &quot;narrow&quot;) (#95)</a> <time datetime="2026-11-13T10:53:47Z">2026-11-13</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/d0cc4b528b1ad14f8a4bc67fc3b08acd9e793a8d">chore(deps): raise shared package floors to published versions (#94)</a> <time datetime="2026-11-13T10:42:05Z">2026-11-13</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/68e1ffaea3a3c4dfbc29622de55d44b3b58e7a85">fix(auth): OrangeCat first among the &quot;Continue with …&quot; buttons (#93)</a> <time datetime="2026-11-12T10:11:31Z">2026-11-12</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/f8d61aa7200e67c76e7b6ff012cf5e3e2514e3fc">feat(menu): AccountControl, a panel that stays on screen, remote session read (#92)</a> <time datetime="2026-11-12T09:40:08Z">2026-11-12</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/574e262095ba95a01a7e2ea807f9b5a60ed6a81b">release v0.29.0</a> <time datetime="2026-11-12T05:23:16Z">2026-11-12</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/08e2e3a666bd3a9b0078abfd07e47639f01432b2">feat(menu): AccountMenu shows what waits in another account (#91)</a> <time datetime="2026-11-12T05:13:07Z">2026-11-12</time></li><li><a href="https://github.com/bitbaum/accountkit/commit/9d61706fe3f9650d97dbf86b2183dde746027e01">feat(oidc): the shared sign-in and OrangeCat are told the page's language (ui_locales) (#90)</a> <time datetime="2026-11-12T04:29:57Z">2026-11-12</time></li></ol></details>
       <a class="textlink" href="https://github.com/bitbaum/accountkit/releases">All releases</a> · <a class="textlink" href="https://github.com/bitbaum/accountkit/tags">All tags</a>
     </section>
     <section class="wrap pkg-reference-section" id="used-by" aria-labelledby="consumers-title">
@@ -414,7 +479,7 @@ export const { GET, POST } = compat.route;</code></pre>
     <section class="wrap pkg-reference-section" id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Sources and verification</h2>
       <p>Install commands and declared consumers come from <a class="textlink" href="https://github.com/bitbaum/fleet/blob/main/registers/packages.json">Fleet’s generated registry</a>. Documentation and release notes come from the package repository. The catalogue does not certify production journey coverage.</p>
-      <p class="caption">Documentation from <a href="https://github.com/bitbaum/accountkit/blob/90f8e06f43cfbd4ea20104b6fdb07eeb7e24323a/">source commit <code>90f8e06f43cf</code></a> · 2026-11-10. Source documentation can include work beyond the registry release.</p>
+      <p class="caption">Documentation from <a href="https://github.com/bitbaum/accountkit/blob/d40b44dbcee5d022f533bbff45837c1040f653b8/">source commit <code>d40b44dbcee5</code></a> · 2026-11-13. Source documentation can include work beyond the registry release.</p>
       <a class="textlink" href="https://github.com/bitbaum/accountkit/actions">Package verification runs</a>
     </section>
     <div class="wrap"><div class="pager"><a href="/packages/mail-kit/">&larr; mail-kit</a><a href="/packages/">All packages</a><a href="/packages/ai-kit/">ai-kit &rarr;</a></div></div>
@@ -433,12 +498,12 @@ export const { GET, POST } = compat.route;</code></pre>
       });
     }
   </script>
-  <footer>
+  <footer id="site-map">
     <div class="wrap">
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="mark" href="/"><svg viewBox="0 0 100 100" role="img" aria-label="bitbaum"><path d="M50.0 86.5L50.0 54.6M50.0 54.6L37.9 36.6M37.9 36.6L24.2 31.1M24.2 31.1L14.4 33.1M24.2 31.1L18.6 22.7M37.9 36.6L37.9 21.8M37.9 21.8L32.2 13.5M37.9 21.8L43.5 13.5M50.0 54.6L62.1 36.6M62.1 36.6L62.1 21.8M62.1 21.8L56.5 13.5M62.1 21.8L67.8 13.5M62.1 36.6L75.8 31.1M75.8 31.1L81.4 22.7M75.8 31.1L85.6 33.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>bitbaum</a>
-          <p>AI-native products on infrastructure that is open by construction. Built in Zürich.</p>
+          <p>A studio in Zürich, and a place for builders who work with agents. Agents do the typing; a person owns the judgement.</p>
           <div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-set-theme="light" title="Light" aria-label="Light">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg>
@@ -460,29 +525,31 @@ export const { GET, POST } = compat.route;</code></pre>
       </button>
         </div>
         <nav aria-label="Explore">
-          <h2 class="label">Explore</h2>
-          <a href="/work/">The work</a>
-          <a href="/map/">The map</a>
+          <p class="label">Explore</p>
+          <a href="/work/">Work</a>
           <a href="/builders/">Builders</a>
+          <a href="/packages/" aria-current="page">Packages</a>
+          <a href="/map/">The map</a>
           <a href="/studio/">About bitbaum</a>
           <a href="/roadmap/">Roadmap</a>
           <a href="/changelog/">Changelog</a>
           <a href="https://orangecat.ch/articles" rel="noopener">Writing ↗</a>
         </nav>
-        <nav aria-label="Build with us">
-          <h2 class="label">Build with us</h2>
+        <nav aria-label="Builders">
+          <p class="label">Builders</p>
           <a href="/builders/#join">Become a builder</a>
-          <a href="/academy/">Systems design pilot</a>
-          <a href="/portal/">Open your portal</a>
-          <a href="/packages/" aria-current="page">Packages (for developers)</a>
+          <a href="/builders/#builders">Find a builder</a>
+          <a href="/academy/">Systems design course</a>
+          <a href="/portal/">Open your application or request</a>
+          <a href="https://loki.orangecat.ch/studio/partner" rel="noopener">Builder sign-in ↗</a>
           <a href="https://github.com/bitbaum" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/bitbaum/.github/blob/main/CONTRIBUTING.md" rel="noopener">Contributing ↗</a>
         </nav>
         <nav aria-label="The studio">
-          <h2 class="label">The studio</h2>
-          <a href="/hire/">Engagements and rates</a>
+          <p class="label">The studio</p>
+          <a href="/hire/">Hire the studio</a>
           <a href="/hire/#waitlist">Join the waitlist</a>
-          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki)</a>
+          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki) ↗</a>
         </nav>
       </div>
       <p class="foot-note">bitbaum is built in Zürich, in the open.</p>
@@ -492,32 +559,34 @@ export const { GET, POST } = compat.route;</code></pre>
     <div class="wrap">
       <div class="menu-actions">
         <a class="btn primary" href="/#start">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn secondary" href="/#ask">Ask anything <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn secondary" href="/builders/">Become a builder</a>
       </div>
       <nav aria-label="Explore">
-        <h2 class="label">Explore</h2>
-        <a href="/work/">The work</a>
-          <a href="/map/">The map</a>
+        <p class="label">Explore</p>
+        <a href="/work/">Work</a>
           <a href="/builders/">Builders</a>
+          <a href="/packages/" aria-current="page">Packages</a>
+          <a href="/map/">The map</a>
           <a href="/studio/">About bitbaum</a>
           <a href="/roadmap/">Roadmap</a>
           <a href="/changelog/">Changelog</a>
           <a href="https://orangecat.ch/articles" rel="noopener">Writing ↗</a>
       </nav>
-      <nav aria-label="Build with us">
-        <h2 class="label">Build with us</h2>
+      <nav aria-label="Builders">
+        <p class="label">Builders</p>
         <a href="/builders/#join">Become a builder</a>
-          <a href="/academy/">Systems design pilot</a>
-          <a href="/portal/">Open your portal</a>
-          <a href="/packages/" aria-current="page">Packages (for developers)</a>
+          <a href="/builders/#builders">Find a builder</a>
+          <a href="/academy/">Systems design course</a>
+          <a href="/portal/">Open your application or request</a>
+          <a href="https://loki.orangecat.ch/studio/partner" rel="noopener">Builder sign-in ↗</a>
           <a href="https://github.com/bitbaum" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/bitbaum/.github/blob/main/CONTRIBUTING.md" rel="noopener">Contributing ↗</a>
       </nav>
       <nav aria-label="The studio">
-        <h2 class="label">The studio</h2>
-        <a href="/hire/">Engagements and rates</a>
+        <p class="label">The studio</p>
+        <a href="/hire/">Hire the studio</a>
           <a href="/hire/#waitlist">Join the waitlist</a>
-          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki)</a>
+          <a href="https://loki.orangecat.ch/commission" rel="noopener">Build it yourself (free Loki) ↗</a>
       </nav>
       <div class="menu-theme"><span class="label">Theme and weather</span><div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-set-theme="light" title="Light" aria-label="Light">

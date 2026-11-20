@@ -2,13 +2,65 @@
 
 Completed changes are recorded here; unfinished work stays in [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-15 — The site's chat runs chatkit 0.44
+
+- `@bitbaum/chatkit` goes from 0.22 to 0.44 (`^0.44.0`), and `site/dist/chat.js` is rebuilt from it. The chat on the home page, every project page and `/hire/` gets the package's later fixes, among them the microphone and Improve respecting a box's length limit (0.28.1) and the box keeping one shape inside the site's own styles (0.39.1, 0.40.1). The changelog from 0.22 to 0.44 lists nothing that breaks for this site, and its code did not change. There is no other box on the site where a person writes prose: the remaining fields are the email field for a person's reply and two search boxes.
+
+## 2026-11-12 — What two adversarial reviews found
+
+The two changes below were read again by reviewers told to break them. Ten findings held; a scan of every page at twice the text size, added to settle two of them, found more of the same kind. The fixes were then reviewed the same way before they were opened for merge, and that review found nine more that held, all made by the fixes themselves: six in what a visitor sees and three in the new checks. All are fixed here, and each now has a check.
+
+- "Request this builder" landed at the top of `/hire/`, with the line saying who was asked for 5,400px down on a phone. Arriving with a builder chosen now goes to the box, which names the builder; the cursor is not put in it, so no keyboard opens unasked. A reader who has already started down the page is not taken anywhere.
+- After the first message the page jumped up about 300px and left the receipt and the box under the fold, with the cursor still in the box. Both stay on screen, after a failed send too, in the contact box and in the small chat on the home page and every project page. A reader who scrolls away while a reply is pending is left where they are: the first version of this fix pulled them 500px back down when the reply arrived. The cause is in the chat package and is fixed there as well (chatkit #88).
+- A link to the box ("Join the waitlist") put the cursor in it while it was still two screens down on a phone, which opens the keyboard over the text. The box takes the cursor only when it is in sight, and the page is asked once it has come to rest: asked while it was still gliding, a box about to be on screen on a desk was left without the cursor.
+- `/builders/` said an approved builder publishes a profile and that it is shown "when you say so". The builder proposes it and the studio reviews it before it is listed; the page says that.
+- `/hire/` promised a reply "in your private portal" for every request, its questions said the only email is the one about a slot, and the box offered "the reply by email" to everyone. A first message with no website address gets a page that follows the note, not a portal, and an email address gets a link to that page; nothing mails a person's reply to a note. The page, the prompt and what the box says after an address now say what happens for each kind of request.
+- "A studio and its builders" in the footer, the home page's description and the picture a shared link shows. No builder is listed yet. The footer and the description read "A studio in Zürich, and a place for builders who work with agents."; the picture says the same without the city.
+- `/solon/` and `/loki/` still called Solon's four closed kinds of decision fixed "red lines" after the map stopped. Each organisation can change that list by a vote, and both pages say so.
+- At twice the text size on a phone: `/studio/`, the home page and eight project pages were wider than the screen, the "what happens next" lists broke words letter by letter, and badges and prices on `/hire/`, `/map/` and `/work/` were cut off by their cards. Every page is clean at 320px and 390px. At the normal size nothing moves: no button label and no link in running text takes more lines than before, at eight widths from 320px to 1440px. (The first version of this fix made ten button labels wrap on phones and split two-word links on `/studio/` across lines.)
+- A file that is not a picture, sent with no words, filed a request that said "See the picture." It now says why beside the box, files nothing, lets go of the file, and starts no conversation.
+- On a phone the three kinds of button are one size. Without JavaScript the menu link sits at the right edge, where the button is. A portal entry with no time shows no time, not 1 January 1970. A directory entry prints only the parts of a profile that exist ("null · undefined" was a rate line), offers "Request this builder" only with an id `/hire/` accepts, and "View their work" only for a web address.
+- The checks themselves: "opens at the top" fails when the chat never loads (it passed). The contrast check reads the contact box after a message is sent and fails if no reply or receipt appears, and reads every kind of weather or none. The large-text check covers every page at two widths with the chat loaded (it covered five pages at one width, before the chat), and catches text cut off by its own card inside the screen. `check-hire` pins the box and the receipt on screen after a message and after a failure, the arrival with a builder, the cursor after the page glides, the reader who scrolls away, and the file that is not a picture. Nine of its new cases fail on the site as it was published before this change.
+
+## 2026-11-12 — BiasLens is on the site
+
+- BiasLens (biaslens.orangecat.ch) was running and listed on Loki's fleet map, but had no editorial line, so the site hid it. It now has a page (`/biaslens/`) linking the live site and its source, a place on `/work/` under Products, and a loop on `/map/` ("Reading the news"). The words come from the BiasLens README.
+- Its page carries its own problem, solution and direction: the fleet profile still describes "a per-article dashboard with bias scores", which BiasLens does not do and says it does not do. The profile should be corrected at its source; until then the site does not repeat it.
+- No screenshot yet (`shot: false`): none could be taken where this change was made. Remove the flag and run `node site/shots.mjs biaslens` to add one; with it, BiasLens also joins the products shown on the home page.
+- Its live status is the one probe this change made (`live.snapshot.json`: 200, running).
+
+## 2026-11-12 — Readable on the real sky, and the assistant says who it is
+
+- Text was measured against the sky as it is painted, not against its cream base. In the light theme the top of the sky is blue, and small grey text over it read 2.4:1 to 3.0:1 where 4.5:1 is the line; in rain even the main text fell to 3.3:1. Secondary text is now near the ink, the day rain sky is a bright overcast, and the contrast check measures every page against the darkest day sky as well. The dark theme's smallest labels are lighter.
+- At the door on `/hire/` and `/builders/`, the first thing that answers is Loki, and it now says so: "Loki, the studio's assistant" stands over the prompt and every line it speaks. The card that promised "a reply from a person" says what happens: questions now, a person's answer later.
+- `/hire/` shows the rates before the detour to Loki, and beside the box it says what happens when a message is sent.
+- `/work/`, `/packages/` and every project page show their content on the first screen. An empty band a screen tall, left over from a floor that had moved, sat under each headline.
+- Package names stay on one line. They broke mid-word ("threadk / it") on 15 of 18 tiles on a phone.
+- The builders page and the course end with "Apply as a builder", not "Start a project".
+- A wrong address gets a page with the header and four ways on (once Caddy is told to serve it; see `site/DEPLOY.md`).
+- Words the site's own rules forbid are gone from public pages: "client" on `/work/` and `/private/`, "partner" in the course. The map no longer calls Solon's starting rules "red lines". evig's story no longer attributes it to another organisation, and Hirnli's no longer claims daily use that nothing here can check.
+- Dates in the portal read "30 Sept 2026, 14:05", not "9/30/2026, 12:00:00 AM".
+
+## 2026-11-12 — Pages open at the top, and builders get a door
+
+- `/hire/` and `/builders/` opened scrolled down to the contact box: 3,400px down on a desk, 5,500px on a phone, past the headline and the prices. The chat's thread took the page to its own end when it loaded. Both pages now open at their top, the greeting stands above the box as a prompt, and the browser check fails if any page opens anywhere but its top. The cause is fixed in the chat package too (chatkit #84).
+- The home page has two doors on its first screen: "Start a project" and "Become a builder". A new section, "Build here, under your own name", says what a builder gets.
+- `/builders/` is a landing page for builders: what an approved builder gets, how approval works, the application with what happens next beside it, then the directory. It says in words that no builder is listed yet and nobody is promised work.
+- After a request is sent, its private link appears above the box, where the reply names it. It used to appear under the box, off the screen. On the portal, "Copy your private link" copies it; the old control reloaded the page.
+- "Request this builder" keeps the builder when the first message has no website address, and the page says who was asked for.
+- A brief brought over from Loki takes the visitor to the filled box and says it arrived.
+- The header, the menu and the footer use one word per place: Work, Builders, Packages, Studio. The phone menu is no longer see-through, keeps the keyboard inside it while open, and without JavaScript the menu button leads to the site map in the footer.
+- One button shape. Three families of button, 2px apart in every dimension, are now one with three fills. Step titles in a row sit on one line; four of a kind are two and two.
+- The picture a shared link shows carries the site's tree mark and green. It still carried an older mark and OrangeCat's orange.
+- `/packages/` gets its "Where next" buttons back; `/academy/` no longer sends someone who has not applied to an empty portal.
+
 ## 2026-11-11 — Two missing projects, the method, and search that forgives typos
 
-- Kivvi (an ERP for goods with a second life, in development) and BiasLens (read an article claim by claim, public beta) are running and on Loki's map, but had no page here. Both now have one, with a screenshot, a place on `/work/` and a loop on `/map/`.
+- Kivvi (an ERP for goods with a second life, in development) is running and on Loki's map, but had no page here. It now has one, with a screenshot, a place on `/work/` and a loop on `/map/`. BiasLens, which got its page on 2026-11-12, gets its screenshot.
 - The home page says how the work gets done: from idea to a running service in one place, on shared packages (counted from Fleet's register, not typed), with Loki as the same system for anyone who wants to build their own.
 - The search boxes on `/work/` and `/packages/` use `@bitbaum/searchkit`: "lokki" finds Loki, "acount" finds accountkit, "zurich" finds Zürich. listkit still owns the filters, sort and URL.
 - A venture links its screenshot only when the capture exists, so a failed capture can no longer publish a broken image.
-- chatkit 0.23 and design-tokens 1.5.2. The build copies only the font files `tokens.css` loads.
+- design-tokens 1.5.2. The build copies only the font files `tokens.css` loads.
 
 ## 2026-11-11 — No more broken pictures on the figures
 

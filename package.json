@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@bitbaum/bip-kit": "^0.6.1",
-    "@bitbaum/chatkit": "^0.23.0",
+    "@bitbaum/chatkit": "^0.44.0",
     "@bitbaum/design-tokens": "1.5.2",
     "@bitbaum/searchkit": "^0.2.3",
     "listkit": "npm:@bitbaum/listkit@^0.2.2",

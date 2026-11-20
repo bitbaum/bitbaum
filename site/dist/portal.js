@@ -16,6 +16,9 @@ function el(tag, attributes = {}, ...children) {
   return node;
 }
 const text = (copy, className = "") => el("p", { class: className, text: copy ?? "" });
+// "9/30/2026, 12:00:00 AM" is a log line. A person reads "30 Sept 2026, 14:05".
+// No time given is no time shown: `new Date(null)` is 1 January 1970.
+const when = (at) => { const d = at == null || at === "" ? null : new Date(at); return !d || Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(d); };
 const button = (copy) => el("button", { type: "submit", class: "btn primary", text: copy });
 const link = (copy, href, className = "textlink") => el("a", { href, class: className, text: copy });
 function field(form, name, title, { type = "text", max = 2000, required = true, value = "", options, min } = {}) {
@@ -52,13 +55,75 @@ function remember(access) {
   const recent = Array.isArray(stored) ? stored : [];
   save("bitbaum:portal:recent", [access, ...recent.filter((r) => r.id !== access.id)].slice(0, 10));
 }
-async function directory(root) {
+// The private link is the only key to a request, and the address bar no
+// longer shows it. "Copy" has to copy: the old control was a link to this
+// same page, which reloaded it and left the clipboard empty.
+function copyLink(access) {
+  const url = portalUrl(access);
+  const told = el("p", { role: "status", class: "caption", hidden: true });
+  const copy = el("button", { type: "button", class: "btn secondary", text: "Copy your private link" });
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      told.textContent = "Copied. Keep it somewhere safe: this link is the only key to this request.";
+    } catch {
+      // No clipboard (an insecure page, a refused permission): show the link
+      // itself, selected, so it can be copied by hand.
+      const shown = el("input", { type: "text", readonly: true, class: "portal-link", "aria-label": "Your private link", value: url });
+      told.replaceChildren("Copy it from here: ", shown);
+      told.hidden = false;
+      shown.focus(); shown.select();
+      return;
+    }
+    told.hidden = false;
+  });
+  return el("div", { class: "portal-keep" }, copy, told);
+}
+// A profile's link is whatever its builder wrote. Only a web address becomes
+// a link on this origin.
+const webUrl = (raw) => { try { const u = new URL(raw); return u.protocol === "https:" || u.protocol === "http:" ? u.href : ""; } catch { return ""; } };
+async function directory(root, again = false) {
   root.replaceChildren(text("Checking builder availability…", "caption"));
+  // "Check again" removes the button that had the keyboard's place. Hand it
+  // to what replaced the button, so the next Tab starts from the answer.
+  // The answer's first words take it, not the whole grid: a focus ring drawn
+  // round the grid was a 350px box whose top edge ran into the heading above.
+  const settle = (...nodes) => {
+    root.replaceChildren(...nodes);
+    if (!again) return;
+    const first = root.querySelector("h3, .portal-error") ?? root;
+    first.tabIndex = -1;
+    first.focus({ preventScroll: true });
+  };
   try {
     const data = await api(root.dataset.apiOrigin, "/api/studio-partners");
-    if (!data.partners?.length) { root.replaceChildren(text("No approved, available builder is listed yet. Build it yourself with Loki, or send the studio a brief while the first applications are reviewed."), link("Use free Loki", root.dataset.apiOrigin + "/commission", "btn secondary"), link("Send the studio a brief", "/hire/#waitlist", "btn secondary")); return; }
-    root.replaceChildren(...data.partners.map((p) => el("article", { class: "portal-card" }, el("h3", { text: p.name }), text(p.headline), text(`${p.rate} · ${p.availability}`), ...(p.coursePassed ? [text("Passed the bitbaum systems design course", "caption")] : []), link("View their work", p.url), link("Request this builder", `/hire/#partner=${p.id}`, "btn primary"))));
-  } catch (err) { const retry = el("button", { type: "button", class: "btn secondary", text: "Check again" }); retry.addEventListener("click", () => directory(root)); root.replaceChildren(text(err.message, "portal-error"), retry, link("Use free Loki", root.dataset.apiOrigin + "/commission")); }
+    // A profile is what its builder wrote, so any part of it can be missing:
+    // only what is there is printed ("null · undefined" was a rate line), and
+    // an entry with no name is not a profile anyone can ask for.
+    const said = (v) => (typeof v === "string" ? v.trim() : "");
+    const listed = (Array.isArray(data.partners) ? data.partners : []).filter((p) => said(p?.name));
+    if (!listed.length) {
+      // An empty list is a state with a way forward, drawn as one block: what
+      // is true, then what a customer and a builder can each do now.
+      settle(el("div", { class: "portal-empty" },
+        el("h3", { text: "No builder is listed yet." }),
+        text("The first applications are being reviewed, and a profile appears here only when its builder is approved and available. Until then, build it yourself with Loki, or send the studio a brief."),
+        el("div", { class: "portal-empty-actions" }, link("Use free Loki", root.dataset.apiOrigin + "/commission", "btn secondary"), link("Send the studio a brief", "/hire/#waitlist", "btn secondary"), link("Apply as a builder", "#join", "btn secondary"))));
+      return;
+    }
+    // A request can only name a builder by an id /hire/ accepts; a card
+    // without one offers no button that would silently drop the choice.
+    settle(...listed.map((p) => el("article", { class: "portal-card" }, el("h3", { text: said(p.name) }),
+      said(p.headline) ? text(said(p.headline)) : null,
+      said(p.rate) || said(p.availability) ? text([said(p.rate), said(p.availability)].filter(Boolean).join(" · ")) : null,
+      ...(p.coursePassed ? [text("Passed the bitbaum systems design course", "caption")] : []),
+      webUrl(p.url) ? link("View their work", webUrl(p.url)) : null,
+      /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i.test(p.id) ? link("Request this builder", `/hire/#partner=${p.id}&name=${encodeURIComponent(said(p.name))}`, "btn primary") : null)));
+  } catch (err) {
+    const retry = el("button", { type: "button", class: "btn secondary", text: "Check again" });
+    retry.addEventListener("click", () => directory(root, true));
+    settle(el("div", { class: "portal-empty" }, text(err.message, "portal-error"), el("div", { class: "portal-empty-actions" }, retry, link("Use free Loki", root.dataset.apiOrigin + "/commission", "btn secondary"))));
+  }
 }
 function portal(root) {
   let access = null;
@@ -117,7 +182,7 @@ function portal(root) {
     const heading = el("section", { class: "portal-card" }, el("h2", { text: request.status.title }), text(request.status.next), text(request.changes, "portal-words"));
     if (request.website) heading.append(el("a", { href: request.website, target: "_blank", rel: "noreferrer", class: "textlink", text: request.website }));
     if (request.offer) heading.append(text(`${request.offer.name} · ${request.offer.price} · ${request.offer.shape}`), text(request.offer.what));
-    heading.append(link("Copy or save this private portal link", portalUrl(access)));
+    heading.append(copyLink(access));
     content.append(heading); preview(content, request, true);
     if (request.partner) {
       const p = request.partner;
@@ -174,7 +239,7 @@ function portal(root) {
     }
     actionForm(content, "Send a reply", "message", [{ name: "body", title: "Add context or answer the reviewer", type: "textarea" }], (v) => ({ body: v.body }));
     const history = el("section", { class: "portal-card" }, el("h2", { text: "Request history" }));
-    for (const event of request.history) history.append(el("article", { class: "portal-history" }, text(`${event.actor} · ${new Date(event.at).toLocaleString()}${event.version ? ` · version ${event.version}` : ""}`, "caption"), text(event.body, "portal-words")));
+    for (const event of request.history) history.append(el("article", { class: "portal-history" }, text([event.actor, when(event.at), event.version ? `version ${event.version}` : ""].filter(Boolean).join(" · "), "caption"), text(event.body, "portal-words")));
     content.append(history);
     const refresh = el("button", { type: "button", class: "btn secondary", text: "Refresh status" }); refresh.addEventListener("click", load); content.append(refresh);
     root.replaceChildren(content);
@@ -212,8 +277,8 @@ function portal(root) {
     again.addEventListener("submit", async (event) => {
       event.preventDefault();
       const send = again.querySelector("button[type=submit]"); if (send.disabled) return; send.disabled = true;
-      try { const data = await api(root.dataset.apiOrigin, "/api/studio-recover", { body: { email: mail.value.trim(), company: trap.value } }); told.textContent = data.message ?? "If that address belongs to a request, a fresh link is on its way to it."; }
-      catch (err) { told.textContent = err.message; }
+      try { const data = await api(root.dataset.apiOrigin, "/api/studio-recover", { body: { email: mail.value.trim(), company: trap.value } }); told.className = ""; told.textContent = data.message ?? "If that address belongs to a request, a fresh link is on its way to it."; }
+      catch (err) { told.textContent = err.message; told.className = "portal-error"; }
       finally { told.hidden = false; send.disabled = false; }
     });
     content.append(again);

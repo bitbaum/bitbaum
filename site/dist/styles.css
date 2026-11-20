@@ -89,14 +89,20 @@
    secondary ≥ 5.9:1, tertiary ≥ 4.7:1, green ≥ 4.9:1. Dark mode is untouched.
    site/check-contrast.mjs fails the build if any text drops below AA again. */
 :root:not(.dark) {
-  --fg-2: #4d4a45;
-  --fg-3: #5c5851;
+  /* Measured against the sky as it is painted, not against its warm base: the
+     top of the day sky is a blue of luminance 0.26, and text scrolls over it.
+     On that, #4d4a45 was 2.99:1 and #5c5851 2.39:1. Both are now near the ink,
+     and hierarchy in the light theme is carried by size and weight.
+     check-contrast.mjs measures every page against that blue as well. */
+  --fg-2: #242220;
+  --fg-3: #262422;
   --ok: #185c34;
 }
 
 /* Dark keeps the shared roles except the faintest one: tertiary measured
    4.1:1 on the raised panels; #8f8f8f holds 4.6:1 on every dark surface. */
-.dark { --fg-3: #8f8f8f; }
+/* #8f8f8f read 3.2 to 3.8:1 where a night cloud drifts behind small text. */
+.dark { --fg-3: #a3a3a3; }
 
 /* Dark roles come from @bitbaum/design-tokens (.dark). Site-only cinema scrims. */
 .dark {
@@ -153,11 +159,17 @@ img { max-width: 100%; display: block; }
 .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-3); }
 
 /* ─── actions ─────────────────────────────────────────────────────────── */
-.btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.6rem; border-radius: 3px; font-weight: 600; font-size: 0.78rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; border: 1px solid transparent; transition: background 140ms ease, border-color 140ms ease, color 140ms ease; white-space: nowrap; }
+/* One button, three fills. The box, the type and the corner are the same
+   wherever a button stands: accent (the one thing this screen is for), ink
+   (an action inside the page) and outline (the other choice beside it). There
+   were three families here, 2px apart in every dimension. */
+.btn, .btn-frame, .btn-frame-accent { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; padding: 0 1.6rem; border: 2px solid transparent; border-radius: var(--radius); font-weight: 700; font-size: 0.78rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; transition: background 140ms ease, border-color 140ms ease, color 140ms ease, filter 140ms ease; }
 .btn.primary { background: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { background: var(--accent-hover); }
-.btn.secondary { border-color: var(--line-2); color: var(--fg); background: hsl(var(--surface-base) / 0.4); backdrop-filter: blur(6px); }
-.btn.secondary:hover { border-color: var(--fg); background: hsl(var(--text-primary) / 0.08); }
+.btn.secondary, .btn-frame { color: var(--fg); border-color: currentColor; background: transparent; }
+.btn.secondary:hover, .btn-frame:hover { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.btn-frame-accent { color: var(--on-baum); background: var(--baum); }
+.btn-frame-accent:hover { filter: brightness(1.08); }
 .btn .arrow { transition: transform 120ms ease; }
 .btn:hover .arrow { transform: translateX(3px); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -192,6 +204,13 @@ img { max-width: 100%; display: block; }
   .top-links, .top-cta { display: none; }
   .menu-btn { display: grid; }
 }
+@media (min-width: 900px) { .menu-fallback { display: none; } }
+/* Without scripts the link stands in for the button. The row's child is the
+   <noscript> itself, so the link's own auto margin did nothing and it sat
+   beside the wordmark. Only where scripts are off: with scripts on, a
+   <noscript> holds its markup as plain text, and showing it prints that text
+   in the header. */
+@media (scripting: none) { .top noscript { display: contents; } }
 
 /* The phone menu: a sheet under the header, the site's map in three groups,
    the two actions a visitor most likely came for at the top, 44px rows. */
@@ -250,7 +269,7 @@ img { max-width: 100%; display: block; }
    who does not yet know which of the projects is theirs. */
 .ask-section { border-top: 1px solid var(--line); }
 .ask { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: start; }
-.ask-copy { display: grid; gap: 1rem; justify-items: start; }
+.ask-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; justify-items: start; }
 /* The chat sits on the page's own sky. The Starry Night that was painted
    behind it is gone: the night sky itself carries a few Van Gogh stars
    (sky.mjs), past the first screen, faint. */
@@ -283,11 +302,6 @@ img { max-width: 100%; display: block; }
 .kicker.quiet { color: var(--fg-3); }
 .headline-caps { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.98; text-wrap: balance; }
 .section-title { margin-top: 1rem; font-size: clamp(1.9rem, 3.8vw, 3rem); color: var(--fg); }
-.btn-frame, .btn-frame-accent { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 48px; padding: 0 1.75rem; font-size: 0.76rem; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
-.btn-frame { color: var(--fg); border: 2px solid currentColor; }
-.btn-frame:hover { color: var(--bg); background: var(--fg); border-color: var(--fg); }
-.btn-frame-accent { color: var(--on-baum); background: var(--baum); border: 2px solid transparent; }
-.btn-frame-accent:hover { filter: brightness(1.08); }
 .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
@@ -328,8 +342,27 @@ img { max-width: 100%; display: block; }
 .partner-name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
 .partner-line { color: var(--fg-2); }
 .quiet-actions { margin-top: 1.5rem; }
+/* A quiet line under a scene hero's buttons: the way back in for someone who has been here. */
+.bleed-note { margin: 0.9rem 0 0; color: var(--fg); font-size: 0.92rem; line-height: 1.5; }
+.bleed-note a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+/* What happens after the one message: three short lines beside the box. */
+.next-steps { list-style: none; margin: 1.5rem 0 1.25rem; padding: 0; display: grid; gap: 0.85rem; container-type: inline-size; }
+.next-steps li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--line-2); color: var(--fg-2); line-height: 1.55; }
+.next-steps strong { color: var(--fg); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; padding-top: 0.25rem; }
+/* The label column is sized in rem, so it grows with the reader's text size
+   while the list does not: at 200% text on a phone the sentence was left 35px
+   and broke letter by letter. Measured in the reader's own text size, a list
+   this narrow puts the label above its sentence. */
+@container (max-width: 16rem) {
+  .next-steps li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .next-steps strong { padding-top: 0; }
+}
+.bleed-actions + .join-open { margin-top: 2rem; }
+.join-section .steps { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .steps { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
-.steps li { display: grid; gap: 0.7rem; padding-top: 1.25rem; border-top: 2px solid var(--fg); }
+/* align-content: start, or a row's spare height is shared between the three
+   lines and a title beside a longer paragraph sits 9px higher than its neighbours. */
+.steps li { display: grid; gap: 0.7rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--fg); }
 .step-title { font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
 .steps p { margin: 0; color: var(--fg-2); line-height: 1.6; }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
@@ -365,11 +398,20 @@ img { max-width: 100%; display: block; }
    look comes from chatkit.css over the design tokens; this only frames it. */
 .chat-card { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-raised); }
 .chat-card .ck-thread-wrap { max-height: min(60vh, 32rem); }
+/* The intake's greeting before anything is sent: the assistant's voice, without a turn's Copy and Listen. */
+.intake-prompt { margin: 0; color: var(--fg); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+.intake-who { display: block; margin-bottom: 0.35rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-2); }
+.intake-for { margin: 0; padding: 0.6rem 0.8rem; border-left: 2px solid var(--ok); color: var(--fg-2); font-size: 0.92rem; line-height: 1.5; }
+.intake-for strong { color: var(--fg); font-weight: 600; }
+/* Why a file was not taken: the same line as "Asking for …", in the warning colour. */
+.intake-note { border-left-color: var(--status); }
 /* chatkit's quiet ink is the shared --text-muted, which on these cards read 1.4:1
    (light) and 2.7:1 (dark) for "Copy" and "Try again". The site's own measured
    tertiary holds AA on both. */
 .chat-card { --ck-muted: var(--fg-3); }
-.chat-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+/* The receipt: the one thing to keep, so it is drawn as the thing to press. */
+.chat-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chat-links .chat-link { border-color: var(--fg); font-weight: 600; }
 .chat-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--fg); font-size: 0.9rem; }
 .chat-link:first-child { border-color: var(--fg); }
 .chat-link:hover { background: var(--bg-overlay); }
@@ -442,7 +484,7 @@ img { max-width: 100%; display: block; }
 .notice::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--status); transform: translateY(-1px); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip { position: absolute; left: var(--gutter); top: 0.5rem; z-index: 20; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: 3px; font-size: 0.8rem; font-weight: 600; transform: translateY(-200%); }
+.skip { position: absolute; left: var(--gutter); top: 0.5rem; z-index: 40; /* above the header (30), which covered it */ padding: 0.55rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: 3px; font-size: 0.8rem; font-weight: 600; transform: translateY(-200%); }
 .skip:focus { transform: translateY(0); }
 a.spec { color: inherit; transition: color 120ms ease; }
 a.spec:hover .spec-value { color: var(--accent); }
@@ -484,7 +526,14 @@ a.card:hover { border-color: var(--fg-3); background: hsl(var(--text-primary) / 
 /* A status word is one word: it never breaks, and a long name wraps beside it
    instead. Without this the phone rule below let "not live" stack one letter
    per line inside its pill (2026-10-18). */
-.card-top .pill { flex: none; white-space: nowrap; }
+.card-top .pill { flex: none; max-width: 100%; white-space: normal; }
+/* A badge beside a title stays whole. At 200% text on a 320px screen it was
+   wider than its card and was cut off by it. When the title has
+   less than 4.5rem left, the badge takes the next line, and wraps its own
+   words only if it is wider than the card. At normal text size no row
+   changes: the longest badge still fits beside a 4.5rem title at 320px. */
+.card:not(.pkg-card) > .card-body > .card-top { flex-wrap: wrap; }
+.card:not(.pkg-card) > .card-body > .card-top > .card-name { flex: 1 1 4.5rem; }
 a.card-name { color: inherit; text-decoration: none; }
 a.card-name:hover { color: var(--accent); }
 .card-what { color: var(--fg-2); font-size: 0.95rem; line-height: 1.5; }
@@ -527,6 +576,16 @@ a.card-name:hover { color: var(--accent); }
 .venture-depth { border-top: 1px solid var(--line); }
 .venture-depth .wrap { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
 .depth-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.section-title + .depth-blocks { margin-top: clamp(2rem, 4vw, 3rem); }
+/* Four of a kind are two and two, never three and one left over. */
+.depth-blocks.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(1.75rem, 3vw, 2.5rem); }
+@media (max-width: 700px) { .depth-blocks.pairs { grid-template-columns: minmax(0, 1fr); } }
+.depth-blocks + .caption { margin-top: 1.75rem; }
+/* A link here is a name ("origin register", "Software Heritage") and stays in
+   one piece: it moves to the next line whole. It may break only when it is
+   wider than its column, which happens at 200% text on a phone, where a link
+   that could not break ran 101px off the screen. */
+.depth-block p a { display: inline-block; max-width: 100%; color: inherit; border-bottom: 1px solid var(--line-2); }
 .depth-block { display: grid; gap: 0.6rem; align-content: start; padding-top: 1rem; border-top: 2px solid var(--fg); }
 .depth-block p { margin: 0; color: var(--fg); font-size: 1.05rem; line-height: 1.6; text-wrap: pretty; }
 .depth-does { display: grid; gap: 1rem; max-width: 52rem; }
@@ -535,8 +594,11 @@ a.card-name:hover { color: var(--accent); }
 .depth-does li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.55rem; height: 1px; background: var(--fg-3); }
 .depth-connects { margin: 0.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--fg-2); line-height: 1.55; }
 .depth-connects .label { display: block; margin-bottom: 0.3rem; }
-.depth-roadmap { display: grid; gap: 0.8rem; max-width: 52rem; }
-.depth-roadmap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+/* One column is `minmax(0, 1fr)`, never the default `auto`: an auto track is
+   as wide as its widest unbreakable content, which at 200% text made these
+   lists, the "ask" block and the work filters wider than a phone. */
+.depth-roadmap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; max-width: 52rem; }
+.depth-roadmap ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .depth-roadmap li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-raised); }
 .depth-progress { flex: 0 0 6rem; height: 4px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
 .depth-progress span { display: block; height: 100%; background: var(--fg); }
@@ -547,14 +609,14 @@ a.card-name:hover { color: var(--accent); }
 .work-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
 .work-side { position: sticky; top: calc(var(--nav-h) + 1rem); max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .work-filters-summary { display: none; }
-.work-side .filters { display: grid; gap: 1.4rem; padding: 0; border: 0; }
+.work-side .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 0; border: 0; }
 .work-side .filters[hidden] { display: none; }
-.filter-group { display: grid; gap: 0.55rem; }
-.chips.vertical { display: grid; gap: 0.3rem; }
-.chips.vertical .chip { justify-content: space-between; width: 100%; min-height: 40px; }
+.filter-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+.chips.vertical { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.chips.vertical .chip { justify-content: space-between; width: 100%; min-height: 44px; }
 .work-side .filter-search, .work-side .filter-sort { min-width: 0; font-size: 0.72rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; font-family: var(--mono); }
 .work-side .clear { margin-left: 0; justify-self: start; }
-.stage-help summary { cursor: pointer; font-size: 0.85rem; color: var(--fg-2); }
+.stage-help summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 0.85rem; color: var(--fg-2); }
 .stage-help .legend { grid-template-columns: 1fr; margin-top: 0.8rem; }
 .work-count { margin: 0 0 1rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-3); }
 .work-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
@@ -575,7 +637,7 @@ a.card-name:hover { color: var(--accent); }
   .work-filters-summary::after { content: "+"; font-size: 1.25rem; color: var(--fg-3); }
   .work-filters-box[open] .work-filters-summary::after { content: "−"; }
   .work-filters-box .filters { padding: 0 1rem 1.25rem; }
-  .chips.vertical { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+  .chips.vertical { grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr)); }
 }
 
 /* ─── "used by" / "built from": the same idiom in both directions ──────── */
@@ -601,7 +663,12 @@ a.card-name:hover { color: var(--accent); }
 /* margin-top:auto so every card in a row ends its links on the same line. */
 .pkg-links { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--fg-3); margin-top: auto; padding-top: 0.6rem; }
 .pkg-links a:hover { color: var(--fg); }
-.pkg-card .pkg-badges { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.35rem; }
+/* A package's name is one word and stays on one line: beside its badges it
+   broke as "threadk / it" on 15 of 18 tiles on a phone. Name above, badges
+   below, so the name has the whole tile. It is not forced onto one line:
+   at 200% text on a 320px screen a forced line was cut off by the tile. */
+.pkg-card .card-top { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.pkg-card .pkg-badges { display: inline-flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 0.35rem; }
 .pkg-version { color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .pkg-category { color: var(--fg-3); }
 .pkg-controls { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(14rem, 2fr) repeat(3, minmax(9rem, 1fr)); align-items: end; gap: 0.85rem; margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--line); background: var(--bg-raised); }
@@ -638,6 +705,8 @@ a.card-name:hover { color: var(--accent); }
 .caption { font-size: 0.85rem; color: var(--fg-3); line-height: 1.5; margin: 0; max-width: var(--measure-copy); }
 .pager { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--fg-2); }
 .pager a:hover { color: var(--fg); }
+/* Standalone links are targets: 44px on a desk too, not only on a phone. */
+.pager a, .venture-facts > div > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ─── prose pages ─────────────────────────────────────────────────────── */
 /* align-content: start, or the grid stretches its rows to match the taller
@@ -657,7 +726,7 @@ footer .wrap { display: grid; gap: clamp(2rem, 4vw, 3rem); }
 .loop .card-what, .loop .card-story { margin: 0; }
 .loop .label { display: block; margin-bottom: 0.15rem; }
 .loop-ventures { list-style: none; margin: 0.6rem 0 0; padding: 0.6rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 0.4rem; }
-.loop-ventures li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; min-width: 0; }
+.loop-ventures li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-width: 0; min-height: 44px; }
 .loop-ventures a { color: var(--fg); border-bottom: 1px solid var(--line-2); overflow-wrap: anywhere; }
 .loop-ventures a:hover { border-color: var(--fg-3); }
 .loop-gap { border-style: dashed; }
@@ -694,7 +763,7 @@ footer .wrap { display: grid; gap: clamp(2rem, 4vw, 3rem); }
   .home-stack-name { font-size: 1.05rem; }
   .home-stack-line { font-size: 0.79rem; }
   .stack-layer { grid-template-columns: 1fr; padding-block: 2.25rem; }
-  .ask { grid-template-columns: 1fr; }
+  .ask { grid-template-columns: minmax(0, 1fr); }
   .stack-layer.flip .stack-layer-copy { order: 0; }
   .stack-layer-shot { order: -1; position: static; }
   .home-section-head { align-items: flex-start; flex-wrap: wrap; }
@@ -709,7 +778,11 @@ footer .wrap { display: grid; gap: clamp(2rem, 4vw, 3rem); }
   .pkg-guidance, .pkg-result { grid-column: 1; }
   .uses .chips a, .uses .chips span, .chip { display: inline-flex; align-items: center; min-height: 44px; }
   .hero-cinema { min-height: 74vh; }
-  .btn { padding: 0 1.15rem; font-size: 0.72rem; }
+  /* One size on a phone, and it is the smaller one: at the larger type ten
+     labels that fitted on one line wrapped ("SEND THE STUDIO A / BRIEF").
+     Inline padding only, so a label that does wrap keeps the room above and
+     below it that the 1023px rule gives it. */
+  .btn, .btn-frame, .btn-frame-accent { padding-inline: 1.15rem; font-size: 0.72rem; }
   .grid, .grid.two, .grid.four { grid-template-columns: 1fr; }
   .hero { padding-top: var(--section-tight); }
   .eyebrow { font-size: 0.64rem; letter-spacing: 0.1em; padding: 0.35rem 0.7rem; }
@@ -1236,7 +1309,8 @@ html { overflow-x: clip; }
 }
 
 /* ─── the menu belongs to the night ─────────────────────────────────────── */
-.site-menu { background: color-mix(in srgb, var(--sky-base) 94%, transparent); border-top-color: rgb(var(--line-rgb) / 0.12); }
+/* Opaque: at 94% the page's headline showed through the sheet and its rows. */
+.site-menu { background: var(--sky-base); border-top-color: rgb(var(--line-rgb) / 0.12); }
 .site-menu nav:first-of-type a { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; border-bottom: 0; padding-block: 0.35rem; }
 .site-menu nav:not(:first-of-type) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
 .site-menu nav:not(:first-of-type) .label { grid-column: 1 / -1; }
@@ -1245,6 +1319,17 @@ html { overflow-x: clip; }
    guest stands in, and the page's picture begins below it, not on it. */
 .venture-hero.stage, .stage.hero { padding-bottom: calc(var(--section-tight) + 170px); }
 .stage-floored::after { height: 200px; }
+/* The floor moved into the art stage that follows the hero (the rule further
+   down hides this one), but the room kept for it stayed: an empty band under
+   every inner page's headline, a whole screen of sky on /work/ before the
+   first project. */
+.venture-hero.stage:has(+ .art-stage), .stage.hero:has(+ .art-stage) { padding-bottom: clamp(1.6rem, 3vw, 2.5rem); }
+/* The fade that blended that floor into the page belongs to the curtains now.
+   On the whole section it washed out the last line of the headline once the
+   empty band under it was gone. (Three classes, to outrank the fade's own rule
+   further down.) */
+.stage.stage-floored.stage-floored:has(+ .art-stage) { -webkit-mask-image: none; mask-image: none; }
+.stage.stage-floored:has(+ .art-stage) .curtains { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); }
 @media (max-width: 700px) {
   .venture-hero.stage, .stage.hero { padding-bottom: calc(var(--section-tight) + 120px); }
   .stage-floored::after { height: 130px; }
@@ -1434,6 +1519,10 @@ main:has(> .art-collection:last-child) ~ footer { margin-top: 0; }
 .portal-layout { display: grid; gap: var(--space-8, 2rem); grid-template-columns: minmax(0, 1fr); }
 .portal-stack, .portal-form { display: grid; gap: 1.25rem; min-width: 0; }
 .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.portal-empty { grid-column: 1 / -1; display: grid; gap: 1.1rem; justify-items: start; max-width: var(--measure-copy); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line-2); border-radius: var(--radius); }
+.portal-empty p { margin: 0; }
+.portal-empty h3 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
+.portal-empty-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .portal-card { border: 1px solid var(--line); background: var(--bg); padding: clamp(1rem, 4vw, 2rem); display: grid; gap: 1rem; min-width: 0; }
 .portal-card h2, .portal-card h3, .portal-form h3 { font-size: 1.35rem; line-height: 1.3; }
 .portal-field { display: grid; gap: .5rem; font-weight: 500; min-width: 0; }
@@ -1444,6 +1533,12 @@ main:has(> .art-collection:last-child) ~ footer { margin-top: 0; }
 .portal-consent { display: flex; align-items: flex-start; gap: .75rem; }
 .portal-consent input { flex-shrink: 0; margin-top: .3rem; width: 1.2rem; height: 1.2rem; }
 .portal-error { color: var(--fg); border-left: 3px solid currentColor; padding-left: 1rem; }
+.portal-card p, .portal-stack > p, .portal-history p { margin: 0; }
+/* The door on /hire/: the rules on the left, the box on the right, as on /builders/. */
+.door-layout { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.door-layout .next-steps { margin-top: 0; }
+.portal-keep { display: grid; gap: 0.6rem; justify-items: start; }
+.portal-keep .portal-link { box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 0.4rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--fg); font: inherit; font-family: var(--font-mono); font-size: 1rem; }
 .portal-words { white-space: pre-wrap; overflow-wrap: anywhere; }
 .portal-history { border-top: 1px solid var(--line); padding-top: 1rem; }
 .portal-stack a, .portal-card p, .portal-card a, .portal-field span { overflow-wrap: anywhere; }
@@ -1471,7 +1566,7 @@ footer nav a { max-width: 100%; overflow-wrap: anywhere; }
   .foot-cols nav:last-child { grid-column: auto; width: 100%; max-width: 100%; }
   .foot-cols nav:last-child .label { flex-basis: auto; }
   footer nav a { display: block; align-self: stretch; width: 100%; white-space: normal; }
-  .price { flex-wrap: wrap; }
+  .price { flex-wrap: wrap; white-space: normal; }
   .price-unit { max-width: 100%; }
 }
 
@@ -1500,7 +1595,7 @@ footer nav a { max-width: 100%; overflow-wrap: anywhere; }
 .rm-theme-count { font-family: var(--mono); font-size: 0.72rem; color: var(--fg-3); }
 .rm-theme-next { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--fg); }
 .rm-theme-next .label { display: block; margin-bottom: 0.15rem; }
-.rm-theme-steps summary, .tl-more summary { cursor: pointer; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); list-style: none; }
+.rm-theme-steps summary, .tl-more summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); list-style: none; }
 .rm-theme-steps summary::before, .tl-more summary::before { content: "+ "; }
 .rm-theme-steps[open] summary::before, .tl-more[open] summary::before { content: "− "; }
 .rm-theme-steps summary::-webkit-details-marker, .tl-more summary::-webkit-details-marker { display: none; }

@@ -30,6 +30,9 @@
   --ck-muted: hsl(var(--text-muted, 0 0% 50%));
   --ck-line: hsl(var(--border-subtle, 0 0% 90%));
   --ck-line-2: hsl(var(--border-default, 0 0% 82%));
+  /* The composer's border while it has focus: the secondary ink, at least 3:1
+     on the composer in light and dark (WCAG 2.4.7, 1.4.11). */
+  --ck-focus: var(--ck-fg-2);
   --ck-accent: var(--accent-primary, #ff5c00);
   --ck-on-accent: hsl(var(--on-accent, 0 0% 8%));
   --ck-accent-soft: color-mix(in srgb, var(--ck-accent) 14%, transparent);
@@ -85,6 +88,7 @@
   position: relative;
   min-width: 0;
 }
+.ck-field,
 .ck-composer {
   display: flex;
   flex-direction: column;
@@ -96,14 +100,51 @@
   background: var(--ck-bg);
   transition: border-color 0.15s ease;
 }
-.ck-composer:focus-within {
-  border-color: var(--ck-line-2);
+.ck-composer:focus-within,
+.ck-screen-dock .ck-composer:focus-within {
+  border-color: var(--ck-focus);
 }
 .ck-composer-compact {
   gap: 0.375rem;
   padding: 0.5rem;
   border-radius: calc(var(--ck-radius) * 0.75);
 }
+/* One row — attach · words · mic · send — for a box between people
+   (`layout="inline"`), growing upward with the text; the buttons stay on its
+   last line. `dense` puts the tools left of the textarea they follow. */
+.ck-composer-inline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-auto-flow: row dense;
+  align-items: end;
+  gap: 0.125rem 0.25rem;
+  padding: 0.25rem;
+  border-radius: 1.5rem;
+}
+.ck-composer-inline > * {
+  grid-column: 1 / -1;
+}
+.ck-composer-inline > .ck-actions {
+  display: contents;
+}
+.ck-composer-inline > .ck-input {
+  grid-column: 2;
+  min-height: var(--ck-target);
+  padding: 0.5625rem 0.25rem;
+}
+.ck-composer-inline .ck-tools {
+  grid-column: 1;
+  flex-wrap: nowrap;
+}
+.ck-composer-inline .ck-submit {
+  grid-column: 3;
+  gap: 0.25rem;
+}
+.ck-tools .ck-icon-btn:not(.ck-mic-on) {
+  border-color: transparent;
+  background: transparent;
+}
+.ck-field-input,
 .ck-input {
   display: block;
   width: 100%;
@@ -113,6 +154,7 @@
   overflow-y: auto;
   padding: 0.375rem 0.25rem;
   border: 0;
+  border-radius: 0;
   outline: none;
   background: transparent;
   color: var(--ck-fg);
@@ -220,13 +262,13 @@
   color: var(--ck-fg);
   border: 1px solid var(--ck-line-2);
 }
-:where(.ck-composer-wrap, .ck-thread-wrap, .ck-starters, .ck-replies) button:focus-visible,
-.ck-input:focus-visible {
+:where(.ck-composer-wrap, .ck-thread-wrap, .ck-starters, .ck-replies) button:focus-visible {
   outline: 2px solid var(--ck-accent);
   outline-offset: 2px;
 }
-.ck-input:focus-visible {
+.ck-composer .ck-input:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 .ck-modes {
   display: flex;
@@ -507,6 +549,17 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.ck-speaker-kind {
+  margin-left: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 999px;
+  font-size: 0.625rem;
+}
+.ck-speaker-for {
+  text-transform: none;
+  letter-spacing: 0;
+}
 .ck-turn-actions {
   display: flex;
   flex-wrap: wrap;
@@ -601,6 +654,18 @@
 .ck-stopped {
   margin: 0;
   color: var(--ck-muted);
+}
+/* A question nothing answered: said plainly, with the way to ask again. */
+.ck-unanswered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--ck-muted);
+}
+.ck-unanswered p {
+  margin: 0;
+  min-width: 0;
 }
 .ck-jump {
   position: absolute;
@@ -1146,12 +1211,15 @@ a.ck-cite:hover {
   color: var(--ck-fg-2);
   font-size: var(--ck-text);
 }
+/* One column at every width: a row of choices is never wrapping pills (fleet
+   AGENTS.md, "One shape per kind"). Each starter is a full-width row. */
 .ck-starters-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.5rem;
 }
 .ck-starter {
+  width: 100%;
   min-height: var(--ck-target);
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--ck-line);
@@ -2456,15 +2524,12 @@ a.ck-turn-chip:hover {
   position: relative;
   min-width: 0;
 }
+/* The field's own shape of the one box (shared rules: the composer
+   section): a form's tighter frame and radius, and a focus ring. */
 .ck-field {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+  gap: 0;
   padding: 0.5rem 0.625rem 0.5rem;
-  border: 1px solid var(--ck-line);
   border-radius: var(--ck-radius-sm);
-  background: var(--ck-bg);
-  transition: border-color 0.15s ease;
 }
 .ck-field:focus-within {
   border-color: var(--ck-line-2);
@@ -2472,19 +2537,17 @@ a.ck-turn-chip:hover {
   outline-offset: 1px;
 }
 .ck-field-input {
-  display: block;
-  width: 100%;
   min-width: 0;
-  min-height: 2.5rem;
-  resize: none;
+  max-height: none;
   padding: 0.25rem 0.125rem;
-  border: 0;
+}
+/* A host's own input rounding and focus ring never draw a box in the frame. */
+.ck-field .ck-field-input {
+  border-radius: 0;
+}
+.ck-field .ck-field-input:focus-visible {
   outline: none;
-  background: transparent;
-  color: var(--ck-fg);
-  font: inherit;
-  font-size: max(16px, var(--ck-text));
-  line-height: var(--ck-leading);
+  box-shadow: none;
 }
 .ck-field-input::placeholder {
   color: var(--ck-muted);
@@ -2492,12 +2555,13 @@ a.ck-turn-chip:hover {
 .ck-field-input:disabled {
   opacity: 0.6;
 }
-/* A multiline field: the controls sit under the text, on the right. */
+/* The tools row is the composer's (`ck-tools`): the paperclip and the
+   microphone are the same bare icons in every box. A multiline field keeps
+   them under the text, on the right; they never wrap or shrink. */
 .ck-field-actions {
-  display: flex;
-  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   justify-content: flex-end;
-  gap: 0.375rem;
   min-height: 0;
 }
 .ck-field-actions:empty {
@@ -2511,6 +2575,22 @@ a.ck-turn-chip:hover {
 }
 .ck-field-single .ck-field-input {
   flex: 1;
+}
+/* The paperclip (attach): the composer's strip, under the text; in a
+   one-line field it wraps onto its own row. Room above for each Remove. */
+.ck-field .ck-attach-strip {
+  padding: 0.5rem 0 0.25rem;
+}
+.ck-field-single {
+  flex-wrap: wrap;
+}
+.ck-field-single > .ck-attach-strip {
+  order: 1;
+  flex-basis: 100%;
+}
+/* In a multi-line field the paperclip sits left, as in the composer. */
+.ck-field:not(.ck-field-single) > .ck-field-actions > .ck-icon-btn:not(.ck-mic) {
+  margin-right: auto;
 }
 .ck-field-improve,
 .ck-field-apply,
@@ -2576,6 +2656,23 @@ a.ck-turn-chip:hover {
 .ck-field-hint {
   font-size: 0.875rem;
   color: var(--ck-muted);
+}
+/* The error state. The frame turns the danger colour (a 2px edge, drawn
+   inside so nothing moves; only this field's frame, not the improve box in
+   its panel), and the error is said in words under it: colour
+   is never the only sign. */
+.ck-field-invalid > .ck-field-frame > .ck-field,
+.ck-field-invalid > .ck-field-frame > .ck-field:focus-within {
+  border-color: var(--ck-danger);
+  box-shadow: inset 0 0 0 1px var(--ck-danger);
+}
+.ck-field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ck-danger);
+  overflow-wrap: anywhere;
 }
 :where(.ck-field-wrap, .ck-comments) button:focus-visible,
 .ck-comment-signin-link:focus-visible {
@@ -2657,4 +2754,1911 @@ a.ck-turn-chip:hover {
   .ck-field-improve-row > .ck-field-wrap {
     width: 100%;
   }
+}
+
+/* ── VoiceMode: a spoken conversation ─────────────────────────────────────
+   Its own section (and styles/voice.css) so a widget that embeds only the
+   chat sheet does not carry a full-screen call it never opens. */
+/* One big button whose look is
+   the phase (listening pulses, thinking waits, speaking is filled), the words
+   under it, and End. A native <dialog>, so it is in the top layer everywhere. */
+.ck-voicemode {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+}
+.ck-voicemode[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ck-voicemode::backdrop {
+  background: var(--ck-bg);
+}
+.ck-voicemode-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem;
+}
+.ck-voicemode-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.ck-voicemode-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 0;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+.ck-voicemode-orb {
+  position: relative;
+  display: grid;
+  width: 9rem;
+  height: 9rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 2px solid var(--ck-accent);
+  border-radius: 999px;
+  background: var(--ck-accent-soft);
+  cursor: pointer;
+}
+.ck-voicemode-orb:disabled {
+  cursor: default;
+  border-color: var(--ck-line-2);
+  background: var(--ck-bg);
+}
+.ck-voicemode-orb[data-phase="speaking"] {
+  background: var(--ck-accent);
+}
+.ck-voicemode-orb:focus-visible {
+  outline: 2px solid var(--ck-accent);
+  outline-offset: 4px;
+}
+.ck-voicemode-ring {
+  position: absolute;
+  inset: -0.75rem;
+  border: 2px solid var(--ck-accent);
+  border-radius: 999px;
+  opacity: 0;
+}
+.ck-voicemode-orb[data-phase="listening"] .ck-voicemode-ring {
+  animation: ck-voicemode-ring 1.6s ease-out infinite;
+}
+.ck-voicemode-orb[data-phase="thinking"] .ck-voicemode-ring {
+  inset: 0.5rem;
+  border-color: var(--ck-fg-3);
+  border-top-color: transparent;
+  opacity: 1;
+  animation: ck-spin 1s linear infinite;
+}
+@keyframes ck-voicemode-ring {
+  from {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+.ck-voicemode-status {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ck-fg-2);
+}
+.ck-voicemode-line {
+  max-width: 34rem;
+  max-height: 34vh;
+  margin: 0;
+  overflow-y: auto;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ck-fg);
+}
+.ck-voicemode-line[data-phase="thinking"] {
+  color: var(--ck-fg-2);
+}
+.ck-voicemode-reason {
+  max-width: 28rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ck-fg);
+}
+.ck-voicemode-foot {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+.ck-voicemode-end,
+.ck-voicemode-again {
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 999px;
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ck-voicemode-again {
+  border-color: var(--ck-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-voicemode-orb .ck-voicemode-ring {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* ── Messenger: people talking to people ───────────────────────────────────
+   After the ChatApp boundary, so the embedded styles/chat.css keeps its
+   budget. styles/messenger.css is that embedded sheet plus this section: the
+   Messenger without ChatApp. On a phone it is one pane at a time (the list,
+   then the conversation with its own way back); from 48rem of ITS OWN width
+   the two sit side by side — a container query, so a Messenger in a narrow
+   panel of a wide page still gets the phone layout. demo/messenger.html is
+   the reference: look at it at 390px before changing any of this. */
+.ck-msgr {
+  /* The viewer's own bubble. Monochrome by default: inside an app the accent
+     is for the one action that matters, and sixty bubbles are not it. */
+  --ck-msgr-own: var(--ck-fg);
+  --ck-msgr-on-own: var(--ck-bg);
+  --ck-positive: hsl(var(--status-positive, 142 60% 38%));
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ck-page);
+  color: var(--ck-fg);
+  font-family: var(--ck-font);
+  container: ck-msgr / inline-size;
+}
+.ck-msgr *,
+.ck-msgr *::before,
+.ck-msgr *::after {
+  box-sizing: border-box;
+}
+.ck-msgr-viewport {
+  height: var(--ck-viewport-height, 100dvh);
+}
+.ck-msgr button:focus-visible,
+.ck-msgr a:focus-visible {
+  outline: 2px solid var(--ck-accent);
+  outline-offset: 2px;
+}
+.ck-msgr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ck-msgr-side,
+.ck-msgr-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ck-msgr-main {
+  background: var(--ck-bg);
+}
+.ck-msgr[data-pane="thread"] > .ck-msgr-side,
+.ck-msgr[data-pane="list"] > .ck-msgr-main {
+  display: none;
+}
+/* buttons that are words */
+.ck-msgr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: var(--ck-target);
+  padding: 0 1rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 999px;
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ck-msgr-btn-primary {
+  border-color: transparent;
+  background: var(--ck-fg);
+  color: var(--ck-bg);
+}
+.ck-msgr-btn-danger {
+  border-color: transparent;
+  background: var(--ck-danger);
+  color: var(--ck-on-danger);
+}
+.ck-msgr-btn-wide {
+  width: 100%;
+}
+.ck-msgr-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ck-msgr-confirm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.ck-msgr-confirm .ck-msgr-btn {
+  white-space: normal;
+}
+.ck-msgr-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem var(--ck-gutter);
+  color: var(--ck-fg-3);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.ck-msgr-state p {
+  max-width: 22rem;
+  margin: 0;
+}
+.ck-msgr-state > svg {
+  font-size: 1.5rem;
+}
+.ck-msgr-hint {
+  margin: 0;
+  color: var(--ck-fg-3);
+  font-size: 0.875rem;
+}
+.ck-msgr-problem {
+  margin: 0;
+  color: var(--ck-danger);
+  font-size: 0.875rem;
+}
+
+/* faces: a person is a circle, an agent a rounded square */
+.ck-msgr-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ck-raised);
+  color: var(--ck-fg-2);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+.ck-msgr-avatar > img {
+  /* Out of flow and pinned to the circle: a percentage height does not
+     resolve inside this grid, so a photo that is not square was drawn at its
+     own shape, as a tall oval (found on a phone, 2026-11-13). */
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.ck-msgr-avatar-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.6875rem;
+}
+.ck-msgr-avatar-md {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.8125rem;
+}
+.ck-msgr-avatar-lg {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1rem;
+}
+.ck-msgr-avatar-agent {
+  border: 1px solid var(--ck-line-2);
+  border-radius: 0.5rem;
+  background: var(--ck-bg);
+}
+.ck-msgr-avatar-agent > svg {
+  font-size: 1.15em;
+}
+.ck-msgr-avatar-lg.ck-msgr-avatar-agent {
+  border-radius: 0.875rem;
+}
+.ck-msgr-online {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ck-bg);
+  border-radius: 999px;
+  background: var(--ck-positive);
+}
+
+/* the list */
+.ck-msgr-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.ck-msgr-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem var(--ck-gutter);
+}
+.ck-msgr-list-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ck-msgr-list-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 var(--ck-gutter) 0.625rem;
+}
+.ck-msgr-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--ck-target);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ck-line);
+  border-radius: 999px;
+  background: var(--ck-raised);
+  color: var(--ck-fg-3);
+}
+.ck-msgr-search:focus-within {
+  border-color: var(--ck-line-2);
+}
+.ck-msgr-search > input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ck-fg);
+  font: inherit;
+  font-size: max(16px, var(--ck-text));
+  appearance: none;
+}
+.ck-msgr-search > input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.ck-msgr-filter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.1875rem;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--ck-raised);
+}
+.ck-msgr-filter > button {
+  min-height: var(--ck-target);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ck-fg-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.ck-msgr-filter > button[aria-pressed="true"] {
+  background: var(--ck-bg);
+  box-shadow: 0 0 0 1px var(--ck-line);
+  color: var(--ck-fg);
+  font-weight: 600;
+}
+.ck-msgr-list-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ck-msgr-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ck-msgr-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.625rem var(--ck-gutter);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ck-msgr-row:hover,
+.ck-msgr-row[aria-current="true"] {
+  background: var(--ck-raised);
+}
+.ck-msgr-row:focus-visible {
+  outline-offset: -2px;
+}
+.ck-msgr-row-face {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.ck-msgr-row-agent {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 0.375rem;
+  background: var(--ck-bg);
+  color: var(--ck-fg-2);
+  font-size: 0.75rem;
+}
+.ck-msgr-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.ck-msgr-row-top,
+.ck-msgr-row-bottom {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ck-msgr-row-name {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.ck-msgr-row-top > time {
+  flex: none;
+  color: var(--ck-fg-3);
+  font-size: 0.8125rem;
+}
+.ck-msgr-row-preview {
+  flex: 1;
+  color: var(--ck-fg-3);
+  font-size: 0.9375rem;
+}
+.ck-msgr-row-unread .ck-msgr-row-name {
+  font-weight: 700;
+}
+.ck-msgr-row-unread .ck-msgr-row-preview {
+  color: var(--ck-fg);
+}
+.ck-msgr-badge {
+  flex: none;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--ck-fg);
+  color: var(--ck-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  text-align: center;
+}
+.ck-msgr-pick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--ck-line-2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+.ck-msgr-row[aria-pressed="true"] .ck-msgr-pick {
+  border-color: var(--ck-fg);
+  background: var(--ck-fg);
+  color: var(--ck-bg);
+}
+.ck-msgr-new {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ck-msgr-new-body {
+  min-height: 9rem;
+  max-height: 50vh;
+  margin-inline: calc(var(--ck-gutter) * -1);
+  overflow-y: auto;
+}
+.ck-msgr-new-body > .ck-msgr-hint {
+  padding: 1rem var(--ck-gutter);
+  text-align: center;
+}
+
+/* the top of a conversation */
+.ck-msgr-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-bottom: 1px solid var(--ck-line);
+  background: var(--ck-bg);
+}
+.ck-msgr-viewport .ck-msgr-top,
+.ck-msgr-viewport .ck-msgr-list-head {
+  padding-top: calc(0.25rem + env(safe-area-inset-top, 0px));
+}
+.ck-msgr-top .ck-icon-btn {
+  border-color: transparent;
+  background: transparent;
+}
+.ck-msgr-top-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.ck-msgr-top-name {
+  margin: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.ck-msgr-top-sub {
+  margin: 0;
+  color: var(--ck-fg-3);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.ck-msgr-top-agent {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.ck-msgr-top-agent > .ck-speaker-kind {
+  flex: none;
+  margin-left: 0;
+}
+.ck-msgr-banner {
+  flex: none;
+  margin: 0;
+  padding: 0.375rem var(--ck-gutter);
+  background: var(--ck-raised);
+  color: var(--ck-fg-2);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* the thread */
+.ck-msgr-thread-wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ck-msgr-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.75rem var(--ck-gutter) 0.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* The reader's place is kept by hand when earlier messages load. */
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+.ck-msgr-scroll:focus-visible {
+  outline: 2px solid var(--ck-accent);
+  outline-offset: -2px;
+}
+.ck-msgr-thread-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: var(--ck-measure);
+  min-width: 0;
+  margin: auto auto 0;
+}
+.ck-msgr-older {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 0.375rem;
+  min-height: var(--ck-target);
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ck-fg-3);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.ck-msgr-day,
+.ck-msgr-unread-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+  color: var(--ck-fg-3);
+  font-size: 0.75rem;
+}
+.ck-msgr-day > span {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  background: var(--ck-raised);
+}
+.ck-msgr-unread-line::before,
+.ck-msgr-unread-line::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ck-line-2);
+}
+.ck-msgr-unread-line > span {
+  color: var(--ck-fg-2);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ck-msgr-run {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ck-msgr-own {
+  justify-content: flex-end;
+}
+/* The face sits beside the last bubble, not beside the time under it. */
+.ck-msgr-run > .ck-msgr-avatar {
+  margin-bottom: 1.25rem;
+}
+.ck-msgr-run-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1875rem;
+  max-width: min(85%, 34rem);
+  min-width: 0;
+}
+.ck-msgr-own > .ck-msgr-run-body {
+  align-items: flex-end;
+}
+.ck-msgr-run .ck-speaker {
+  margin: 0 0.25rem 0.0625rem;
+}
+.ck-msgr-msg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.ck-msgr-own .ck-msgr-msg {
+  align-items: flex-end;
+}
+.ck-msgr-bubble {
+  max-width: 100%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1.125rem;
+  background: var(--ck-bubble);
+  color: var(--ck-fg);
+  font-size: max(16px, var(--ck-text));
+  line-height: 1.45;
+  /* Words nobody on this side wrote: a pasted address must wrap, not push
+     the thread sideways. `break-word`, not `anywhere`: a word is cut only
+     when it cannot fit on a line of its own. */
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+.ck-msgr-empty-message {
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border: 1px dashed var(--ck-line-2);
+  border-radius: 1.125rem;
+  color: var(--ck-fg-3);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.ck-msgr-own .ck-msgr-bubble {
+  background: var(--ck-msgr-own);
+  color: var(--ck-msgr-on-own);
+}
+/* An agent's words: outlined, not filled. With its face and its mark this is
+   the third way the thread says "not a person". */
+.ck-msgr-from-agent .ck-msgr-bubble {
+  border: 1px solid var(--ck-line-2);
+  background: transparent;
+  white-space: normal;
+}
+.ck-msgr-bubble > .ck-md {
+  font-size: inherit;
+  line-height: inherit;
+}
+.ck-msgr-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+/* ── inside a host's own base styles ───────────────────────────────────────
+   A product's stylesheet has rules for bare elements: a focus ring on every
+   control, a minimum size on every link, a line height on every paragraph.
+   The Messenger says what its own elements are, so none of those reach in.
+   test/browser-messenger.mjs loads such a stylesheet and measures. */
+/* The same for a search field: its pill is the box, and shows the focus. */
+.ck-msgr-search > input,
+.ck-msgr-search > input:focus,
+.ck-msgr-search > input:focus-visible {
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ck-msgr .ck-msgr-top-name,
+.ck-msgr .ck-msgr-link,
+.ck-msgr .ck-md a {
+  /* A link in a sentence is text, not a 44px target. */
+  min-width: 0;
+  min-height: 0;
+}
+.ck-msgr .ck-msgr-bubble p {
+  margin-block: 0;
+  line-height: inherit;
+}
+.ck-msgr .ck-msgr-bubble p + p {
+  margin-block-start: 0.5em;
+}
+@media (pointer: coarse) {
+  /* A long press opens what can be done to a message; it must not start a
+     text selection under the finger first. Copy is in that sheet. */
+  .ck-msgr-bubble {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+.ck-msgr-act {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ck-fg-3);
+  font-size: 1rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  /* Out of sight until it is pointed at or reached with the keyboard, and
+     never taken out of the page: a button that is not drawn cannot take focus, so
+     Tab walked past every message and Edit and Delete had no way in without
+     a mouse. On a phone the way in is a long press; this is the same sheet
+     for a keyboard and for a screen reader. */
+  opacity: 0;
+}
+.ck-msgr-own .ck-msgr-act {
+  right: 100%;
+}
+.ck-msgr-other .ck-msgr-act {
+  left: 100%;
+}
+.ck-msgr-act:focus-visible {
+  background: var(--ck-raised);
+  color: var(--ck-fg);
+  opacity: 1;
+}
+@media (max-width: 40rem) {
+  /* Beside a wide bubble on a phone there is no room: with a keyboard the
+     button sits on the bubble's far corner instead of off the screen. */
+  .ck-msgr-own .ck-msgr-act:focus-visible {
+    right: auto;
+    left: 0;
+  }
+  .ck-msgr-other .ck-msgr-act:focus-visible {
+    right: 0;
+    left: auto;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ck-msgr-msg:hover > .ck-msgr-act {
+    opacity: 1;
+  }
+  .ck-msgr-act:hover {
+    background: var(--ck-raised);
+    color: var(--ck-fg);
+  }
+}
+.ck-msgr-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1rem;
+  padding: 0 0.25rem;
+  color: var(--ck-fg-3);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+.ck-msgr-tick {
+  display: inline-flex;
+  font-size: 0.875rem;
+}
+.ck-msgr-tick-read {
+  color: var(--ck-fg);
+}
+.ck-msgr-sending > .ck-msgr-bubble,
+.ck-msgr-sending > .ck-msgr-attachments {
+  opacity: 0.6;
+}
+.ck-msgr-failed > .ck-msgr-bubble {
+  outline: 1px solid var(--ck-danger);
+}
+.ck-msgr-failed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 0.5rem;
+  color: var(--ck-danger);
+  font-size: 0.875rem;
+}
+.ck-msgr-failed-row > button,
+.ck-msgr-waiting > button,
+.ck-msgr-editing > button {
+  min-height: var(--ck-target);
+  padding: 0 0.375rem;
+  border: 0;
+  background: transparent;
+  color: var(--ck-fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.ck-msgr-typing,
+.ck-msgr-waiting {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  color: var(--ck-fg-3);
+  font-size: 0.875rem;
+}
+.ck-msgr-typing {
+  padding-left: 0.25rem;
+}
+.ck-msgr-awaited {
+  align-items: center;
+}
+.ck-msgr-awaited > .ck-msgr-avatar {
+  margin-bottom: 0;
+}
+
+/* what was sent with a message */
+.ck-msgr-attachments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 100%;
+}
+.ck-msgr-own .ck-msgr-attachments {
+  align-items: flex-end;
+}
+.ck-msgr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.1875rem;
+  width: min(18rem, 100%);
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.ck-msgr-grid-one {
+  display: block;
+  width: auto;
+  max-width: 100%;
+}
+.ck-msgr-grid[data-count="3"] > :first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+}
+.ck-msgr-media {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--ck-raised);
+  cursor: zoom-in;
+}
+/* One picture keeps its own shape; the size comes from the message (so the
+   thread does not jump when it loads), with a sensible box when unknown. */
+.ck-msgr-media-one {
+  width: min(18rem, 100%);
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+}
+.ck-msgr-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ck-msgr-media-blank {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ck-fg-3);
+  font-size: 1.5rem;
+}
+.ck-msgr-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  transform: translate(-50%, -50%);
+}
+.ck-msgr-duration {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.375rem;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.ck-msgr-more-media {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.ck-msgr-audio {
+  width: min(18rem, 100%);
+  height: var(--ck-target);
+}
+.ck-msgr-file {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: min(18rem, 100%);
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ck-line);
+  border-radius: 1rem;
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+  text-decoration: none;
+}
+.ck-msgr-file:hover {
+  border-color: var(--ck-line-2);
+}
+.ck-msgr-file-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--ck-raised);
+  color: var(--ck-fg-2);
+  font-size: 1.125rem;
+}
+.ck-msgr-file-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.9375rem;
+}
+.ck-msgr-file-text > small {
+  color: var(--ck-fg-3);
+  font-size: 0.75rem;
+}
+.ck-msgr-file-get {
+  display: inline-flex;
+  flex: none;
+  color: var(--ck-fg-3);
+  font-size: 1.125rem;
+}
+
+/* a picture or a film, the whole screen */
+.ck-msgr-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.94);
+  color: #fff;
+  font-family: var(--ck-font);
+}
+.ck-msgr-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ck-msgr-viewer::backdrop {
+  background: #000;
+}
+.ck-msgr-viewer-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.5rem 0.5rem;
+}
+.ck-msgr-viewer-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.ck-msgr-viewer-title > small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+.ck-msgr-viewer-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--ck-target);
+  height: var(--ck-target);
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ck-msgr-viewer-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ck-msgr-viewer-stage > img,
+.ck-msgr-viewer-stage > video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.ck-msgr-viewer-gone {
+  margin: 0;
+  opacity: 0.8;
+}
+.ck-msgr-viewer-prev,
+.ck-msgr-viewer-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ck-msgr-viewer-prev {
+  left: 0.5rem;
+}
+.ck-msgr-viewer-next {
+  right: 0.5rem;
+}
+
+/* the box, and what is on its way */
+.ck-msgr-dock {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--ck-bg);
+}
+.ck-msgr-dock > * {
+  width: 100%;
+  max-width: var(--ck-measure);
+  margin-inline: auto;
+}
+.ck-msgr-dock > .ck-note {
+  padding: 0.25rem 0.5rem;
+}
+.ck-msgr-closed {
+  margin: 0;
+  padding: 0.75rem;
+  color: var(--ck-fg-3);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.ck-msgr-editing {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0 0.25rem 0 0.75rem;
+  color: var(--ck-fg-2);
+  font-size: 0.875rem;
+}
+.ck-msgr-editing > span {
+  flex: 1;
+}
+.ck-msgr-tray {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.625rem 0.625rem 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ck-msgr-upload {
+  position: relative;
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--ck-line);
+  border-radius: 0.75rem;
+  background: var(--ck-raised);
+}
+.ck-msgr-upload > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.ck-msgr-upload-preparing > img,
+.ck-msgr-upload-uploading > img {
+  opacity: 0.6;
+}
+.ck-msgr-upload-failed {
+  border-color: var(--ck-danger);
+}
+.ck-msgr-upload-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.375rem;
+  color: var(--ck-fg-2);
+  font-size: 0.6875rem;
+}
+.ck-msgr-upload-file > svg {
+  font-size: 1.25rem;
+}
+.ck-msgr-upload-file > .ck-truncate {
+  max-width: 100%;
+}
+.ck-msgr-upload-bar {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  left: 0.375rem;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ck-fg) 22%, transparent);
+}
+.ck-msgr-upload-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ck-fg);
+  transition: width 0.15s linear;
+}
+.ck-msgr-upload-retry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ck-bg) 72%, transparent);
+  color: var(--ck-danger);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-msgr-upload-bar > span {
+    transition: none;
+  }
+}
+
+/* Side by side from 48rem of the Messenger's own width. Last in the section,
+   so it wins over the phone rules above without outweighing them. */
+@container ck-msgr (min-width: 48rem) {
+  .ck-msgr[data-pane] > .ck-msgr-side {
+    display: flex;
+    flex: 0 0 22rem;
+    border-right: 1px solid var(--ck-line);
+  }
+  .ck-msgr[data-pane] > .ck-msgr-main {
+    display: flex;
+  }
+  .ck-msgr-back {
+    display: none;
+  }
+  .ck-msgr-top {
+    padding-left: 1rem;
+  }
+}
+
+/* ── a reply: the message it answers, above it ─────────────────────────── */
+.ck-msgr-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.0625rem;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--ck-target);
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-inline-start: 3px solid var(--ck-line-2);
+  border-radius: 0.5rem;
+  background: var(--ck-raised);
+  color: var(--ck-fg-2);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+.ck-msgr-quote-name {
+  max-width: 100%;
+  color: var(--ck-fg);
+  font-weight: 600;
+}
+.ck-msgr-quote-text {
+  max-width: 100%;
+}
+/* The message a quote led to, marked for a moment. */
+.ck-msgr-found > .ck-msgr-bubble,
+.ck-msgr-found > .ck-msgr-card {
+  outline: 2px solid var(--ck-fg);
+  outline-offset: 2px;
+}
+.ck-msgr-replying-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.ck-msgr-replying-text > :first-child {
+  color: var(--ck-fg);
+  font-weight: 600;
+}
+
+/* ── reactions ─────────────────────────────────────────────────────────── */
+.ck-msgr-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+}
+.ck-msgr-own .ck-msgr-reactions {
+  justify-content: flex-end;
+}
+.ck-msgr-reaction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: var(--ck-target);
+  min-height: var(--ck-target);
+  padding: 0 0.625rem;
+  border: 1px solid var(--ck-line);
+  border-radius: 999px;
+  background: var(--ck-raised);
+  color: var(--ck-fg);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ck-msgr-reaction[aria-pressed="true"] {
+  border-color: var(--ck-fg);
+}
+.ck-msgr-reaction:disabled {
+  cursor: default;
+}
+.ck-msgr-react-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0 0 0.5rem;
+}
+.ck-msgr-react {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ck-target);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ck-raised);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ck-msgr-react[aria-pressed="true"] {
+  border-color: var(--ck-fg);
+}
+
+/* ── a card: money asked for or sent, a gift, an offer ─────────────────── */
+.ck-msgr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 16rem;
+  max-width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 1.125rem;
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+  overflow-wrap: break-word;
+}
+.ck-msgr-card-title {
+  color: var(--ck-fg-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.ck-msgr-card-amount {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.ck-msgr-card-note {
+  font-size: max(16px, var(--ck-text));
+  line-height: 1.4;
+}
+.ck-msgr-card-status {
+  color: var(--ck-fg-2);
+  font-size: 0.875rem;
+}
+.ck-msgr-card[data-tone="positive"] .ck-msgr-card-status,
+.ck-msgr-card[data-tone="negative"] .ck-msgr-card-status {
+  color: var(--ck-fg);
+  font-weight: 600;
+}
+.ck-msgr-card-action {
+  align-self: stretch;
+  margin-top: 0.375rem;
+  border-color: transparent;
+  background: var(--ck-fg);
+  color: var(--ck-bg);
+  text-decoration: none;
+}
+
+/* ── "how much?" ───────────────────────────────────────────────────────── */
+.ck-msgr-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 0 0.5rem;
+}
+.ck-msgr-amount-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--ck-fg-2);
+  font-size: 0.875rem;
+}
+.ck-msgr-amount-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ck-target);
+  padding: 0 0.75rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: var(--ck-radius-sm);
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+  font: inherit;
+  font-size: max(16px, var(--ck-text));
+}
+.ck-msgr-amount-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ck-msgr-amount-box > input {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ck-msgr-amount-unit {
+  color: var(--ck-fg);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.ck-msgr-amount-error {
+  margin: 0;
+  color: var(--ck-danger);
+  font-size: 0.875rem;
+}
+
+/* ── a voice message: one button, then listen ──────────────────────────── */
+.ck-msgr-voice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+}
+.ck-msgr-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: 999px;
+  background: var(--ck-raised);
+  color: var(--ck-fg);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.ck-msgr-voice-btn-on {
+  border-color: transparent;
+  background: var(--ck-danger);
+  color: var(--ck-on-danger);
+}
+.ck-msgr-voice-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ck-msgr-voice-line {
+  margin: 0;
+  color: var(--ck-fg-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.ck-msgr-voice > .ck-msgr-audio {
+  width: 100%;
+}
+.ck-msgr-voice > .ck-msgr-confirm {
+  align-self: stretch;
+}
+
+/* ── a message found by search: its words, up to three lines ───────────── */
+.ck-msgr-found-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ck-fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* ── recording a voice message, in the box's place ─────────────────────── */
+.ck-msgr-voicebar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: calc(var(--ck-target) + 1rem);
+  padding: 0.5rem;
+  border: 1px solid var(--ck-line);
+  border-radius: 1.75rem;
+  background: var(--ck-bg);
+}
+.ck-msgr-voicebar-line {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--ck-fg-2);
+  font-size: 0.9375rem;
+}
+.ck-msgr-voicebar-dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--ck-danger);
+  animation: ck-voice-pulse 1.2s ease-in-out infinite;
+}
+.ck-msgr-voicebar-time {
+  flex: none;
+  color: var(--ck-fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ck-msgr-voicebar-hint {
+  min-width: 0;
+}
+@keyframes ck-voice-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-msgr-voicebar-dot {
+    animation: none;
+  }
+}
+
+/* ── a voice note on a message: play, where, how long, how fast ────────── */
+.ck-msgr-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(17rem, 100%);
+  min-width: 0;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-radius: 1.375rem;
+  background: var(--ck-bubble);
+  color: var(--ck-fg);
+}
+.ck-msgr-own .ck-msgr-note {
+  background: var(--ck-msgr-own);
+  color: var(--ck-msgr-on-own);
+}
+.ck-msgr-note > audio {
+  display: none;
+}
+.ck-msgr-note-play {
+  /* A button does not inherit the text colour; the disc is the bubble's ink. */
+  color: inherit;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ck-target);
+  height: var(--ck-target);
+  border: 0;
+  border-radius: 999px;
+  background: currentColor;
+  cursor: pointer;
+}
+.ck-msgr-note-play > svg {
+  /* The glyph in the bubble's own colour, on a disc of its ink. */
+  color: var(--ck-bubble);
+}
+.ck-msgr-own .ck-msgr-note-play > svg {
+  color: var(--ck-msgr-own);
+}
+.ck-msgr-note-track {
+  /* The bar is drawn thin; the finger gets the whole row's height. */
+  color: inherit;
+  accent-color: currentColor;
+  flex: 1;
+  min-width: 0;
+  height: var(--ck-target);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.ck-msgr-note-track:disabled {
+  cursor: default;
+}
+.ck-msgr-note-track::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    currentColor var(--ck-note-at, 0%),
+    color-mix(in srgb, currentColor 30%, transparent) var(--ck-note-at, 0%)
+  );
+}
+.ck-msgr-note-track::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.ck-msgr-note-track::-moz-range-progress {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+.ck-msgr-note-track::-webkit-slider-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: -0.3125rem;
+  border: 0;
+  border-radius: 999px;
+  background: currentColor;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.ck-msgr-note-track::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: currentColor;
+}
+.ck-msgr-note-time {
+  flex: none;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.ck-msgr-note-speed {
+  flex: none;
+  min-width: var(--ck-target);
+  min-height: var(--ck-target);
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* ── Message info: receipts and edit history (0.39) ── */
+.ck-msgr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 var(--ck-gutter) 1rem;
+}
+.ck-msgr-info-quote {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid var(--ck-line-2);
+  color: var(--ck-fg-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 8rem;
+  overflow: auto;
+}
+.ck-msgr-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ck-msgr-info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.ck-msgr-info-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ck-msgr-info-name {
+  color: var(--ck-fg);
+  font-weight: 500;
+}
+.ck-msgr-info-when {
+  color: var(--ck-fg-3);
+  font-size: 0.8125rem;
+}
+.ck-msgr-info-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ck-fg-2);
+}
+.ck-msgr-info-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.ck-msgr-info-body {
+  color: var(--ck-fg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ck-msgr .ck-msgr-deleted {
+  font-style: italic;
+  color: var(--ck-fg-3);
+}
+.ck-msgr .ck-msgr-edited {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* ── Forward, pin, mute (0.42) ── */
+.ck-msgr-row-flag {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ck-fg-3);
+  font-size: 0.875rem;
+}
+.ck-msgr .ck-msgr-badge-muted {
+  background: var(--ck-raised);
+  color: var(--ck-fg-2);
+}
+.ck-msgr-forwarded {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--ck-fg-3);
+}
+.ck-msgr-forward {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 var(--ck-gutter) 1rem;
+  min-height: 0;
+}
+.ck-msgr-forward-search {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ck-line-2);
+  border-radius: var(--ck-radius-sm);
+  background: var(--ck-bg);
+  color: var(--ck-fg);
+}
+.ck-msgr-forward-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.ck-msgr .ck-msgr-forward-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ck-fg);
+  text-align: left;
+  cursor: pointer;
+}
+.ck-msgr .ck-msgr-forward-row:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ck-msgr-forward-name {
+  flex: 1;
+  min-width: 0;
+}
+.ck-msgr-forward-tick {
+  display: inline-flex;
+  width: 1.25rem;
+  color: var(--ck-fg);
+}
+
+/* ── A voice message's words (0.44) ── */
+.ck-msgr-note-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ck-msgr-note-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.ck-msgr .ck-msgr-note-wrap .ck-msgr-note-text-toggle {
+  display: inline-flex;
+  align-items: center;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ck-fg-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ck-msgr-note-words {
+  margin: 0;
+  color: var(--ck-fg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }

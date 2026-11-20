@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T12:56:13.591Z",
+  "generatedAt": "2026-11-13T11:29:29.461Z",
   "thesis": "With Bitcoin, a fleet of AI agents and cryptographic governance, anyone can do what used to need the permission of a corporation, bank, platform or state.",
   "pillars": [
     {
@@ -19,7 +19,7 @@
     }
   ],
   "summary": {
-    "projects": 29,
+    "projects": 30,
     "live": 16,
     "clients": 1,
     "inFlight": 0
@@ -50,7 +50,7 @@
       "roadmap": [
         {
           "title": "Private builders",
-          "line": "One sealed builder per account on the box you already have: its own Linux user, home, token and agent sign-ins, and the rule that whoever asks for a change pays for it with their own engine — a Loki plan, their own key, or their own subscription signed in with the CLI's /login. Nobody's request runs on another person's subscription. Plan: docs/architecture/private-builders.md.",
+          "line": "Your work runs in its own private space on Loki's computer, and whoever asks for a change pays for it their own way: a Loki plan, their own AI key, or their own AI subscription. Nobody's request runs on another person's subscription.",
           "status": "in progress",
           "progress": 67,
           "targetDate": null,
@@ -152,7 +152,7 @@
         },
         {
           "title": "Sealed builds",
-          "line": "After private builders: each build in its own throwaway box (a container, then a microVM when the box exposes KVM), so a tricked agent cannot reach even its own tenant's other work. SandboxExecutor is the seed.",
+          "line": "After private builders: every build runs in its own throwaway space, so an agent that is tricked cannot reach anything else, not even your other projects.",
           "status": "planned",
           "progress": 0,
           "targetDate": null,
@@ -174,13 +174,13 @@
         },
         {
           "title": "One box becomes a pool",
-          "line": "Runners on several boxes claim from the one queue; each site knows which box serves it.",
+          "line": "Loki's work spreads over several computers instead of one, and each site knows which computer serves it.",
           "status": "planned",
           "progress": 0,
           "targetDate": null,
           "milestones": [
             {
-              "title": "new-site.sh --host, and a register that records the host per site",
+              "title": "A new site can be placed on any of Loki's computers, and the record says which one",
               "done": false
             },
             {
@@ -222,7 +222,7 @@
               "done": true
             },
             {
-              "title": "BYOK as the default execution path for new accounts",
+              "title": "New accounts build on their own AI key by default",
               "done": false
             },
             {
@@ -360,7 +360,7 @@
           "title": "Builders on other people's sites",
           "line": "A builder found on Bitbaum is an OrangeCat account with a seat on one project and their own engine; the client pays them through the builder's own OrangeCat service. Bitbaum is the directory and the door.",
           "status": "later",
-          "progress": 67,
+          "progress": 60,
           "targetDate": null,
           "milestones": [
             {
@@ -370,6 +370,14 @@
             {
               "title": "A fee on the assignment, paid to the builder's own wallet when the client accepts",
               "done": true
+            },
+            {
+              "title": "The studio site can ask who is signed in, and sign-in from it returns to the page a person was on",
+              "done": true
+            },
+            {
+              "title": "A builder's applications and briefs opened by their account, without making a new private link each time",
+              "done": false
             },
             {
               "title": "More parallelism without routing work to a different machine silently",
@@ -729,6 +737,18 @@
       ],
       "changelog": [
         {
+          "date": "2026-11-12",
+          "done": "bitbaum.orangecat.ch can show who is signed in. The studio site is static files with no accounts of its own; a person's account there is their Loki account. GET /api/studio-session answers that site, and only that site, with the reader's own session: a name, a handle, a picture, whether they run the studio, and their builder applications by status. No email address, no account or application id, no access key. Signed out is an answer too, with the address to sign in at.\nSigning in from the studio site comes back to the page you were on. /studio/return?to=/builders/ sends a signed-out visitor through sign-in and then back to that page of the studio site. The destination is a path on the studio's own origin and nothing else; anything that does not fit goes to its home page. Signing out from there ends on the studio site as well."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "The homepage has a box to say it in. {#say-it-first} Under \"Say what you want\" there is now the same box and microphone as Loki's chat. Type or say what you want built, and it is kept: sign-up shows your sentence back, and it is waiting in the new-project form when you arrive. Before, the only thing under the headline was a button to a form that never mentioned a project.\nA shorter homepage, with something to look at. {#homepage-shorter} It was more than ten phone screens of text and is now seven and a half, with a small picture for each of the three steps. The twelve problems Loki solves are three on the homepage and all of them on Why Loki.\nThe menu stays with you. {#public-header-stays} The header on every public page now stays at the top while you scroll. It was meant to and did not. From a keyboard, the phone menu takes the focus when it opens and gives it back when it closes, and the Product menu opens when pressed, not when the pointer passes over it.\nA wrong address is not a dead end. {#not-found} An address that leads nowhere shows one line and the way back, inside and outside the app. It used to be a bare \"404\" on a black screen.\nWords a person would say. {#plain-words-2026-11} The Terminal says who the cloud computer is for and what works instead. Home's running rows lead with what the agent is doing this minute. \"Connect a runner\" is \"Connect your computer\"."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "A short message stays on one line. {#chat-bubble-width} A message you sent was drawn narrower than its own words, so \"yes\" could appear as three letters under each other. It takes the room it needs now.\nA wrong password says so. {#wrong-password-says-so} The sign-in form used to say nothing and show the same form again.\nTyping a project name keeps the box. {#onboarding-name-stays} When you added your first project by hand, the name box disappeared after the first letter.\nA long first sentence is accepted. {#long-brief} What you say on the homepage may be up to 2,000 characters, and the new-project form now takes all of it. It used to refuse anything over 300 with \"Invalid body\".\nRevoking a computer's token asks first. {#revoke-asks} One tap on the bin used to revoke it at once. And if the server refuses, the list no longer pretends it is gone.\nPages no longer slide when they load. {#no-load-slide} On a desktop the sidebar was drawn open and then folded, moving the whole page each time.\nEasier by keyboard. {#keyboard-round-two} \"Skip to content\" is the first Tab stop inside the app. The notifications panel, the More sheet, the sessions list and the command box take the keyboard when they open, close with Escape and give it back. A click beside the notifications panel closes it and nothing else."
+        },
+        {
           "date": "2026-11-02",
           "done": "See where Loki presses. {#robot-pointer} While Loki reviews your site, its pointer glides to whatever it is about to press and the thing lights up, with one line saying what it is doing. On the workbench and on Review alike.\nReadable on any screen. {#robot-readable} A desktop page fills a tall column instead of shrinking, a phone page stands like a phone, and on a small screen the view leans in and slides so the press stays in sight. No dark empty band, no squinting.\nLet Loki try it. {#robot-try} On the workbench, a site Loki hasn't looked at yet offers one button: Loki opens it and uses it while you watch, and its agent starts in the next column at the same moment.\nAn ending. {#robot-ending} When a walk finishes while you watch, Loki says so: \"All done. Loki looked at 3 pages and found 2 things worth fixing.\" with one button to see them — or, when nothing needs you, that it looks good."
         },
@@ -795,18 +815,6 @@
         {
           "date": "2026-10-14",
           "done": "Release from the package's page. Under \"Unreleased\", a package's page lists what changed since its last release, newest first, each change marked breaking, new or fix, and says which version that makes — a fix or a feature is the next small step, a breaking change the next big one (under 1.0, the middle number, which is what every project treats as breaking). Release vX.Y.Z asks once, then starts the package repository's own release step: it refuses unless the latest change passed its checks, builds, tags the version and writes the release notes. The panel follows it — releasing, released, or failed with a link to what happened — and the new version reaches every project through its usual updates.\nOnly the package's owner releases. That is whoever owns the Loki project that is the package's repository; for a package no project is, anyone whose GitHub access can write to it. Everyone else sees why not, and the way to connect GitHub when that is what is missing.\nNo dead ends. A repository without the release step says so and links the fleet's pull request that adds it (or the one-tap way to get one); a failing or still-running check links to it; nothing to release says so.\nRollout per version. For each recent version: how many of your projects are on it, have an update to it ready, waiting on tests, held or paused, or are behind with none yet. A version whose update fails its tests anywhere is flagged — \"Red in 2 projects — their tests fail on v0.3.0\" — with the projects and their pull requests.\nPause a release everywhere. The owner's Pause vX.Y.Z everywhere holds every open update to that version, in every project, whatever its setting, at once; those updates show \"Paused by the package owner\" on Approvals, the project and the package page. Resume takes off only the holds the pause added — a project on \"Ask me\" stays held, a hold someone put on by hand stays. An answer given on a paused update applies when it is resumed."
-        },
-        {
-          "date": "2026-10-12",
-          "done": "No download for an account that has the cloud builder. Opened on a second computer, Loki said Fleet Runner was not connected “on this computer” and offered one fix: download the desktop app. “This computer” is the one machine where your account’s desktop app runs, so from any other device that offer was a trap — and the account’s cloud builder was online the whole time. Now the card under a dispatch says “Run it in the cloud” (one tap, the work moves), the empty terminal says “Use the cloud builder”, and the Control banner says plainly that there is nothing to install. The download is offered only to accounts whose cloud builder is private.\nThe Terminal no longer says \"start it\" to a builder that is down. A deep link to a project with no session read “isn’t running on Cloud builder — start it, and it opens here” while the chip beside it said the cloud builder was offline. Now that screen says the builder is offline and what happens to the work, and the start offer waits for a builder that can take it.\nThe cloud builder's pulse is public. /api/health/builder answers 200 while the shared cloud builder is connected and 503 when it is not, so the box watchdog and the fleet sweep alert on it the way they already alert on a dead site. It was offline all night on 2026-10-11 and only a chip inside a signed-in page knew. Each deploy now prints the builder's state and its last journal lines into the CI log, and the feedback queue says “Cloud builder offline” instead of “Watch shows why” when that is the case.\nThe Mac download is not damaged. macOS says the app “is damaged and can’t be opened” because the build is not yet signed by Apple, and right-click → Open does not clear it. /download now leads with the .zip and one Terminal line that installs, clears the refusal and launches it. Signed builds need an Apple Developer account (USD 99 a year); the pipeline is ready for the certificate.\nA Suggestions page. The \"Build next\" row on the Loki start screen only knew about code. The new page under Now reads every front Loki keeps records on — Build, Business, Goals, People, Money, Habits — and offers one thing to do per fact: the report nobody fixed, the delivery waiting on your yes, the goal due Friday at 40%, the subscription renewing Tuesday, the friend you have not spoken to in forty days, the twelve-day streak not checked off yet. Every card says which record it came from.\nTwo answers, no typing. \"Do it\" hands the ask to Loki, already written and already scoped to the project, or opens the one place only you can do it (checking off a habit, accepting a delivery). \"Not now\" puts it away for a month, with an undo. What you put away stays away on the start screen and on Control too.\nIt keeps score, from records. Taken this week, days in a row, taken in all — counted from the decisions you actually made, never estimated.\nPrivate fronts stay private. People, Money and Habits are read only while your PIN zone is unlocked; locked, the page says so and offers the unlock."
-        },
-        {
-          "date": "2026-10-12",
-          "done": "Work sent to the cloud starts again. Since 22:25 UTC on 2026-10-11 the cloud builder stopped itself a few seconds after every start — 220 times — so every cloud dispatch waited in the queue. The form-filling window added to Fleet Runner that evening belongs to the desktop app, and the cloud builder, which runs the same code without a screen, tried to load it at start-up. It now loads only when a form arrives, which only happens on a computer. A new check fails the build if anything the cloud builder loads ever needs the desktop app again. Fleet Runner 0.8.42."
-        },
-        {
-          "date": "2026-10-12",
-          "done": "Search forgives a slip. ⌘K, People, Projects, Control's \"Find project\", Prompts, Goals, Events, chats, essays, the model store and the project pickers all matched the exact letters typed, so \"lkoi\" found nothing and \"jonh\" found nobody. Now one wrong, missing, doubled or swapped letter still finds the thing (two in long words), accents need not be typed (\"zurich\" finds Zürich), and \"orange cat\" finds OrangeCat.\nThe best match comes first in ⌘K, People, Prompts and the pickers, and ⌘K and the prompt picker mark the part of each result that matched. Lists with an order of their own — the sort you picked on Projects, Control and the model store, deadlines, recent chats, the goal tree — keep it; the search only narrows them."
         }
       ],
       "records": {
@@ -817,16 +825,16 @@
           "changelog": "https://github.com/bitbaum/loki/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": null,
+      "next": "(1) watch #1694, #1695 and ai-kit#112 through CI and the sweep (the sweep failed 10:16-11:00 UTC on a GitHub installation rate limit, then recovered); (2) after deploy, live-check #1679/#1695 with QA's seat (token session, tab-inject qa-agent-walk, peek; orangecat must reach nothing); (3) once ai-kit 1.26.0 is published: the floor raises (fleet template plus 16 apps), heidi off Gemini, loki fleet-keys/Gemini/FLEET_KEYS_OFF, the xAI app-level guard in loki build-engines; (4) not started: quota failover for direct briefs (check #1689 overlap first), fresh-session eviction at max tabs plus the bot failure text (check #1687 overlap first), the host-blip investigation (sealed-image load 06:01-06:04 Zurich); (5) the runner-restart hold brief is already on main (#1663/#1676/#1680), missing only an \"HH:MM\" deadline in the copy.",
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "error",
-          "at": "2026-11-11T11:15:43.100Z"
+          "outcome": "partial",
+          "at": "2026-11-13T09:16:05.171Z"
         },
         "lastLog": {
-          "date": "2026-11-11",
-          "done": "Hosted dispatch (Hermes) — no file changes — Automated incident dispatch from bitbaum's monitoring (incident-dispatch.sh)."
+          "date": "2026-11-12",
+          "done": "QA seat items 1-6 are all PRs (#1677 #1679 #1681 #1682 #1683 merged; item 3 #1695 open); the idle-queue fix (#1680) and petvity reset-demo (petvity#184) merged; permission prompts answerable from Loki (#1694) and ai-kit 1.26.0, Google out and paid caps (ai-kit#112), are open."
         }
       }
     },
@@ -886,6 +894,104 @@
             },
             {
               "title": "The tax line suggested from Solon's tax figures for your own commune, instead of a percentage you type.",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/orangecat/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "A messenger for words, agents and value {#messenger}",
+          "line": "Messages on OrangeCat are a messenger in their own right: people, bots and groups of both in one list, under whichever of your names you choose; anything they exchange, and anything of value, in one conversation. The screen is a package (@bitbaum/chatkit/messenger), so every bitbaum product and any customer can embed the same one. Interface first; the security work below is the direction, and nothing in it is presented as done. What was learned from Signal, SimpleX, Telegram and the others, with sources: the article (https://orangecat.ch/blog/a-messenger-for-words-agents-and-money).",
+          "status": "in progress",
+          "progress": 27,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "The Messenger as a package: one screen for a phone and a desk, the same in every product. {#messenger-package}",
+              "done": true
+            },
+            {
+              "title": "An agent is never mistaken for a person: its own face, the word \"Agent\", whom it answered for. {#messenger-agent}",
+              "done": true
+            },
+            {
+              "title": "Photos, videos and files on a message, in private storage, with a quota per person. {#messenger-files}",
+              "done": true
+            },
+            {
+              "title": "Reply to a message; the answer leads back to what it answers. {#messenger-reply}",
+              "done": true
+            },
+            {
+              "title": "React to a message with an emoji. {#messenger-reactions}",
+              "done": true
+            },
+            {
+              "title": "Ask for money in a conversation: a card with a Pay button, marked paid when it is. Send money from the same menu. {#messenger-money}",
+              "done": true
+            },
+            {
+              "title": "Voice messages. {#messenger-voice}",
+              "done": false
+            },
+            {
+              "title": "Search inside a conversation; forward a message; pin and mute a conversation. {#messenger-search}",
+              "done": false
+            },
+            {
+              "title": "A payment made from a conversation shows in it as a card; gifts. {#messenger-gifts}",
+              "done": false
+            },
+            {
+              "title": "Disappearing messages, with a timer per conversation. {#messenger-disappearing}",
+              "done": false
+            },
+            {
+              "title": "Link previews made by the sender's device, never by the server. {#messenger-previews}",
+              "done": false
+            },
+            {
+              "title": "Polls and events in a group. {#messenger-polls}",
+              "done": false
+            },
+            {
+              "title": "Your own bots in \"New conversation\", beside people: a bot is an account of its own, as a person is. Decision: docs/architecture/adr/ADR-0015-one-messenger-for-people-and-bots.md. {#messenger-bot-seat}",
+              "done": false
+            },
+            {
+              "title": "Write to a bot the way you write to a person: every message answered. {#messenger-bot-direct}",
+              "done": false
+            },
+            {
+              "title": "A bot in a group of people answers when it is named, and bots cannot keep each other talking. {#messenger-bot-group}",
+              "done": false
+            },
+            {
+              "title": "Above the list: which of your names you are writing as, what waits in the others, and a switch (heteronyms). Nothing in a conversation links one name to another. {#messenger-heteronyms}",
+              "done": false
+            },
+            {
+              "title": "Other people's public bots as contacts, with the price shown before the first message. {#messenger-bot-contacts}",
+              "done": false
+            },
+            {
+              "title": "One list: the bot rooms move into Messages and the second screen goes. {#messenger-one-list}",
+              "done": false
+            },
+            {
+              "title": "Start a conversation by link or QR code, without a directory. {#messenger-links}",
+              "done": false
+            },
+            {
+              "title": "End-to-end encryption by default, for two people and for groups, with the Cat a visible member when it is called. Research: MLS (RFC 9420), keys per device, what a browser can and cannot protect. {#messenger-e2ee}",
+              "done": false
+            },
+            {
+              "title": "The server knows as little as it can: not who is in which group, not what a group is called. {#messenger-metadata}",
+              "done": false
+            },
+            {
+              "title": "A messenger of its own, beside the one inside OrangeCat. {#messenger-standalone}",
               "done": false
             }
           ],
@@ -1138,6 +1244,18 @@
       ],
       "changelog": [
         {
+          "date": "2026-11-13",
+          "done": "Reply, react and ask for money in a conversation. Hold a message (or right-click it) to answer that one message or put an emoji on it; an answer shows the line it answers, and tapping it takes you there. In a conversation with one person, the \"+\" now offers \"Request money\" (a card with the amount and a Pay button, marked paid when it is) and \"Send money\" (their pay page). {#messenger-reply} {#messenger-reactions} {#messenger-money}\nSigning up is one clear step. Sign-in and sign-up each have one highlighted button, a mistake shows under the field it belongs to, and wherever you sign in from you land in the same place: the Cat if you are new, your dashboard if you are back.\nThe phone app is easier to move around. The menu closes when you pick a page and stays closed after a reload, Create lists what you can make in plain words with the page's own kind first, and the money tab is called \"Money\" everywhere.\nPaying and getting paid say what is happening. The pay page shows who you are paying, buttons wait until the amount is within the limits, and Send takes you straight to connecting a wallet when you need one.\nListings always offer a next step. When the owner has not added a wallet yet, you can ask them how to pay; prices and the book button sit at the top of the page.\nThe Cat's permissions read like sentences. Each row says what the Cat may do in plain words, a new account is no longer shown payments as on, and spending limits are entered in your own currency.\nSettings are easier to find. Account is split into sections, and currency, date format and theme have their own Preferences page.\nAn article can go on your projects' walls too. Under \"Who can read this?\" in the article editor, \"Also post on a project\" offers your own projects, the same list a short post cross-posts to, and the article appears on each one you choose as well as on your profile. A sister product can link straight to the editor with the article and the project already chosen (/articles/new?import=…&project=solon); a project that is not yours is not chosen, and the editor says so. Signing in on the way keeps both."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "Your tasks are yours. A task is seen and changed by the person who made it and by the person it was asked of; before, every signed-in account could see and complete it. Asking someone to do a task now means picking that person, instead of notifying every account on OrangeCat.\nSetting a spending limit for your Cat no longer turns payments on. Saving a limit used to switch Send Payment and five other payment actions from Off to \"Ask first\" for anyone who had never turned them on.\nThe home page says what OrangeCat solves before it shows the studio. On a phone that section used to be a dozen screens down.\nHanding an identity to an address that already has an account says so, and changes nothing. The person accepting the link was told something went wrong, and the identity had already lost its ways in for a hand-over that never happened. The address is now checked as soon as the link proves good: a taken address is refused with \"that address already has an account\", the link keeps working for another address, and the identity is untouched.\nYou can delete your account again after creating an identity. Settings → Delete account failed with an error for anyone who held an identity, and for the identity itself, because a database rule that tidies up hand-over links was not allowed to run during deletion. It runs now, and CI deletes a holder and its identity the way production does on every migration change. The hand-over page that says a link no longer works now offers a way back to OrangeCat.\nEvery public page opens the same way. About, Pricing, FAQ, Docs, Security, Roadmap and some twenty more each had their own header: titles from small to very large, some centred and some not, an icon above one, a badge above another, a grey band behind a third. They now share one: the title, one line that says what the page is for, and the same space around both. Pages you read top to bottom (the legal pages, the whitepaper, the changelog, the roadmap) start at the left of the column.\nThe phone menu for visitors has what the desktop header has, and a way to sign in. It showed \"Blog\" and \"Support\" and then the whole footer, 27 links, with no Sign in anywhere. It now lists Product and Ecosystem with one line under each link, and ends with Sign In and Get Started. It has a close button, dims the page behind it, keeps keyboard focus inside while it is open, and the button that opens it says whether it is open.\nSmall text is readable, in light and in dark. Dates, labels, helper lines and footnotes were set in a grey too faint to read comfortably, in the light theme most of all. Grey text and the status colours now clear the accessibility minimum (4.5:1) on every surface in both themes, and a check in the build keeps it there.\nNothing disappears in dark mode. The closing banner on About, Docs, Security and Domains showed only its button, the step numbers on How it works were white on white, and the \"Share via…\" label could not be read. They all show now. Orange buttons such as \"Open in wallet\" have dark lettering in place of white, which was hard to read.\nEasier to use on a phone. Footer links, switches, tabs and the rows of a menu or a select are full-size touch targets, and the footer is about a third shorter. A switch shows clearly whether it is on or off. Headings no longer split a word with a hyphen (\"permission-less\").\nThe status page says only what it measures. It showed \"Bitcoin Integration: Outage\" under \"All Systems Operational\", for a row nothing was monitoring. The row is gone and the headline follows the worst row on the page.\nThe Send button is where you can press it. On a phone, \"Review payment\" sat underneath the bottom bar after you chose a person and an amount, so the form looked unfinished. It now stays just above the bar.\nWorks better with a keyboard or a screen reader. One home link in the header, a main heading on sign-in and the Cat chat, named switches in the Cat's permissions, progress bars that announce their value, a visible focus outline in high-contrast mode, and no smooth scrolling when reduced motion is asked for.\nIdentities are harder to break into, and handing one over really hands it over. An identity that has been given a password or an address of its own can no longer get back to your other identities, by any route. A handed-over identity keeps no way in for the person who gave it: no passkey, linked Google or GitHub login, second factor, password or app sign-in they set up. Mail about an identity now reaches you at your main address instead of going nowhere. Settings says plainly when your identities could not be loaded, warns that deleting your main account deletes your identities too, and the menu stays up to date as you add, delete or hand over identities.\nSee what is waiting in your other identities. The menu under your picture shows an unread count beside each of your other identities, and a dot on your picture when any of them has something waiting, so you no longer have to switch into each one to find out. Settings shows the same count.\nHand an identity over to someone else. In Settings, under an identity, \"Hand over\" creates a link. Send it to the person who should have the identity. When they open it, give their email and accept, it is their account, with everything it owns including its wallets, and you can no longer switch to it. The link is shown once, works for seven days, and you can cancel it until it is used.\nThe menu under your picture is the same one every bitbaum product has. It lists your other identities first, then Dashboard, My projects, Your page and Edit profile, then Appearance and Sign out. Arrow keys move through every row, Escape closes it, and if signing out or switching fails the menu stays open and says so. It replaces OrangeCat's own menu, which is gone.\nA pay page no longer vanishes for a moment. When the database was briefly unreachable, a real pay page answered \"not found\" and a wallet paying a Lightning address was told the person did not exist. A lookup that could not be made is now reported as an error to retry, never as a missing person.\nMessages tell you who is speaking. When Cat answered in a conversation between two people, its answer looked like the other person's. Cat's messages now carry its own mark, the word \"Agent\" and whom it answered for, in a bubble of their own; the top of the conversation says when Cat is in it, and you see \"Cat is thinking…\" from the moment you tag it. {#messenger-agent}\nSend photos, videos and files in a message. Tap the paperclip for Camera, Photos, Videos or Files. Photos are made smaller on your phone before they are sent, each file shows its progress, and a picture opens on the whole screen. Only the people in the conversation can open what was sent. {#messenger-files}\nA conversation uses the whole phone. Opening a conversation used to leave an empty band under the message box and the box sat in the middle of the screen. The box is now one row at the bottom, and the rest of the screen is the conversation. {#messenger-package}\nThe bottom bar shows where you are. On a phone, the tab you were on lost its icon: Explore showed a blank white disc instead of a compass. The icon stays drawn now; the current tab is marked by a heavier line and a bold label.\nA sign-in code survives the trip to your mail app. On a phone, leaving the sign-in page to read the code could bring you back to an empty form, and you had to ask for another code. The page now reopens on the code field, with what you had typed, for fifteen minutes. If you ask for too many codes it says how long to wait instead of \"We could not send a code\", and you can still enter a code you already hold.\nEasier to tap on a phone. \"Forgot password?\", \"Create an account\" and \"Remember me\" on the sign-in page, the logo in the header and the \"Also here\" links on Discover are now full-size tap targets (44px) instead of a line of text. The feedback button no longer sits on top of \"Sign in\".\nChoose which identity signs in to an app. When Loki, Solon or another app sends you to OrangeCat to sign in, the screen that asks \"Allow …?\" now lists your other identities under \"Or continue as\". Tap one and the same screen comes back as that identity; nothing is shared with the app until you press Allow. An identity no longer shows a made-up email address there."
+        },
+        {
+          "date": "2026-11-11",
+          "done": "One person, several identities. In Settings you can add an identity: a separate account with its own name, page, wallet and inbox, and switch between them without signing out. Nobody else can see that two identities belong to the same person. Sign out everywhere ends all of them, and deleting your main account deletes them with it. You need an email address on your main account first, so you can always get back into it.\nSwitch identity from the menu. Your other identities are listed in the menu under your picture; one tap switches. An identity no longer shows a made-up email address under its name.\nYour own wishlist knows it is yours. The owner of a wishlist could rate their own items and never saw \"add proof\", because the page compared two ids that can never match. A person whose account held duplicate identities also saw zero listings on their profile and could not write messages as themselves. All fixed."
+        },
+        {
           "date": "2026-11-05",
           "done": "One place to write an article. The editor comes first, with a compact draft library and one Ask Cat entry for drafting or editing. Cancel an AI request, review its change and Undo it while your writing still matches the result. Late answers keep newer edits intact, and starting another draft clears the previous draft's AI notices. Drafts remain on this device for the signed-in account."
         },
@@ -1204,18 +1322,6 @@
         {
           "date": "2026-10-06",
           "done": "Reviews and track records now show far less about you. Yesterday's version made more public than it should have; this corrects it.\nReview reminders respect your email settings. They can be turned off with \"Progress & digests\" in your notification settings without losing payment receipts, are limited to two emails a day, and several deals waiting at once arrive as one message instead of one each.\nA payment OrangeCat sends for you now leaves a record on our side. Until now, money sent from the Send screen or by asking your Cat moved from your wallet and OrangeCat kept no trace that it had. Every send now writes a private record of the payment, the amount and who it went to, and a payment that fails writes one too."
-        },
-        {
-          "date": "2026-10-05",
-          "done": "Review the people you buy from and sell to, and only them. Every paid order is now a deal, listed under \"Your deals\" in the sidebar. Each side can answer a few yes/no questions about the other (\"Would you deal with them again?\") and add a note. Only the two people in a deal can review it, once each, and a review can never be edited.\nYou're asked to review, so reviews actually get written. A few days after a deal is paid, each side gets a notification and an email asking how it went, and one more a few days before the review window closes. When the other person reviews you, you hear about it at once (that they reviewed, not what they said). Your Cat's suggestions on the dashboard now include the deal most in need of your review.\nProfiles show a track record. A profile now shows what OrangeCat itself saw: how many paid deals the person had, with how many different people, how many were refunded, and what share of the reviews about them say \"would deal again\". The counts come from settled payments nobody typed in. A profile with no deals shows nothing new."
-        },
-        {
-          "date": "2026-10-02",
-          "done": "Explain a transaction by telling your Cat what it was for. Say \"the 0.002 that came in on Tuesday was the laptop for Amina\" and the Cat, after you confirm, saves it as your note on that transaction. If the wallet publishes its ledger, the note appears there publicly, and it counts toward the wallet's transparency score. Ask the Cat about your wallets and it now lists the recent transactions that still have no note, and the score as the ledger page computes it.\nA fund's page shows where to check where its money went. When a cause, research or project page's receiving wallet is fully public and publishes its ledger, the page now says \"This fund publishes its ledger\" and links to it: every transaction, read from the chain, with the owner's note on what each was for. Funds that have not opted in show nothing new.\nA project owner can see their project wallet's transactions. The transaction history checked only who created the wallet row, so the owner of a project wallet could be refused their own history. It now uses the same owner check as every other wallet action."
-        },
-        {
-          "date": "2026-09-30",
-          "done": "Every FAQ answer has its own link. Open a question on /faq and share the address: /faq#is-orangecat-free-to-use opens straight at that answer. The page no longer needs its scripts to open a question, and search engines now read the questions and answers directly.\nSigning in from Solon or Loki looks like it. The sign-in screen now says \"Continue to Solon\" beside the form, explains that it is one account with one password, and its back link returns you to the app you came from instead of OrangeCat's home page.\nSigning in to Solon and Loki with an email you added later. If you added or changed your email after creating your account (including an account you started without one), OrangeCat told the other app you had no email, and Solon turned you away. It now sends the email your account has."
         }
       ],
       "records": {
@@ -1226,16 +1332,16 @@
           "changelog": "https://github.com/bitbaum/orangecat/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": "run pnpm run verify, push branch, open PR, enable auto-merge",
+      "next": null,
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "error",
-          "at": "2026-11-11T07:39:46.617Z"
+          "outcome": "success",
+          "at": "2026-11-12T18:46:31.402Z"
         },
         "lastLog": {
-          "date": "2026-11-11",
-          "done": "fix committed on fix/auth-ssr-hydration (passkey button hydration mismatch + removed auth/loading.tsx); regression test passes, and fails on old code"
+          "date": "2026-11-12",
+          "done": "e2e ok — no changes (mwdwf70c)"
         }
       }
     },
@@ -1394,7 +1500,7 @@
           "title": "Contested law: one place, two sets of law, side by side {#contested}",
           "line": "Where a place governs itself and another state regards it as its own, two sets",
           "status": "in progress",
-          "progress": 45,
+          "progress": 46,
           "targetDate": null,
           "milestones": [
             {
@@ -1499,6 +1605,10 @@
             },
             {
               "title": "A place's profile says how its law is changed by the people it applies to, from the nearest authority up, and what in that law changed over the past year {#place-change}",
+              "done": true
+            },
+            {
+              "title": "The places inside every country: every subdivision with an ISO 3166-2 code, from Wikidata, under its region where it has one, each with a page of its own {#world-subdivisions}",
               "done": true
             },
             {
@@ -1880,7 +1990,7 @@
               "done": false
             },
             {
-              "title": "A named list of series for Liechtenstein, each with its publisher and date. Today none loads: the World Bank's API answers the box HTTP 403, so no World Bank series has ever loaded",
+              "title": "A named list of series for Liechtenstein, each with its publisher and date. The World Bank's API answers the box HTTP 403, so its series are read daily from a GitHub runner instead (fetchFrom: \"runner\", 2026-11-12); loaded once that run has applied them",
               "done": false
             },
             {
@@ -2054,7 +2164,7 @@
           "title": "The law beside the numbers {#stats}",
           "line": "A law says one thing; how it is enforced and what happened after it changed",
           "status": "planned",
-          "progress": 53,
+          "progress": 52,
           "targetDate": null,
           "milestones": [
             {
@@ -2211,6 +2321,18 @@
             },
             {
               "title": "More topics and places for the gaps registry: the tax gap, enforcement of drug-possession law, clearance rates by offence, and the countries Solon models (Estonia's and Liechtenstein's offices were not read); the offices that block programs (France's Interior Ministry answers 403) read by a person and marked so {#stats-gaps-more}",
+              "done": false
+            },
+            {
+              "title": "Why laws and numbers (/statistics/why): why Solon keeps each place's law beside its statistics, what is measured and what is not, trends and changes to the law, how it keeps itself honest and how groups decide, with every claim's status read from DATA_CAPABILITIES; South Ossetia as the worked example, its law and budget live, its statistics office's figures and gaps marked \"researched, not yet loaded\"; in five languages {#stats-why}",
+              "done": true
+            },
+            {
+              "title": "A place's missing measures, and how to start: for one place, the measures it does not publish, the comparable places that do, the responsible office and its official channel, and a pre-filled proposal; the gap model to accept places without an ISO code (South Ossetia, by Wikidata) and a status for \"not in the source read\", so South Ossetia's gaps from docs/research/2026-11-south-ossetia-sources.md §5 can be loaded {#stats-place-gaps}",
+              "done": false
+            },
+            {
+              "title": "What other places did about a trend: beside a series, the law events of places whose figures moved the same way, and what followed, never ranked as right or wrong {#stats-policy-by-trend}",
               "done": false
             },
             {
@@ -2651,8 +2773,12 @@
       ],
       "changelog": [
         {
+          "date": "2026-11-12",
+          "done": "The places inside every country. Every country's page now lists its states, regions, provinces and departments, 4,759 places in 194 countries, each with a page of its own and a photograph where Wikimedia Commons has one. A French department sits in its region, an Italian province in its region. Taiwan, Abkhazia, Transnistria and Kosovo keep their own pages and are not listed inside the state that regards them as its territory. {#world-subdivisions}\nOne person, one seat. A person on OrangeCat can hold several identities, each its own account, so a seat per account could become several seats for one person. Solon now asks OrangeCat for an opaque tag per account, keyed to the organization, and refuses a second human seat for the same person there. The tag says nothing about who the person is or about their seats elsewhere. A suspended seat still counts, so a suspension cannot be dodged under another identity. The founding seat and an organization's founder are tagged as they are created; the operator's add-member script checks before seating.\nPlace pages no longer wait on an import. Each import of figures rebuilt the index of where places sit, which holds every page that reads it until it is done, though figures move no place. It is now rebuilt only when places or their borders changed, and once a day. An import whose publisher's file had not changed since the last one stops at once instead of reading it again.\nEvery country's figures can now load. The governance, spending and safety figures on country pages had loaded for four countries only: the scheduled import did all its work inside one request that is cut off after five minutes, and asked the World Bank for one country at a time, thousands of requests on one day. The import is now a queue that works through whatever is behind, hour by hour, tries a publisher that was down again the next day, and records every attempt; and the World Bank is asked for all countries at once, eight requests in all.\nA country's page reads its figures in one query instead of one per figure.\nOne person, one seat now holds after an identity changes hands. Solon compared a newcomer with the person each seat had when it was given, so once an OrangeCat identity was handed over, its former holder was refused a seat they did not hold, and its new holder could take a second. Solon now asks OrangeCat about the newcomer and every seat at once, decides on that answer, and updates the seats whose person changed; two seats that turn out to be one person's are named for the organization to decide. Without OrangeCat's client keys an admission now says it could not ask instead of seating unchecked, the tagging script asks once per organization and can re-check every seat (--refresh), and one Bitcoin key can no longer hold a second seat under its uncompressed address.\nA region named like its country no longer shows the country's page. The Djibouti Region and the City of San Marino showed their country's profile, photograph and budget, and a shared link to the US state of Georgia showed the country Georgia's card. A place's country is now its own ISO country code, never its name.\nThe statistics page reads every statistic at once: four queries instead of 136, and a new statistic adds none. A place ranked on it shows its latest plausible figure, as its chart does.\nThe World Bank's figures are read from a machine it answers. It refuses Solon's server, so the governance, spending and safety figures it publishes had never loaded in production. They are now fetched every day they are due from a GitHub runner, into the same database.\nThe OECD's and Eurostat's figures load in one go. They were asked for one country at a time, 68 sources due on two days a month; each publisher is now one source that asks for every country it covers at once. The national figures behind country pages take 17 requests instead of 350.\nEvery figure is credited to whoever published it. Liechtenstein's tax revenue and public spending come from its statistics office, which the OECD does not cover, yet charts, the statistics index and the country card named the OECD and linked its pages. Each place's figures now name, and link, the publisher they were read from."
+        },
+        {
           "date": "2026-11-11",
-          "done": "What a place is like, measured. A country's page now shows the few figures a reader would act on: what the state takes in tax and spends, how it is governed (voice and accountability, rule of law, control of corruption, government effectiveness, from the World Bank), and how safe it is. Each gives the latest value and its year, where it stands among the countries reporting that year, how it moved over fifteen years, and its source. A figure Solon does not hold for a place is left out, never guessed. {#place-figures}\nHow the law is changed here, and what changed. A place's page now sets out the official ways the people it applies to can change its law, from the commune up to the country, each with its bar and the provision that sets it, and lists the laws that took effect there in the past year. {#place-change}\nNew sources load without waiting for their day. A source added after its day of the month waited for the next one, and the World Bank's figures for the countries Solon holds only as places of the world have not loaded yet. The daily run now loads up to forty sources that were never loaded, whatever their day, so every country's figures arrive within a week; one that fails is tried again a week later.\nRussian place pages read correctly where a sentence named the place after a preposition (\"для Россия\"), and the law card no longer calls every place below a country a \"commune\"."
+          "done": "What a place is like, measured. A country's page now shows the few figures a reader would act on: what the state takes in tax and spends, how it is governed (voice and accountability, rule of law, control of corruption, government effectiveness, from the World Bank), and how safe it is. Each gives the latest value and its year, where it stands among the countries reporting that year, how it moved over fifteen years, and its source. A figure Solon does not hold for a place is left out, never guessed. {#place-figures}\nHow the law is changed here, and what changed. A place's page now sets out the official ways the people it applies to can change its law, from the commune up to the country, each with its bar and the provision that sets it, and lists the laws that took effect there in the past year. {#place-change}\nWhy laws and numbers. A new page, /statistics/why, says why Solon keeps each place's law beside its statistics: to see how a place is governed and how it is doing, to mark what a place does not measure, and to let groups decide together. Each thing it names says whether it is available now or planned; per-place gap reports and \"what other places did about a trend\" are planned, not built. South Ossetia is the worked example: its law and its 2023 budget are on Solon, its statistics office's figures and gaps are researched but not yet loaded. In all five languages. {#stats-why}\nNew sources load without waiting for their day. A source added after its day of the month waited for the next one, and the World Bank's figures for the countries Solon holds only as places of the world have not loaded yet. The daily run now loads up to forty sources that were never loaded, whatever their day, so every country's figures arrive within a week; one that fails is tried again a week later.\nRussian place pages read correctly where a sentence named the place after a preposition (\"для Россия\"), and the law card no longer calls every place below a country a \"commune\".\nOne Bitcoin key is one seat. A key answers to three address forms (legacy, native segwit, wrapped segwit), and the founding-seat check compared only the form that was claimed. A key already seated under one form could take a second seat in the same organization under another. The check now asks for the key under every form."
         },
         {
           "date": "2026-11-10",
@@ -2725,10 +2851,6 @@
         {
           "date": "2026-09-17",
           "done": "Anyone may found an organization. The only way to create one used to be a database migration. Founding is now permissionless; the organization, the founding seat and both audit events land in one transaction. One identity holds one seat per organization, and an organization is attributed to a Loki project only through a grant Loki signed — never because the names match. (#166) {#founding}\nGovernance, taught from the product's own code. Five pages — /governance, /governance/methods, /governance/thresholds, /governance/who-decides, /governance/profiles — where every tally is computed by the same function that counts a live session. (#168)\nThe approval floor is visible. On the Approval tab, an option rated below the floor dims, so a reader can watch the tally being assembled. (#169)\nA localization that was never wired up is gone. Four dictionaries shipped where no visitor could reach them; the English copy moved into the components that use it. (#170)"
-        },
-        {
-          "date": "2026-09-14",
-          "done": "Value routing to originators. originator_share v1: 10% of a product's net revenue, by default, to the originators of the code it is built from — equal per originator, monthly, in Bitcoin, on a public ledger. The split is deterministic and anyone can recount it; every later version needs an approved allocation-policy vote. (#164) {#originator-share}\nOne signature step for claiming a seat and filing a proposal. (#165)\nFleetCrown is now called Loki everywhere on the site. (#157)"
         }
       ],
       "records": {
@@ -2739,16 +2861,16 @@
           "changelog": "https://github.com/bitbaum/solon/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": null,
+      "next": "wait for https://github.com/bitbaum/solon/actions/runs/43181331711 to end, then fill in found / held / stored / unread / remaining from its log",
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "error",
-          "at": "2026-11-10T04:35:22.233Z"
+          "outcome": "timeout",
+          "at": "2026-11-12T13:20:13.758Z"
         },
         "lastLog": {
-          "date": "2026-09-25",
-          "done": "Restored the four dependency bumps (next 16.3.5, react-dom/@types/react-dom 19.3.0, prettier 3.9.8, vitest 5.0.1) that closing #177-#180 had made Dependabot skip, and grouped minor/patch npm bumps plus dropped the nonexistent labels so it cannot recur — PR #185, CI verify+integration green, awaiting the repo's auto-merge workflow."
+          "date": "2026-11-12",
+          "done": "Watching Parliament text load run 43181331711 (parliamentrso-text, de, limit 40, batches 5, dry_run false); checkout is on origin/main 5f27700."
         }
       }
     },
@@ -2812,6 +2934,148 @@
             },
             {
               "title": "Give a new-build idea without a website its own request kind on Loki, so it lands in the portal rather than the inbox",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/bitbaum/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "Make the site work for a builder",
+          "line": "A builder decides in two minutes whether to join, and can get back in without hunting for a link.",
+          "status": "in progress",
+          "progress": 56,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "Two doors on the first screen: start a project, become a builder",
+              "done": true
+            },
+            {
+              "title": "A builders page that says what an approved builder gets, how approval works and what happens after the one message",
+              "done": true
+            },
+            {
+              "title": "Pages open at their top; the receipt link appears where the reply names it; \"Copy your private link\" copies",
+              "done": true
+            },
+            {
+              "title": "A chosen builder is carried with a request that has no website yet, and the page says who was asked for",
+              "done": true
+            },
+            {
+              "title": "Arriving with a builder chosen lands on the box; the box and the receipt stay on screen after a message, sent or failed",
+              "done": true
+            },
+            {
+              "title": "Take the chatkit release that never follows a page upward (chatkit #88), set --ck-follow-gap on the contact box, and delete the correction in site/chat/chat.tsx that stands in for it",
+              "done": false
+            },
+            {
+              "title": "The first studio-reviewed profile in the directory, which is empty today",
+              "done": false
+            },
+            {
+              "title": "A builder workspace opened by an account: applications, profile, availability and briefs in one place, without a new private link each time",
+              "done": false
+            },
+            {
+              "title": "A page per builder and a directory that can be searched by skill and availability",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/bitbaum/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "Sign in from the studio site",
+          "line": "The site holds no accounts; a person's account is their Loki account. The header should still know who is looking.",
+          "status": "in progress",
+          "progress": 40,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "Loki answers the studio site with who is signed in, and sign-in returns to the page a person was on (Loki #1672, deployed)",
+              "done": true
+            },
+            {
+              "title": "accountkit: one account control for signed out, loading and signed in, and a menu that stays on the screen wherever it sits (accountkit #92)",
+              "done": true
+            },
+            {
+              "title": "A release of accountkit that carries the account control (it is merged, and the published 0.29.0 does not have it)",
+              "done": false
+            },
+            {
+              "title": "The header shows who is signed in, with their application and a way to sign out",
+              "done": false
+            },
+            {
+              "title": "One name for sign-in on the portal, the private projects page and the header",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/bitbaum/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "Move the chrome to sitekit",
+          "line": "Header, menu and footer belong to the shared package; today they are drawn in this repository.",
+          "status": "in progress",
+          "progress": 25,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "sitekit: its own box model, links to other origins, a footer year that does not read the clock (sitekit #51)",
+              "done": true
+            },
+            {
+              "title": "sitekit: a menu script that works without React, a background per surface, reflow at 200% text",
+              "done": false
+            },
+            {
+              "title": "sitekit: a scroll-aware masthead, slots for the call to action, the account and the utilities, a sheet menu, a configurable collapse",
+              "done": false
+            },
+            {
+              "title": "Render the masthead and footer from sitekit at build time and delete the local menu script",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/bitbaum/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "Answer a wrong address",
+          "line": "A missing page should show the site and a way on, not an empty response.",
+          "status": "in progress",
+          "progress": 50,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "The build writes a page for a missing address, with the header and four ways on",
+              "done": true
+            },
+            {
+              "title": "Caddy on the box serves it for a missing path with the 404 status, and the publish check asks for it",
+              "done": false
+            }
+          ],
+          "source": "https://github.com/bitbaum/bitbaum/blob/HEAD/ROADMAP.md"
+        },
+        {
+          "title": "Read well at any text size",
+          "line": "A reader who doubles their text size on a phone gets every word, whole.",
+          "status": "in progress",
+          "progress": 33,
+          "targetDate": null,
+          "milestones": [
+            {
+              "title": "No page is wider than the screen and no text is cut off at 200% text on 320px and 390px, checked on every page",
+              "done": true
+            },
+            {
+              "title": "A one-word card title (\"Diplodoctor\", \"design-tokens\") still breaks mid-word at 200% text on a 320px screen, because the card's padding grows with the text; size it so the word fits",
+              "done": false
+            },
+            {
+              "title": "A reading surface behind text sections, so a drifting cloud never passes behind a line",
               "done": false
             }
           ],
@@ -3003,6 +3267,26 @@
         }
       ],
       "changelog": [
+        {
+          "date": "2026-11-12",
+          "done": "/hire/ and /builders/ opened scrolled down to the contact box: 3,400px down on a desk, 5,500px on a phone, past the headline and the prices. The chat's thread took the page to its own end when it loaded. Both pages now open at their top, the greeting stands above the box as a prompt, and the browser check fails if any page opens anywhere but its top. The cause is fixed in the chat package too (chatkit #84).\nThe home page has two doors on its first screen: \"Start a project\" and \"Become a builder\". A new section, \"Build here, under your own name\", says what a builder gets.\n/builders/ is a landing page for builders: what an approved builder gets, how approval works, the application with what happens next beside it, then the directory. It says in words that no builder is listed yet and nobody is promised work.\nAfter a request is sent, its private link appears above the box, where the reply names it. It used to appear under the box, off the screen. On the portal, \"Copy your private link\" copies it; the old control reloaded the page.\n\"Request this builder\" keeps the builder when the first message has no website address, and the page says who was asked for.\nA brief brought over from Loki takes the visitor to the filled box and says it arrived.\nThe header, the menu and the footer use one word per place: Work, Builders, Packages, Studio. The phone menu is no longer see-through, keeps the keyboard inside it while open, and without JavaScript the menu button leads to the site map in the footer.\nOne button shape. Three families of button, 2px apart in every dimension, are now one with three fills. Step titles in a row sit on one line; four of a kind are two and two.\nThe picture a shared link shows carries the site's tree mark and green. It still carried an older mark and OrangeCat's orange.\n/packages/ gets its \"Where next\" buttons back; /academy/ no longer sends someone who has not applied to an empty portal."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "Text was measured against the sky as it is painted, not against its cream base. In the light theme the top of the sky is blue, and small grey text over it read 2.4:1 to 3.0:1 where 4.5:1 is the line; in rain even the main text fell to 3.3:1. Secondary text is now near the ink, the day rain sky is a bright overcast, and the contrast check measures every page against the darkest day sky as well. The dark theme's smallest labels are lighter.\nAt the door on /hire/ and /builders/, the first thing that answers is Loki, and it now says so: \"Loki, the studio's assistant\" stands over the prompt and every line it speaks. The card that promised \"a reply from a person\" says what happens: questions now, a person's answer later.\n/hire/ shows the rates before the detour to Loki, and beside the box it says what happens when a message is sent.\n/work/, /packages/ and every project page show their content on the first screen. An empty band a screen tall, left over from a floor that had moved, sat under each headline.\nPackage names stay on one line. They broke mid-word (\"threadk / it\") on 15 of 18 tiles on a phone.\nThe builders page and the course end with \"Apply as a builder\", not \"Start a project\".\nA wrong address gets a page with the header and four ways on (once Caddy is told to serve it; see site/DEPLOY.md).\nWords the site's own rules forbid are gone from public pages: \"client\" on /work/ and /private/, \"partner\" in the course. The map no longer calls Solon's starting rules \"red lines\". evig's story no longer attributes it to another organisation, and Hirnli's no longer claims daily use that nothing here can check.\nDates in the portal read \"30 Sept 2026, 14:05\", not \"9/30/2026, 12:00:00 AM\"."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "BiasLens (biaslens.orangecat.ch) was running and listed on Loki's fleet map, but had no editorial line, so the site hid it. It now has a page (/biaslens/) linking the live site and its source, a place on /work/ under Products, and a loop on /map/ (\"Reading the news\"). The words come from the BiasLens README.\nIts page carries its own problem, solution and direction: the fleet profile still describes \"a per-article dashboard with bias scores\", which BiasLens does not do and says it does not do. The profile should be corrected at its source; until then the site does not repeat it.\nNo screenshot yet (shot: false): none could be taken where this change was made. Remove the flag and run node site/shots.mjs biaslens to add one; with it, BiasLens also joins the products shown on the home page.\nIts live status is the one probe this change made (live.snapshot.json: 200, running)."
+        },
+        {
+          "date": "2026-11-12",
+          "done": "The two changes below were read again by reviewers told to break them. Ten findings held; a scan of every page at twice the text size, added to settle two of them, found more of the same kind. The fixes were then reviewed the same way before they were opened for merge, and that review found nine more that held, all made by the fixes themselves: six in what a visitor sees and three in the new checks. All are fixed here, and each now has a check.\n\"Request this builder\" landed at the top of /hire/, with the line saying who was asked for 5,400px down on a phone. Arriving with a builder chosen now goes to the box, which names the builder; the cursor is not put in it, so no keyboard opens unasked. A reader who has already started down the page is not taken anywhere.\nAfter the first message the page jumped up about 300px and left the receipt and the box under the fold, with the cursor still in the box. Both stay on screen, after a failed send too, in the contact box and in the small chat on the home page and every project page. A reader who scrolls away while a reply is pending is left where they are: the first version of this fix pulled them 500px back down when the reply arrived. The cause is in the chat package and is fixed there as well (chatkit #88).\nA link to the box (\"Join the waitlist\") put the cursor in it while it was still two screens down on a phone, which opens the keyboard over the text. The box takes the cursor only when it is in sight, and the page is asked once it has come to rest: asked while it was still gliding, a box about to be on screen on a desk was left without the cursor.\n/builders/ said an approved builder publishes a profile and that it is shown \"when you say so\". The builder proposes it and the studio reviews it before it is listed; the page says that.\n/hire/ promised a reply \"in your private portal\" for every request, its questions said the only email is the one about a slot, and the box offered \"the reply by email\" to everyone. A first message with no website address gets a page that follows the note, not a portal, and an email address gets a link to that page; nothing mails a person's reply to a note. The page, the prompt and what the box says after an address now say what happens for each kind of request.\n\"A studio and its builders\" in the footer, the home page's description and the picture a shared link shows. No builder is listed yet. The footer and the description read \"A studio in Zürich, and a place for builders who work with agents.\"; the picture says the same without the city.\n/solon/ and /loki/ still called Solon's four closed kinds of decision fixed \"red lines\" after the map stopped. Each organisation can change that list by a vote, and both pages say so.\nAt twice the text size on a phone: /studio/, the home page and eight project pages were wider than the screen, the \"what happens next\" lists broke words letter by letter, and badges and prices on /hire/, /map/ and /work/ were cut off by their cards. Every page is clean at 320px and 390px. At the normal size nothing moves: no button label and no link in running text takes more lines than before, at eight widths from 320px to 1440px. (The first version of this fix made ten button labels wrap on phones and split two-word links on /studio/ across lines.)\nA file that is not a picture, sent with no words, filed a request that said \"See the picture.\" It now says why beside the box, files nothing, lets go of the file, and starts no conversation.\nOn a phone the three kinds of button are one size. Without JavaScript the menu link sits at the right edge, where the button is. A portal entry with no time shows no time, not 1 January 1970. A directory entry prints only the parts of a profile that exist (\"null · undefined\" was a rate line), offers \"Request this builder\" only with an id /hire/ accepts, and \"View their work\" only for a web address.\nThe checks themselves: \"opens at the top\" fails when the chat never loads (it passed). The contrast check reads the contact box after a message is sent and fails if no reply or receipt appears, and reads every kind of weather or none. The large-text check covers every page at two widths with the chat loaded (it covered five pages at one width, before the chat), and catches text cut off by its own card inside the screen. check-hire pins the box and the receipt on screen after a message and after a failure, the arrival with a builder, the cursor after the page glides, the reader who scrolls away, and the file that is not a picture. Nine of its new cases fail on the site as it was published before this change."
+        },
+        {
+          "date": "2026-11-11",
+          "done": "The painted figures that move (the fox on /work/, the cat, the whale and the rest) could turn into a white box with Chromium's sad face, and on the running fox it crossed the screen. Each figure held its own WebGL context, so a phone with many tabs, or one sent to the background, dropped them. Now one context serves the page and draws into plain 2D canvases, which never show that face; if the context is lost anyway, every figure goes back to its still painting.\nnode site/check-figures.mjs <base-url> pins it in a real browser: at most one WebGL context per page, the figures really draw, and after a forced context loss every still painting is back. CI runs it before publishing."
+        },
         {
           "date": "2026-10-30",
           "done": "The independent people the studio approves on their work are now called builders: \"Hire a builder\" on the homepage, /builders/ for the directory and the application, and \"Become a builder\" in the footer. \"Partner\" read as co-ownership or a revenue share, which is not on offer.\n/partners/ forwards to /builders/, keeping any #join in the link.\n\"Builders in the loop\" is written down as the positioning in site/PURPOSE.md: agents do the typing, and a builder owns the judgement."
@@ -4822,16 +5106,16 @@
           "changelog": "https://github.com/bitbaum/heidi/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": null,
+      "next": "Heidi PRs for pass-page padding, Try-it tap target, IT register, footer/menu/RU labels, OrangeCat link locale, sign-in fold; then release accountkit and bump Heidi.",
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "success",
-          "at": "2026-10-21T23:12:04.716Z"
+          "outcome": "error",
+          "at": "2026-11-12T04:40:28.804Z"
         },
         "lastLog": {
-          "date": "2026-10-21",
-          "done": "The German start page now has a one-line title, the second sentence under it, and a “Jetzt testen” button, and “Vorlesen” is announced once."
+          "date": "2026-11-12",
+          "done": "Opened bitbaum/morulia#41 and bitbaum/accountkit#90 (sign-in carries the page language as ui_locales); Heidi findings 1,2,4,5,6 in progress."
         }
       }
     },
@@ -5810,16 +6094,16 @@
           "changelog": "https://github.com/bitbaum/substrata/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": null,
+      "next": "monitor PR #385 through CI, sweep, and deploy, then verify all tasks on the live URL",
       "now": {
         "openRuns": 0,
         "lastRun": {
           "outcome": "error",
-          "at": "2026-11-11T10:52:16.557Z"
+          "at": "2026-11-12T23:15:06.141Z"
         },
         "lastLog": {
-          "date": "2026-11-11",
-          "done": "Hosted dispatch (Hermes) FAILED — Automated incident dispatch from bitbaum's monitoring (incident-dispatch.sh). — Command failed: hermes -z Recent activity on this project (newest first — already done, do NOT repeat or undo it):"
+          "date": "2026-11-12",
+          "done": "opened PR #385 to add robots.ts and sitemap.ts; PRs #375, #377, #378 merged"
         }
       }
     },
@@ -6077,7 +6361,7 @@
         "openRuns": 0,
         "lastRun": {
           "outcome": "error",
-          "at": "2026-10-11T21:45:44.479Z"
+          "at": "2026-11-12T09:53:13.025Z"
         },
         "lastLog": null
       }
@@ -6684,16 +6968,16 @@
           "changelog": "https://github.com/bitbaum/biaslens/blob/HEAD/CHANGELOG.md"
         }
       },
-      "next": null,
+      "next": "Wait for orangecat#1660 to pass CI and merge. Someone with release rights must run accountkit \"Release patch\" (blocked for this agent), then raise BiasLens's @bitbaum/accountkit floor so OrangeCat shows first on sign-in.",
       "now": {
         "openRuns": 0,
         "lastRun": {
           "outcome": "success",
-          "at": "2026-11-05T07:13:52.359Z"
+          "at": "2026-11-12T10:17:39.117Z"
         },
         "lastLog": {
-          "date": "2026-11-05",
-          "done": "biaslens-app \"failure\" was a sleep-mode nap whose stop overran TimeoutStopSec=3 (Result=timeout); fixed in the shared unit generator, bitbaum/loki PR #1590 (sleeping apps stop with SIGKILL, counted clean), auto-merge on; site serving 200."
+          "date": "2026-11-12",
+          "done": "Live: biaslens#205, bitbaum#303, biaslens#206 (rechecked 200 on /write, /desk, /sign-in, /privacy, /terms and bitbaum.orangecat.ch/biaslens/); accountkit#93 merged but unreleased; orangecat#1660 open, CI running."
         }
       }
     },
@@ -6745,6 +7029,10 @@
       ],
       "changelog": [
         {
+          "date": "2026-11-13",
+          "done": "Diagnosed appcron-botsmann-rebuild exit 1 as the box's stale /opt/_appcron/run.sh (aborts under set -e when the app .env has no CRON_SECRET); the fix is already merged in bitbaum/loki 804d0a29 (#1603) but the installer was never re-run on the box. No botsmann repo change."
+        },
+        {
           "date": "2026-11-10",
           "done": "2026-11-10 09:00 UTC failed the same way as 11-06 through 11-09 (status 1, no HTTP line) because the box still runs the pre-#1598 cron runner; the app route returns 200 and no repo change is needed."
         },
@@ -6761,16 +7049,16 @@
           "changelog": null
         }
       },
-      "next": "From a shell that can SSH as root@167.233.22.31, in /home/ubuntu/dev/loki (install-app-crons.sh matches origin/main and includes 31d82135), run bash scripts/hetzner/install-app-crons.sh, then systemctl start appcron-botsmann-rebuild.service and confirm a journal line \"HTTP 200\". This sandbox has no root key, so it was not applied. Do not use app-secrets.yml ensure for this: botsmann's row is ORANGECAT_OAUTH_CLIENT, and ensure can restart the app.",
+      "next": "Operator re-runs bitbaum/loki scripts/hetzner/install-app-crons.sh from origin/main, then reset-failed + starts appcron-botsmann-rebuild.service and checks the journal for \"HTTP 200\".",
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "error",
-          "at": "2026-11-10T22:27:13.323Z"
+          "outcome": "success",
+          "at": "2026-11-13T09:04:30.519Z"
         },
         "lastLog": {
-          "date": "2026-11-10",
-          "done": "2026-11-10 09:00 UTC failed the same way as 11-06 through 11-09 (status 1, no HTTP line) because the box still runs the pre-#1598 cron runner; the app route returns 200 and no repo change is needed."
+          "date": "2026-11-13",
+          "done": "Diagnosed appcron-botsmann-rebuild exit 1 as the box's stale /opt/_appcron/run.sh (aborts under set -e when the app .env has no CRON_SECRET); the fix is already merged in bitbaum/loki 804d0a29 (#1603) but the installer was never re-run on the box. No botsmann repo change."
         }
       }
     },
@@ -7048,6 +7336,45 @@
       }
     },
     {
+      "slug": "qa-agent-walk",
+      "name": "qa-agent-walk",
+      "what": "Disposable project for the scripted agent walk. Safe to close.",
+      "stack": null,
+      "layer": "next",
+      "status": "not live",
+      "owner": "bitbaum",
+      "client": null,
+      "since": null,
+      "urls": {
+        "live": null,
+        "repo": null,
+        "orangecat": null,
+        "solon": null
+      },
+      "identity": {
+        "problem": null,
+        "solution": null,
+        "mission": null,
+        "vision": null
+      },
+      "roadmap": [],
+      "changelog": [],
+      "records": {
+        "roadmap": null,
+        "changelog": null,
+        "source": {
+          "roadmap": null,
+          "changelog": null
+        }
+      },
+      "next": null,
+      "now": {
+        "openRuns": 0,
+        "lastRun": null,
+        "lastLog": null
+      }
+    },
+    {
       "slug": "skif",
       "name": "Skif",
       "what": "Holistic safety for people and the places they live — Zürich first, without trading away privacy or freedom.",
@@ -7160,8 +7487,8 @@
       "now": {
         "openRuns": 0,
         "lastRun": {
-          "outcome": "partial",
-          "at": "2026-10-09T09:31:48.802Z"
+          "outcome": "error",
+          "at": "2026-11-12T14:14:17.404Z"
         },
         "lastLog": {
           "date": "2026-10-09",

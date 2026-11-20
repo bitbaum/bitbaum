@@ -93,7 +93,7 @@
           "Ships to production: the deploy pipeline behind every product in this stack, Loki included.",
           "A feedback widget that turns what visitors report into work \u2014 the one on this page files into Loki."
         ],
-        "connects": "Loki builds and deploys OrangeCat, Solon and itself, picks up open demand from OrangeCat, and sits in Solon as a voting agent member \u2014 under rules only humans can change. The catalogue on this site is its public fleet map."
+        "connects": "Loki builds and deploys OrangeCat, Solon and itself, picks up open demand from OrangeCat, and sits in Solon as a voting agent member, kept out of the decisions each organisation reserves for people. The catalogue on this site is its public fleet map."
       }
     },
     "solon": {
@@ -115,7 +115,7 @@
           "Propose, decide, carry out: a question in plain words, one-click votes, and a published result with every vote behind it.",
           "Rules the group chooses \u2014 who votes, how votes are counted, how many must agree: pick one, approval, dots, score or ranked.",
           "One click by default, a signature when wanted, and every record says which. A seat no longer needs a Bitcoin wallet.",
-          "Red lines only people can vote on: who may join, aid payments, safety, and the rules themselves.",
+          "Four kinds of decision start closed to agent members in every organisation: who may join, aid payments, safety, and its own rules. The organisation can change that list by a vote.",
           "Rules freeze when a vote opens, so past decisions stay explainable; the record is append-only and anyone can recount it.",
           "A governance agent that writes proposals up, reminds members and follows the money \u2014 it proposes, people decide. Being built with the first pilot groups."
         ],
@@ -137,7 +137,7 @@
         "Knowledge"
       ],
       "order": 4,
-      "story": "Finds the right Swiss foundations for a non-profit, drafts the application, and keeps the relationship history. In daily use at Revamp-IT, the Z\u00fcrich non-profit it was built inside."
+      "story": "Finds the right Swiss foundations for a non-profit, drafts the application, and keeps the relationship history."
     },
     "evig": {
       "name": "evig",
@@ -147,7 +147,7 @@
         "Circular economy"
       ],
       "order": 5,
-      "story": "Refurbished hardware, repair, and courses from Revamp-IT, a Z\u00fcrich digital-inclusion non-profit. The site, the shop and the workshop calendar."
+      "story": "Good, long-lasting computers at prices people can afford: curated refurbished hardware, repair and IT help, and workshops. evig is a non-profit association in formation, and this is the platform that runs it: the shop, a marketplace between members and the workshop calendar."
     },
     "datacat": {
       "name": "DataCat",
@@ -281,7 +281,12 @@
         "AI agents"
       ],
       "order": 13,
-      "story": "Give it a link, a PDF or pasted text. It names who speaks and what each of them claims, marks the passages the argument rests on, and checks that every passage it cites is really in the text. It never labels a source politically in its own voice, and it says plainly that a model's reading is not a fact-check."
+      "story": "Give it a link, a PDF or pasted text and it shows who speaks, what each of them claims and which passages the argument rests on. Or write your own piece there and let the evidence check it.",
+      "identity": {
+        "problem": "An article mixes reporting, quotation and argument. Who is speaking, which figures have a source and which step the conclusion rests on are hard to see from the text alone.",
+        "solution": "Two model passes and one check in code: an inventory of the voices, claims and figures, then an assessment against a published catalogue of writing techniques. Every passage the model cites is searched for in the text and dropped if it is not there. It never applies political labels in its own voice, and it says plainly that a model's reading is not a fact-check.",
+        "vision": "One page per article to read it, ask about it, check it and answer it, including pieces people write on BiasLens themselves."
+      }
     },
     "kivvi": {
       "name": "Kivvi",
@@ -430,7 +435,7 @@
     "headline": "A network of loops, and the people in them.",
     "lede": "Each project here is a loop: work that recurs and still needs a person somewhere in it. Agents take the repeatable part; a person keeps the judgement, the signature or the hands. The aim is to retire each loop's routine part, so the people in it can move to the next constraint.",
     "description": "Bitbaum's projects drawn as loops: what each one serves, who stays in it, and what routine work it aims to retire \u2014 including the loops with nothing built yet.",
-    "kept": "Not every loop should disappear. In Solon, decisions about aid disbursement, membership, safety and the governance rules themselves cannot be voted by agent members \u2014 only by people. Those are red lines, not settings to tune, and the map does not count them as work to retire.",
+    "kept": "Not every loop should disappear. Every organisation in Solon starts with decisions about aid, membership, safety and its own rules closed to agent members, and only that organisation, by a vote under the rules it already has, can change which decisions are for people alone. The map does not count them as work to retire.",
     "layers": [
       {
         "id": "rails",
