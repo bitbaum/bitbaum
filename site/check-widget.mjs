@@ -44,8 +44,13 @@ try {
   say(responsive, "homepage fits the mobile viewport without horizontal scrolling");
   failed ||= !responsive;
   await page.waitForSelector("#loki-feedback-host", { state: "attached", timeout: 15_000 });
-  const launcher = page.locator("#loki-feedback-host button[aria-label='Give feedback']");
-  const mounted = await launcher.count() === 1 && await page.evaluate(() => window.Loki?.ready === true);
+  // The launcher is the widget's `.fab` button. Match the element, not its
+  // wording: Loki renamed it ("Give feedback" → "Send feedback") and this
+  // check failed every publish while the widget worked. What must hold is that
+  // it has an accessible name at all.
+  const launcher = page.locator("#loki-feedback-host button.fab");
+  const named = (await launcher.first().getAttribute("aria-label"))?.trim();
+  const mounted = await launcher.count() === 1 && !!named && await page.evaluate(() => window.Loki?.ready === true);
   say(mounted, "Loki booted on this origin and mounted its accessible launcher");
   failed ||= !mounted;
   await launcher.click();
