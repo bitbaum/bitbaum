@@ -646,6 +646,12 @@
       "moth",
       "sky"
     ],
+    "/packages/chatkit/": [
+      "fog-walker",
+      "cat",
+      "moth",
+      "sky"
+    ],
     "/packages/mail-kit/": [
       "fog-walker",
       "cat",
@@ -664,10 +670,10 @@
       "horse",
       "sky"
     ],
-    "/packages/chatkit/": [
+    "/packages/limitkit/": [
       "fog-walker",
       "cat",
-      "moth",
+      "scarab",
       "sky"
     ],
     "/packages/bip-kit/": [
@@ -675,12 +681,6 @@
       "cat",
       "egg-fox",
       "kit",
-      "sky"
-    ],
-    "/packages/limitkit/": [
-      "fog-walker",
-      "cat",
-      "scarab",
       "sky"
     ],
     "/packages/whenkit/": [
@@ -731,6 +731,12 @@
       "owl",
       "sky"
     ],
+    "/packages/paykit/": [
+      "fog-walker",
+      "cat",
+      "unicorn",
+      "sky"
+    ],
     "/packages/writingkit/": [
       "fog-walker",
       "cat",
@@ -741,12 +747,6 @@
       "fog-walker",
       "cat",
       "snail",
-      "sky"
-    ],
-    "/packages/paykit/": [
-      "fog-walker",
-      "cat",
-      "unicorn",
       "sky"
     ],
     "/studio/": [

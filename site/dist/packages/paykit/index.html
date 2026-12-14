@@ -105,17 +105,17 @@ addEventListener("error", function (e) {
       </div>
       <div class="venture-facts">
         <div><span class="label">Licence</span><span>MIT</span></div>
-        <div><span class="label">Registry release</span><span>v0.1.1</span></div>
-        <div><span class="label">Install</span><span><button type="button" class="pkg-install js-copy" data-copy="pnpm add @bitbaum/paykit@^0.1.1" aria-label="Copy install command"><code>pnpm add @bitbaum/paykit@^0.1.1</code></button></span></div>
+        <div><span class="label">Registry release</span><span>v0.3.0</span></div>
+        <div><span class="label">Install</span><span><button type="button" class="pkg-install js-copy" data-copy="pnpm add @bitbaum/paykit@^0.3.0" aria-label="Copy install command"><code>pnpm add @bitbaum/paykit@^0.3.0</code></button></span></div>
         <div><span class="label">Source</span><span><a href="https://github.com/bitbaum/paykit">bitbaum/paykit</a></span></div>
-        <div><span class="label">Fleet adoption</span><span>0 repositories currently list this package as a dependency</span></div>
+        <div><span class="label">Declared consumers</span><span>3 repositories</span></div>
 
       </div>
     </section>
     <section class="wrap pkg-reference-section" id="documentation" aria-labelledby="documentation-title">
       <h2 id="documentation-title">API and examples</h2>
-      <p class="caption">Documentation from <a href="https://github.com/bitbaum/paykit/blob/bf30839f51b05fe4bad31021fc2e0631455da3d9/">source commit <code>bf30839f51b0</code></a> · 2026-11-10. Source documentation can include work beyond the registry release.</p>
-      <ul class="pkg-doc-toc" aria-label="Documentation topics"><li><a href="#api-why-this-exists">Why this exists</a></li><li><a href="#api-use">Use</a></li><li><a href="#api-sell-a-pass">Sell a pass</a></li><li><a href="#api-licence">Licence</a></li></ul>
+      <p class="caption">Documentation from <a href="https://github.com/bitbaum/paykit/blob/8db7e120ceaf62686d3a69f75a59a8e85b7e6744/">source commit <code>8db7e120ceaf</code></a> · 2026-12-14. Source documentation can include work beyond the registry release.</p>
+      <ul class="pkg-doc-toc" aria-label="Documentation topics"><li><a href="#api-why-this-exists">Why this exists</a></li><li><a href="#api-use">Use</a></li><li><a href="#api-sell-a-pass">Sell a pass</a></li><li><a href="#api-plans-screen-and-your-own-api-key">Plans screen and your own API key</a></li><li><a href="#api-licence">Licence</a></li></ul>
       <details class="pkg-document"><summary>Read the package documentation</summary><div class="record"><p>Let a website get paid. The website does not hold the money.</p>
 <pre><code>pnpm add @bitbaum/paykit</code></pre>
 <p>Part of <a href="https://bitbaum.orangecat.ch/packages/paykit/">bitbaum</a>. The same behavior ships in <a href="https://orangecat.ch/">OrangeCat</a> today.</p>
@@ -158,12 +158,83 @@ isActive(entitlement);</code></pre>
 <ul><li><code>entityType</code> says what is being paid (<code>product</code> by default, <code>project</code> for an app's own OrangeCat project). <code>provider.payee(id)</code> reads that entity from OrangeCat: its name and its page (<code>https://orangecat.ch/projects/&lt;id></code>). Its <code>payable</code> is <code>true</code> when the entity shows an address of its own and <code>null</code> otherwise, never <code>false</code>: the owner's connected wallet is not on the public record, so only <code>createCheckout</code> knows.</li><li>The id of what is paid is the app's configuration, never a constant in this package or in a component. Each app keeps its own OrangeCat project id in its config and passes it as the plan's <code>providerRef</code>:</li></ul>
 <p><code></code><code>ts // In the app's config layer, from its environment. const projectId = process.env.ORANGECAT_PAY_ENTITY_ID; // Heidi's, Loki's and Solon's each differ const provider = orangeCatProvider({ entityType: 'project', webhookSecret: process.env.ORANGECAT_WEBHOOK_SECRET }); const month: Plan = { id: 'month', days: 30, price: { amount: sats, currency: 'SAT' }, providerRef: projectId }; </code><code></code></p>
 <ul><li>The plan is priced in whole <code>SAT</code>. The caller states the amount; <code>applySettlement</code> checks what arrived.</li><li>A <code>payment.settled</code> webhook names only the payment, never the buyer. Without the stored checkout a settlement cannot be matched.</li><li>The webhook is authenticated with <code>X-OrangeCat-Signature</code> (<code>t=&lt;unix>,v1=&lt;HMAC-SHA-256 of &quot;${t}.${rawBody}&quot;></code>, five minutes' tolerance). Pass the body exactly as received.</li><li><code>@bitbaum/paykit/orangecat</code> uses <code>node:crypto</code> and belongs on the server. <code>@bitbaum/paykit/checkout</code> and the root entry run anywhere.</li></ul>
+<h3 id="api-cards-twint-and-wallets-through-a-stripe-account">Cards, TWINT and wallets through a Stripe account</h3>
+<p>The seller has a <a href="https://stripe.com/">Stripe</a> account. The provider asks Stripe for a Checkout Session, a payment page Stripe hosts, and sends the buyer there. No card number reaches the app.</p>
+<pre><code>import { stripeProvider } from '@bitbaum/paykit/stripe';
+
+const month: Plan = { id: 'month', days: 30, price: { amount: 1200, currency: 'CHF' }, providerRef: 'pass-30' };
+const provider = stripeProvider({
+  secretKey: process.env.STRIPE_SECRET_KEY,
+  webhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+  successUrl: 'https://app.example/pass/checkout/{CHECKOUT_SESSION_ID}',
+  cancelUrl: 'https://app.example/pass',
+});
+
+const checkout = await provider.createCheckout({ plan: month, reference: user.id });
+// checkout.payUrl is Stripe's page; there is no checkout.invoice to draw.</code></pre>
+<ul><li>Which ways to pay are offered is the seller's Stripe Dashboard, not this code. No <code>payment_method_types</code> is sent, so Stripe shows every method the account has switched on that fits the currency. <a href="https://docs.stripe.com/payments/twint">TWINT</a> needs a price in <code>CHF</code> and is limited to 5000.00 CHF a payment.</li><li>It is one payment (<code>mode=payment</code>), never a subscription.</li><li><code>plan.price.amount</code> is in the currency's smallest unit (<code>1200</code> is CHF 12.00). A <code>providerRef</code> that is a Stripe Price id (<code>price_…</code>) charges that price instead; <code>applySettlement</code> still checks what arrived against the stored amount.</li><li><code>reference</code> is sent as <code>client_reference_id</code> so a payment can be found in the Dashboard. <code>sendReference: false</code> sends nothing about the buyer; settling does not need it.</li><li>Stripe replaces <code>{CHECKOUT_SESSION_ID}</code> in <code>successUrl</code> and <code>cancelUrl</code> with the session's id, which is the checkout's <code>id</code>.</li><li>Point a Stripe webhook endpoint at the app for <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. It is authenticated with <code>Stripe-Signature</code> (<code>t=&lt;unix>,v1=&lt;HMAC-SHA-256 of &quot;${t}.${rawBody}&quot;></code>, five minutes' tolerance, several <code>v1</code> while a secret is rolled). A session that finished but is not paid yet settles nothing; the second event follows when the money is there.</li><li>No Stripe SDK is used. <code>@bitbaum/paykit/stripe</code> uses <code>node:crypto</code> and belongs on the server.</li></ul>
+<p>An app can offer more than one provider at once: each stored checkout says which provider made it, and each provider gets its own webhook path.</p>
+<h2 id="api-plans-screen-and-your-own-api-key">Plans screen and your own API key</h2>
+<p><code>@bitbaum/paykit/plans/react</code> is the pricing page, from config: up to three cards (Free, a paid plan, Organisations), a yearly toggle that starts on with a saving worked out from your two prices (and none shown when yearly is not cheaper), one button per card, the paid card first on a phone, a &quot;Models&quot; row, and three trust lines (prices in CHF; hosted in the EU, Germany, Hetzner; Bitcoin passes do not renew automatically). <code>definePlans</code> refuses the word &quot;unlimited&quot; and token counts anywhere in the copy.</p>
+<pre><code>import { definePlans } from '@bitbaum/paykit/plans';
+import { PlansScreen, CheckoutSheet, OwnKeySheet } from '@bitbaum/paykit/plans/react';
+
+export const plans = definePlans({
+  salesEnabled: process.env.SALES_ENABLED === '1', // false: the paid button reads &quot;Coming soon, get notified&quot;
+  free: { name: 'Free', allowance: 'A small daily amount', features: ['Core lessons'], models: 'Free model' },
+  paid: {
+    name: 'Plus',
+    monthlyChf: 9,
+    yearlyChf: 90,
+    allowance: 'CHF 4 of AI use every month',
+    features: ['Spoken answers'],
+    models: 'Standard model',
+    providerRefs: { bitcoin: orangeCatProductId },
+  },
+  org: { name: 'Organisations', features: ['Seats'], models: 'Standard model', contactHref: 'mailto:hello@example.org' },
+});
+
+&lt;PlansScreen
+  config={plans}
+  currentPlan={me.plan}            // 'free' hides the own-key link: own keys are for paid plans
+  onChoose={({ plan, period }) => openCheckout(period)}
+  onNotify={(email) => saveNotifyEmail(email)} // while salesEnabled is false
+  onOpenOwnKey={() => setSheet('key')}
+/>;</code></pre>
+<p><strong>Checkout is at most three screens</strong>: the plans; <code>CheckoutSheet</code>, one &quot;Pay CHF 90 to Heidi&quot; screen; and either the provider's own pay page (card, TWINT) or, for Bitcoin, the &quot;Scan QR code&quot; view inside the same sheet. Server side, <code>startPlanCheckout({ config, providers, method, period, reference, chfToSats })</code> returns the checkout to send the buyer to: Bitcoin through your OrangeCat provider (priced in whole SAT by the <code>chfToSats</code> you supply), card and TWINT through Stripe.</p>
+<pre><code> Pay CHF 90 to Heidi                      Scan with your Bitcoin wallet
+ Plus, yearly                             ┌──────────────┐
+ (•) Bitcoin via OrangeCat                │   QR code    │   About 120,000 sats
+     One payment. It does not renew…      └──────────────┘
+ ( ) Card          Visa, Mastercard…      lnbc1…  (the code, to copy)
+ ( ) TWINT         Pay with the TWINT app [ Copy payment code ]   &lt;- the one button
+ About 120,000 sats                       Back
+ [ Pay CHF 90 ]   &lt;- the one button
+ Scan QR code  ·  Back</code></pre>
+<p>Each screen has exactly one filled button. The method list is native radio inputs in a fieldset (arrow keys, visible focus ring, 44px rows), the sheet is at most 420px wide and fills a 390px phone. The CHF amount and recipient are always in the heading; sats appear only while Bitcoin is picked (<code>sats</code> is your own rate, like <code>chfToSats</code>). Extra methods appear only when you pass <code>extraMethods</code> (they reach <code>onPay</code> with their own id). The UI never says &quot;Lightning&quot;.</p>
+<pre><code>import { QRCodeSVG } from 'qrcode.react'; // your app's own QR library: paykit ships none
+
+&lt;CheckoutSheet
+  recipient=&quot;Heidi&quot; amountChf={90} sats={120000} summary=&quot;Plus, yearly&quot;
+  methods={availableMethods(providers)}
+  onPay={(method) => startOnServer(method)}              // answers the page to pay on
+  onShowQr={() => startBitcoinOnServer()}                // answers checkout.invoice; turns on &quot;Scan QR code&quot;
+  renderQr={(value) => &lt;QRCodeSVG value={value} size={216} marginSize={4} />}
+  testMode
+/></code></pre>
+<p>Without <code>renderQr</code> the scan view still shows the code with its copy button. Screenshots are not included: the layout above is the checked structure, asserted in <code>test/vitest/plans.test.tsx</code>; it has not been viewed in a real browser.</p>
+<p><strong>Stripe is test mode only and behind a flag.</strong> <code>stripeTestOnlyProvider(config, env)</code> returns <code>null</code> unless <code>STRIPE_TEST_ONLY=1</code>, and throws <code>StripeLiveKeyRefusedError</code> for any key that is not <code>sk_test_</code> / <code>rk_test_</code>. Pass its result as <code>providers.card</code>; <code>CheckoutSheet</code> shows a &quot;test mode, no real payment&quot; line with <code>testMode</code>.</p>
+<p><code>OwnKeySheet</code> is the &quot;Use your own API key&quot; sheet: a provider and a password field, a call to your server (<code>onSave</code>), and only the last four characters shown back. Store the key with <code>@bitbaum/ai-kit/key-vault</code> (AES-256-GCM); calls on it skip the allowance. Words in all three components are <code>labels</code> props, colours are CSS variables (<code>--pk-accent</code>, <code>--pk-border</code>, <code>--pk-muted</code>).</p>
 <h2 id="api-licence">Licence</h2>
 <p>MIT</p></div></details>
     </section>
     <section class="wrap pkg-reference-section" id="changelog" aria-labelledby="changelog-title">
       <h2 id="changelog-title">Changelog and releases</h2>
       <details class="pkg-document"><summary>Read the repository changelog</summary><div class="record"><p>This retrospective record was added on 2026-10-27 from the immutable sources linked below. Git commit dates are source dates, not inferred npm publication dates. A GitHub release does not itself establish npm publication. Application adoption and deployment evidence are tracked separately.</p>
+<h2 id="change-0-5-0">0.5.0</h2>
+<ul><li><code>@bitbaum/paykit/plans/react</code>: <code>PlansScreen</code> (three cards max, yearly toggle on by default with an honest saving, one button per card, paid card first on a phone, a &quot;Models&quot; row, trust lines, <code>salesEnabled</code> off reads &quot;Coming soon, get notified&quot; and collects an email through <code>onNotify</code>), <code>CheckoutSheet</code> (Bitcoin, Card, TWINT in one tap) and <code>OwnKeySheet</code> (paste a key, only the last four shown back). All words are <code>labels</code>.</li><li><code>@bitbaum/paykit/plans</code>: <code>definePlans</code> (refuses &quot;unlimited&quot; and token counts), <code>yearlySaving</code>, <code>formatChf</code>, <code>startPlanCheckout</code> (Bitcoin through the OrangeCat provider priced in SAT from the app's rate, card and TWINT through Stripe), <code>availableMethods</code>.</li><li><code>@bitbaum/paykit/stripe</code>: <code>stripeTestOnlyProvider</code> — Stripe only when <code>STRIPE_TEST_ONLY=1</code>, and a live key is refused (<code>StripeLiveKeyRefusedError</code>).</li><li><code>react</code> is an optional peer dependency; the root, <code>/checkout</code>, <code>/orangecat</code>, <code>/stripe</code> and <code>/plans</code> entries stay React-free.</li></ul>
+<h2 id="change-0-4-0">0.4.0</h2>
+<ul><li><code>@bitbaum/paykit/stripe</code>: a second provider, cards, TWINT and wallets through a Stripe account. One-time hosted Checkout Sessions, the session read back for <code>status</code>, and the <code>Stripe-Signature</code> webhook check. Which methods are offered is the seller's Stripe Dashboard. No Stripe SDK and no new dependency.</li></ul>
 <h2 id="change-0-3-0">0.3.0</h2>
 <ul><li>OrangeCat provider: with <code>apiKey</code> a payment is started and read through the keyed v1 API. A key owned by the payee is refused by OrangeCat; the provider then falls back to the account-less call so the customer still gets an invoice.</li></ul>
 <h2 id="change-0-2-1">0.2.1</h2>
@@ -191,21 +262,21 @@ isActive(entitlement);</code></pre>
 <h2 id="release-3-new-contributors">New Contributors</h2>
 <p>* @catomean made their first contribution in https://github.com/bitbaum/paykit/pull/1</p>
 <p><strong>Full Changelog</strong>: https://github.com/bitbaum/paykit/commits/v0.1.1</p></div></details></li></ol>
-      <details class="pkg-document"><summary>Recent source changes</summary><p>Repository activity can include unreleased work; it is not a list of deployed changes.</p><ol class="pkg-source-changes"><li><a href="https://github.com/bitbaum/paykit/commit/bf30839f51b05fe4bad31021fc2e0631455da3d9">feat(orangecat): start and read a payment with an integration key, falling back when the key's owner is the payee (0.3.0) (#17)</a> <time datetime="2026-11-10T11:35:24Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/paykit/commit/d4387db8289a46e2087dabbc34cb1773ca7ded85">fix(orangecat): a payee with no address on its public record is unknown, not unpayable (0.2.1) (#16)</a> <time datetime="2026-11-10T10:41:55Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/paykit/commit/f48ee4b0a9367f961035c58acbc554c70d07b229">feat: sell a time-boxed pass through a payment provider, Bitcoin through OrangeCat first (0.2.0) (#15)</a> <time datetime="2026-11-10T10:19:41Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/paykit/commit/a7e45f0bdb06c57c23a996e14b4935d26f8c4282">docs(agents): the org rules block, generated from bitbaum/fleet (#14)</a> <time datetime="2026-11-06T09:02:49Z">2026-11-06</time></li><li><a href="https://github.com/bitbaum/paykit/commit/3c46cf9a963d2e2b2bc40961d120ce9b63b9a6d3">build(deps-dev): bump @types/node from 26.6.5 to 26.6.6 in the dev group (#13)</a> <time datetime="2026-11-03T03:47:29Z">2026-11-03</time></li><li><a href="https://github.com/bitbaum/paykit/commit/726226b4c9c2ca1022c6ad5d1a3433216bb4977a">docs(agents): the org rules block, generated from bitbaum/fleet (#12)</a> <time datetime="2026-10-30T09:47:56Z">2026-10-30</time></li><li><a href="https://github.com/bitbaum/paykit/commit/59f9983cad97916fe44bb4ed55850ccbe88e9b64">chore(deps): dependabot leaves TypeScript 7 alone until typescript-eslint supports it (#11)</a> <time datetime="2026-10-28T02:32:29Z">2026-10-28</time></li><li><a href="https://github.com/bitbaum/paykit/commit/b720ef43646f75f66ecc124399562f2f2d9732dd">docs(agents): the org rules block, generated from bitbaum/fleet (#10)</a> <time datetime="2026-10-28T02:07:28Z">2026-10-28</time></li></ol></details>
+      <details class="pkg-document"><summary>Recent source changes</summary><p>Repository activity can include unreleased work; it is not a list of deployed changes.</p><ol class="pkg-source-changes"><li><a href="https://github.com/bitbaum/paykit/commit/8db7e120ceaf62686d3a69f75a59a8e85b7e6744">chore(ci): give every job a time limit (#22) [skip ci]</a> <time datetime="2026-12-14T21:46:37Z">2026-12-14</time></li><li><a href="https://github.com/bitbaum/paykit/commit/a3ca18c6254f0bd1adb2433323fc73e688392db5">ci: check once per change, on its PR (#21)</a> <time datetime="2026-12-14T19:55:41Z">2026-12-14</time></li><li><a href="https://github.com/bitbaum/paykit/commit/9e6351268661beb1e6bdd8d6b61d6e005f022cdb">feat(plans): PlansScreen, own-key sheet, test-only Stripe guard (0.5.0) (#20)</a> <time datetime="2026-12-03T00:56:38Z">2026-12-03</time></li><li><a href="https://github.com/bitbaum/paykit/commit/889ac68a37ebd70503cf282a2783a1e73f9d3c45">Add a Stripe provider: cards, TWINT and wallets (0.4.0) (#19)</a> <time datetime="2026-11-26T08:39:38Z">2026-11-26</time></li><li><a href="https://github.com/bitbaum/paykit/commit/d0017ca192224dbe1a3243e7449c24562384b6d2">chore: add the fleet package template files this repo is missing (release-notify-tagged.yml) (#18)</a> <time datetime="2026-11-14T09:19:30Z">2026-11-14</time></li><li><a href="https://github.com/bitbaum/paykit/commit/bf30839f51b05fe4bad31021fc2e0631455da3d9">feat(orangecat): start and read a payment with an integration key, falling back when the key's owner is the payee (0.3.0) (#17)</a> <time datetime="2026-11-10T11:35:24Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/paykit/commit/d4387db8289a46e2087dabbc34cb1773ca7ded85">fix(orangecat): a payee with no address on its public record is unknown, not unpayable (0.2.1) (#16)</a> <time datetime="2026-11-10T10:41:55Z">2026-11-10</time></li><li><a href="https://github.com/bitbaum/paykit/commit/f48ee4b0a9367f961035c58acbc554c70d07b229">feat: sell a time-boxed pass through a payment provider, Bitcoin through OrangeCat first (0.2.0) (#15)</a> <time datetime="2026-11-10T10:19:41Z">2026-11-10</time></li></ol></details>
       <a class="textlink" href="https://github.com/bitbaum/paykit/releases">All releases</a> · <a class="textlink" href="https://github.com/bitbaum/paykit/tags">All tags</a>
     </section>
     <section class="wrap pkg-reference-section" id="used-by" aria-labelledby="consumers-title">
       <h2 id="consumers-title">Where it is declared</h2>
       <p>Linked products declare this package in their manifests. A declaration alone does not verify every feature, version or deployed integration.</p>
-      <p>No consumers are recorded in the registry.</p>
+      <div class="chips"><a href="/heidi/">Heidi</a><a href="/loki/">Loki</a><a href="/orangecat/">OrangeCat</a></div>
     </section>
     <section class="wrap pkg-reference-section" id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Sources and verification</h2>
       <p>Install commands and declared consumers come from <a class="textlink" href="https://github.com/bitbaum/fleet/blob/main/registers/packages.json">Fleet’s generated registry</a>. Documentation and release notes come from the package repository. The catalogue does not certify production journey coverage.</p>
-      <p class="caption">Documentation from <a href="https://github.com/bitbaum/paykit/blob/bf30839f51b05fe4bad31021fc2e0631455da3d9/">source commit <code>bf30839f51b0</code></a> · 2026-11-10. Source documentation can include work beyond the registry release.</p>
+      <p class="caption">Documentation from <a href="https://github.com/bitbaum/paykit/blob/8db7e120ceaf62686d3a69f75a59a8e85b7e6744/">source commit <code>8db7e120ceaf</code></a> · 2026-12-14. Source documentation can include work beyond the registry release.</p>
       <a class="textlink" href="https://github.com/bitbaum/paykit/actions">Package verification runs</a>
     </section>
-    <div class="wrap"><div class="pager"><a href="/packages/speechkit/">&larr; speechkit</a><a href="/packages/">All packages</a><a href="/packages/design-tokens/">design-tokens &rarr;</a></div></div>
+    <div class="wrap"><div class="pager"><a href="/packages/geo-kit/">&larr; geo-kit</a><a href="/packages/">All packages</a><a href="/packages/writingkit/">writingkit &rarr;</a></div></div>
   </main>
   <script type="module">
     for (const btn of document.querySelectorAll(".js-copy")) {

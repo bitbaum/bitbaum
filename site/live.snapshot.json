@@ -35,6 +35,10 @@
     "status": 200,
     "running": true
   },
+  "https://kivvi.orangecat.ch": {
+    "status": 200,
+    "running": true
+  },
   "https://loki.orangecat.ch": {
     "status": 200,
     "running": true
