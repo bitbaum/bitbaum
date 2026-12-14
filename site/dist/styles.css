@@ -1649,3 +1649,13 @@ main > .record-doors.wrap { margin-top: 0; margin-bottom: var(--section-tight); 
 [data-copy-status] { font-size:.85rem; line-height:1.5; }
 
 button.pkg-install { min-height:44px; }
+/* The studio-wide board on /roadmap/ (portfolio.mjs): a project card is a roadmap theme card plus its links. */
+.pf-goal { color: var(--fg-2); }
+.pf-links { margin-top: 0.75rem; font-size: 0.85rem; }
+.pf-card .rm-theme-title a { color: inherit; text-decoration: none; }
+.pf-card .rm-theme-title a:hover, .pf-card .rm-theme-title a:focus-visible { text-decoration: underline; }
+#studio { margin-top: 4rem; }
+/* A stage holds up to fourteen projects: stages stack, their cards flow in a grid. */
+.pf-board { grid-template-columns: 1fr; gap: 2.5rem; }
+.pf-board .lane { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.pf-board .lane-head { grid-column: 1 / -1; }

@@ -31,6 +31,7 @@ import { publicMap } from "./public-map.mjs";
 import { fig, ART_NAMES } from "./art.mjs";
 import { renderRecord } from "./record-html.mjs";
 import { renderRoadmap, renderChangelog } from "./records.mjs";
+import { renderPortfolio } from "./portfolio.mjs";
 import { probeAll, shownStage } from "./live.mjs";
 import { PAGE_ART } from "./art-placement.mjs";
 import { card, esc, host, pill, slugify } from "./card.mjs";
@@ -1042,7 +1043,7 @@ export function academyPage() {
   const lesson = renderRecord(readFileSync(join(here, "course", "first-lesson.md"), "utf8"));
   return shell({ title: "Systems design course — bitbaum", description: "Bitbaum's optional systems design course: the first lesson, the capstone exam and its rubric.", path: "/academy/", body: `<main id="main"><section class="section"><div class="wrap portal-wrap"><span class="kicker quiet">Systems design course · pilot</span><h1 class="headline-caps section-title">Design a system people can use.</h1><p class="lede">Agents do most of the building now; someone still has to judge what they built. This course teaches that judgement: one practical lesson so far, and a capstone exam reviewed by a person against the rubric below. It is optional for builders. Pass it and the credential shows on your profile; skip it and you are judged on your work, as everyone is.</p><div class="record">${lesson}<h2>Submit evidence for each dimension</h2>${COURSE.modules.map((m) => `<h3>${esc(m.title)}</h3><p>${esc(m.prompt)}</p>`).join("\n")}</div><div class="bleed-actions quiet-actions"><a class="btn primary" href="/builders/#join">Apply as a builder ${ARROW}</a><a class="btn secondary" href="/portal/">Already applied? Open your application</a></div><p class="caption">The capstone is submitted from your builder application, so the course starts with applying. <a class="textlink" href="/roadmap/">Follow course development</a></p></div></section></main>` });
 }
-export function recordPage(kind) {
+export function recordPage(kind, all = [], cfg = {}) {
   // Drawn, not read: the roadmap as a board of horizons with progress, the
   // changelog as a timeline. The canonical text stays in the repository and
   // is linked; the page shows the state and opens the detail on request.
@@ -1050,14 +1051,21 @@ export function recordPage(kind) {
   const canonical = `https://github.com/bitbaum/bitbaum/blob/main/${kind.toUpperCase()}.md`;
   if (kind === "roadmap") {
     const r = renderRoadmap(source);
+    // Across the studio first: what every project takes next, from its own
+    // ROADMAP.md via the fleet map. Then the studio's own plan.
+    const pf = renderPortfolio(all, cfg.stages ?? {});
     const body = `<main id="main"><section class="section record-page"><div class="wrap">
       <span class="kicker quiet">Building in public</span>
       <h1 class="headline-caps section-title">Roadmap.</h1>
-      <p class="lede">What the studio is building, in the order it matters. ${r.done} of ${r.total} steps are done and verified in CI; dates are not promised. <a class="textlink" href="${canonical}">The canonical record</a> has every word.</p>
+      <p class="lede">Everything the studio is building, and the one step each project takes next. Each card is read from that project's own roadmap file, so it moves when the work does. Order carries priority; dates are not promised. Find a step worth taking.</p>
+${pf.html}
+      <nav class="record-doors" aria-label="Take a step"><a class="btn-frame-accent" href="/builders/#join">Take a step: apply as a builder ${ARROW}</a><a class="btn-frame" href="/packages/">Use the shared packages</a><a class="btn-frame" href="/#ask">Ask the Cat or Loki</a></nav>
+      <h2 class="headline-caps section-title" id="studio">The studio itself.</h2>
+      <p class="lede">This site, the builder directory and the studio's services, in the order it matters. ${r.done} of ${r.total} steps are done and verified in CI. <a class="textlink" href="${canonical}">The canonical record</a> has every word.</p>
 ${r.html}
       <nav class="record-doors" aria-label="Where next"><a class="btn-frame-accent" href="/work/">See what is built ${ARROW}</a><a class="btn-frame" href="/changelog/">What changed lately</a><a class="btn-frame" href="/#ask">Ask the Cat or Loki</a></nav>
     </div></section></main>`;
-    return shell({ title: "Roadmap — bitbaum", description: "Bitbaum's roadmap: what is done, and what comes now, next and later.", path: "/roadmap/", body });
+    return shell({ title: "Roadmap — bitbaum", description: "Every bitbaum project and the step it takes next, read from each project's own roadmap; then the studio's own plan.", path: "/roadmap/", body });
   }
   const c = renderChangelog(source);
   const body = `<main id="main"><section class="section record-page"><div class="wrap">
@@ -1440,7 +1448,7 @@ export function render({ map, packages, origin, readings, cfg, hire, live = {}, 
   files.set("portal/index.html", portalPage());
   files.set("academy/index.html", academyPage());
   files.set("404.html", notFoundPage());
-  files.set("roadmap/index.html", recordPage("roadmap"));
+  files.set("roadmap/index.html", recordPage("roadmap", all, cfg));
   files.set("changelog/index.html", recordPage("changelog"));
   files.set("portal.js", readFileSync(join(here, "portal", "portal.js"), "utf8"));
   files.set("private/index.html", privatePage());
