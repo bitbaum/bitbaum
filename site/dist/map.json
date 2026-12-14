@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-13T11:29:29.461Z",
+  "generatedAt": "2026-12-14T22:40:20.754Z",
   "thesis": "With Bitcoin, a fleet of AI agents and cryptographic governance, anyone can do what used to need the permission of a corporation, bank, platform or state.",
   "pillars": [
     {
@@ -20,7 +20,7 @@
   ],
   "summary": {
     "projects": 30,
-    "live": 16,
+    "live": 18,
     "clients": 1,
     "inFlight": 0
   },
@@ -41,10 +41,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Builders need a trustworthy command center for AI agents to manage multiple projects simultaneously",
-        "solution": "Loki provides a multi-user SaaS platform for commanding AI agent fleets across projects, with a focus on control, simplicity, and security",
-        "mission": "Direct the creation of everything you can imagine. Loki is the control plane for the age of autonomous creation: today one person commands a fleet of AI agents building software, tomorrow the same person commands fleets of robots building the physical world. Raw capability is no longer the constraint — human direction is. Every surface exists to raise the number of agents one operator can hold in their head and aim.",
-        "vision": "Leverage shifts from companies to individuals: a single builder, on their own machines and their own models, out-executes a team, and the only remaining bottleneck is their judgment about what to build. Deliberately open- and local-model capable, so creation is never gated behind closed frontier subscriptions. The commercial form — a high-retention SaaS for builders and small teams, with OrangeCat as the economic layer — follows from that goal rather than defining it."
+        "problem": "AI coding agents are cheap execution capacity, but using them means juggling terminals, repos, deploys and half-remembered context. Nothing shows what is actually finished, so work gets lost or repeated.",
+        "solution": "One place per project: brief and profile, PRD with honest status per item, terminals running Claude Code and other AI tools on Loki Cloud or your own machine, deploy to a live URL, visitor feedback that turns into the next change, and a Machines page for the hardware behind it.",
+        "mission": "Give anyone a trustworthy command centre for AI-built software: say what you want, watch the work happen, and keep control of the result.",
+        "vision": "Building and changing software becomes as simple as describing it. Every project has a living brief, a PRD that shows what is really done, a place to run its AI tools, and a one-click path to live, on machines you can see and choose."
       }
     },
     {
@@ -63,10 +63,10 @@
         "solon": "https://solon.orangecat.ch/orgs/orangecat"
       },
       "identity": {
-        "problem": "Economic participation is currently limited by gatekeepers, making it difficult for individuals and organizations to participate in the economy without restrictions.",
-        "solution": "OrangeCat provides an AI-native platform for universal economic participation, allowing users to manage their economic activity with full control and autonomy.",
-        "mission": "To enable universal economic participation by removing gatekeepers and allowing pseudonymous participation, with AI agents that can transact on behalf of users.",
-        "vision": "To become a platform where anyone can participate in the economy, regardless of identity or location, with full control over their economic activity."
+        "problem": "Selling, funding or publishing online means banks, payment processors and platforms that take a cut and set the rules.",
+        "solution": "A Bitcoin Lightning pay link as the first step, then profiles, projects, products, services, loans and a public timeline, articles, and Cat Bots (AI companions that advise and prepare, and do not move your money on their own).",
+        "mission": "Let anyone take part in the economy without gatekeepers: sell, raise money as gifts or loans, publish, and be paid directly.",
+        "vision": "A place where every person and project can show what they do, fund it, and have an AI companion that helps without taking control of their money."
       }
     },
     {
@@ -85,16 +85,16 @@
         "solon": null
       },
       "identity": {
-        "problem": "Lack of transparency and security in traditional governance and treasury management systems",
-        "solution": "Solon provides a blockchain-based platform for transparent and secure governance and treasury management, using cryptographic methods and Bitcoin-native technology",
-        "mission": "Solon aims to provide verifiable governance, replacing trust with math and enabling transparent decision-making and treasury management.",
-        "vision": "Solon envisions a future where governance is transparent, auditable, and secure, using blockchain technology and cryptographic methods."
+        "problem": "Laws and official routes are hard to find and read, and a person with a real problem does not know which body to approach or how.",
+        "solution": "A law library with article pages and Ask the law; proposed changes and decisions; institution profiles with official routes and source links; a filing flow that prepares a draft for the person to review and send. Voice capture and drafts in DE, EN, FR, IT, RU and ES. Prepare-only: Solon never sends on a person's behalf.",
+        "mission": "Make the law readable, and open to change, for the people it applies to.",
+        "vision": "Anyone can find the rule that applies, see what it says in plain words, and prepare a proposal or filing to the right body in their own language, with the evidence next to it."
       }
     },
     {
       "slug": "causius",
       "name": "Causius",
-      "what": "The legal layer of the fleet: an agent that does legal work on a sealed case file, a person who decides what leaves it, and licensed lawyers where the law reserves the work for them. Read a letter without an account, or open a matter and let the agent research, keep the deadlines and draft.",
+      "what": "Causius is a marketplace with people in the loop and a case-management tool, for individuals and for lawyers and firms. Start with what happened or bring a document. Causius gives legal information, organises the evidence, checks the facts, prepares a reply and keeps track of what happens next, and it connects the matter to the right people. Providers list whatever credentials they have; the person who owns the matter chooses who helps, and decides what gets shared.",
       "stack": null,
       "layer": "product",
       "status": "live",
@@ -107,10 +107,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Legal marketplaces rot the same way: clients want cheaper and faster, platforms attract hungry lawyers rather than the good ones, quality and trust fall, and AI on top just industrialises mediocre memos. Meanwhile Swiss SME employment and contract matters are frequent, document-heavy and repeat, yet each reaches a lawyer as an unstructured pile the lawyer bills hours to untangle.",
-        "solution": "Causius prepares the mandate. A licensed lawyer owns it. Intake turns a messy SME employment or contract matter into a structured file: timeline, clause map, missing documents, first draft and a risk list with citations to Fedlex and case law. A curated bench of named lawyers accepts, edits and bills it. A factory for prepared files, not a lawyer directory or a substitute counsel; it never says 'you should sue'.",
-        "mission": null,
-        "vision": null
+        "problem": "A legal matter reaches a lawyer as an unstructured pile that is billed by the hour to untangle, and people do not know their rights or who to ask.",
+        "solution": "Intake that turns a messy matter into a structured file (timeline, clause map, missing documents, first draft, risk list with citations to Fedlex and case law); a marketplace of credentialed people; Quick Letter Check. Planned: a printable rights card for police contact (DE/EN) and a 'Stopped by police' screen, published only after a licensed Swiss lawyer has reviewed them.",
+        "mission": "Help more people get the legal help that fits their matter: information for them, a better tool for lawyers, and always a connection to the right human.",
+        "vision": "A place where anyone with something real to offer can advise and help, where every credential says plainly whether it was checked, and where a lawyer is one step away when a matter needs one."
       }
     },
     {
@@ -138,7 +138,7 @@
     {
       "slug": "diplodoctor",
       "name": "Diplodoctor",
-      "what": "The health layer of the fleet: an agent that reads a medical report with you, a person who decides what leaves it, and the people they choose to help: assistants anyone can be, and licensed professionals where the law reserves the work for them. Paste or photograph a lab report and see every value, which ones are outside their printed range, what they measure and what to ask your doctor. Read it without an account, in five languages. An account is there for what comes next (people you choose, matters), not for the reading.",
+      "what": "One health platform. Your own health file, kept on your device; a symptom check-in by voice or text with urgency and red-flag rules; measurements and trends (weight, blood pressure, glucose and more); lab reports read with you; and Find care: doctors, clinics, hospitals and pharmacies near you. Read, log and look up without an account, in five languages.",
       "stack": null,
       "layer": "product",
       "status": "live",
@@ -151,10 +151,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "A lab report reaches the person it is about as a page of values, units and printed ranges that they usually cannot read on their own.",
-        "solution": "Paste or photograph a lab report and see every value, which ones are outside their printed range, what they measure and what to ask your doctor, without an account and in five languages. The AI reads and explains but never diagnoses or prescribes; health assistants anyone can be, and licensed professionals where the law reserves the work, help with the rest.",
-        "mission": "Help anyone understand their own medical results, with the person deciding what leaves them and who helps.",
-        "vision": "Three kinds of help in one place: any AI model, health assistants, and licensed professionals who can prove their licence without revealing who they are, each saying only what they are allowed to say."
+        "problem": "Medical reports and options are written for professionals, and finding care or checking what a medicine does is confusing.",
+        "solution": "Read a report in plain words, keep your own records, ask questions, find care on an open map, and see clearly where the information is from. Planned: plain-language pages on medicines and substances with medical sources, a medical info card for when you cannot speak for yourself, and legal medical routes explained.",
+        "mission": "Give people clear, honest health information and a path to the right clinician, with their data under their control.",
+        "vision": "A global health platform with a doctor in the loop: home diagnostics, an AI doctor that introduces itself as Diplodoc, and a marketplace where licensed people stand behind the advice."
       }
     },
     {
@@ -173,16 +173,16 @@
         "solon": null
       },
       "identity": {
-        "problem": "Electronic waste and lack of access to technology for those in need.",
-        "solution": "evig provides refurbished technology to those in need, while promoting sustainability and digital inclusion.",
-        "mission": "To provide refurbished technology to those in need, while promoting sustainability and digital inclusion.",
-        "vision": "A world where technology is accessible to all, and electronic waste is minimized."
+        "problem": "Good hardware is expensive, refurbished stock is often poor, and repair and IT help are hard to find.",
+        "solution": "Curated used notebooks and hardware, a community marketplace, repair and IT-help booking, workshops, AI-assisted intake and an in-house assistant.",
+        "mission": "Intelligenz für alle bezahlbar: make genuinely good computing and AI accessible to everyone.",
+        "vision": "Everyone can afford a decent computer they want to use, get it repaired, and learn to use Linux, AI and robotics."
       }
     },
     {
       "slug": "heidi",
       "name": "Heidi",
-      "what": "Helps adults who already speak German understand the Zurich German actually spoken around them. Runs at heidi.orangecat.ch (beta).",
+      "what": "Helps adults who already speak German understand the Zurich German actually spoken around them. Runs at fragheidi.ch (beta; the old address heidi.orangecat.ch keeps answering during the move).",
       "stack": null,
       "layer": "product",
       "status": "live",
@@ -195,10 +195,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "An adult who already commands German still cannot understand the Zurich German spoken around them, and the environment withdraws exposure exactly when it detects they need it: the Swiss switch to Hochdeutsch or English the moment they notice you struggling. The learner is denied the input because they are a learner. That trap is the reason a product is justified at all.",
-        "solution": "A source of exposure that does not withdraw. Raw exposure is not input, so the job is calibrated exposure at the learner's frontier, measured per learner and continuously — the thing software can do that a podcast cannot. Real recorded speakers, plus a deterministic variety gate, because a learner buying Zurich German cannot audit whether they were handed Bernese forms.",
-        "mission": "Help an adult who already has German understand the Zurich German actually spoken around them, deal with the messages and speech they meet in real life, and turn those encounters into learning.",
-        "vision": "Progress measured by how much of an unfamiliar Zurich speaker the learner understands — not by how much Heidi they have consumed."
+        "problem": "People switch to High German or English the moment they notice you struggle, so a learner is denied exactly the input they need.",
+        "solution": "Exposure that does not withdraw, calibrated to each learner's frontier: real recorded speakers, a check that answers use real Zurich forms rather than other dialects, listening and speaking exercises, and interface in several languages.",
+        "mission": "Help an adult who already has German understand Zurich German as it is really spoken, and turn everyday encounters into learning.",
+        "vision": "Progress measured by how much of an unfamiliar Zurich speaker the learner understands, not by how much Heidi they have used."
       }
     },
     {
@@ -217,10 +217,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Generic ERPs do not fit the needs of secondhand businesses, leading to operational drag and limiting their ability to scale their impact.",
-        "solution": "Kivvi provides a native ERP system for secondhand businesses, handling intake, condition grading, repair workflows, and impact tracking, with a focus on automation and compliance with Swiss law and regulations.",
-        "mission": "Kivvi exists to solve the problem of generic ERPs not fitting the needs of secondhand businesses, providing a system that understands the unique workflows of these businesses.",
-        "vision": "To become the operating system for the circular economy, enabling businesses to scale their impact."
+        "problem": "Generic ERPs do not track single used items and Swiss QR billing.",
+        "solution": "Single-item tracking, AI quick entry, Swiss QR invoices.",
+        "mission": "The operating system for the circular economy.",
+        "vision": "Every second-hand business runs on one tool that fits how it really works."
       }
     },
     {
@@ -261,10 +261,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Foundations receive hundreds of applications, most of which are plain text templates that look the same, making it hard for organizations to stand out",
-        "solution": "Generate professional, visually compelling, and data-rich application documents that demonstrate fit and transparency",
-        "mission": "Revamp-IT's survival depends on foundation grants — this platform exists to find the right foundations, build compelling evidence of fit, and generate professional Gesuche that win funding.",
-        "vision": "To become a standalone SaaS product that helps any purpose-driven organization present themselves compellingly to potential funders and generate professional application documents."
+        "problem": "Finding foundations and writing applications by hand is slow.",
+        "solution": "Foundation registry and analysis, application documents with sources and confidence levels.",
+        "mission": "Help organisations find the right foundations and apply well.",
+        "vision": "Funding research and applications become a conversation with sources, not a blind search."
       }
     },
     {
@@ -283,10 +283,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Critical technology chains are difficult to understand and verify. Sources, companies, bottlenecks and analyst judgements are scattered, and practitioners lack a simple way to correct the record.",
-        "solution": "An open research map joining bottlenecks, producers, science, policy, capital and talent, with evidence links, visual exploration, searchable explanations and a dedicated content contribution inbox.",
+        "problem": "Critical technology chains are hard to understand and verify. Sources, companies, bottlenecks and analyst judgements are scattered, and practitioners have no simple way to correct them.",
+        "solution": "A research map joining bottlenecks, producers, science, policy, capital and talent, with evidence links, visual exploration, searchable explanations and a contribution inbox. The research corpus is data in the repo (15 chokepoint materials, 90 producer rows, 101 organisations across 10 chain layers as of 2 Dec).",
         "mission": "Make the physical constraints on technological progress understandable, checkable and open to correction by people who know the work.",
-        "vision": "A collaborative research service where anyone can follow a technology chain, inspect the evidence behind a claim, personalise their learning and contribute expertise that improves a shared public map."
+        "vision": "A shared public map of the bottlenecks between here and much faster technology, where anyone can follow a chain, inspect the evidence behind a claim and contribute expertise that improves it."
       }
     },
     {
@@ -393,10 +393,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Media bias and lack of transparency in information sources, making it difficult for users to understand different perspectives and make informed decisions.",
-        "solution": "BiasLens provides a dynamic, explainable, and reproducible way to measure media bias, offering a per-article dashboard with bias scores, uncertainty metrics, and missing perspectives.",
-        "mission": "BiasLens aims to provide a transparent and explainable way to measure media bias, helping users understand different perspectives and make informed decisions.",
-        "vision": "BiasLens aspires to become a leading platform for media bias analysis, enabling users to navigate complex information landscapes with confidence."
+        "problem": "Readers cannot tell who is speaking or what a claim rests on, and ordinary people have no easy, safe way to publish their own account with evidence.",
+        "solution": "Examine: paste an article, a PDF or a link and get an inventory of who speaks, what is claimed and by whom, and the techniques used. Voices, Method and Journal pages. Planned: Write mode with guardrails (what I know vs what I was told, source documents with redaction, a pre-publish check for naming people and ongoing proceedings), and endings that route to Solon for complaints or proposals.",
+        "mission": "Make it easy to read the news critically and to publish your own account with its evidence.",
+        "vision": "Citizen journalism that is simple to write and post, where every claim shows its source and every score can be explained and reproduced."
       }
     },
     {
@@ -437,10 +437,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Security firms sell equipment, not outcomes: cloud cameras, CCTV, alarm subscriptions, now facial recognition, on the assumption that more surveillance means more safety. The data leaves the home, sits with a vendor and can be shared without the person deciding. Human protection is bouncers picked for size, or close protection that is costly, opaque and not bookable. Nobody measures whether it worked, and nobody says 'you don't need to buy anything'.",
-        "solution": "The person first states what they value and their limits: a Safety Preference Profile with hard constraints (no facial recognition, no interior cameras, no cloud video, no automatic police sharing). Each recommendation is the most proportionate effective intervention within those limits, trade-offs shown, never one opaque score; 'buy nothing' is valid. Protectors are chosen for judgment and calm, not intimidation, and matching explains why. Everyone sees only what the job needs.",
-        "mission": null,
-        "vision": null
+        "problem": "Security firms sell equipment and more surveillance, with data leaving your home; human protection is opaque and not bookable; nobody measures whether it worked.",
+        "solution": "A Safety Preference Profile with hard limits (no facial recognition, no interior cameras, no cloud video, no automatic police sharing); recommendations within those limits; protector booking with transparent ranking; an emergency page where your message stays on your phone until you send it; no police access to customers, incidents or locations.",
+        "mission": "Safety that respects your limits: the most proportionate protection, with the trade-offs shown and nothing sold that you do not need.",
+        "vision": "A protector service where the person protected is the customer and can reach their protector at any moment, with every promise written down."
       }
     }
   ]

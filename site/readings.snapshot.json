@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-11-12T13:11:28.906Z",
+  "generatedAt": "2026-11-15T12:12:15.603Z",
   "org": "bitbaum",
   "current": {
-    "date": "2026-11-12",
+    "date": "2026-11-15",
     "stars": 3,
     "forks": 1,
     "downloads": {
-      "lastMonth": 107541,
+      "lastMonth": 138022,
       "byPackage": {
-        "@bitbaum/design-tokens": 8689,
-        "@bitbaum/mail-kit": 12096,
-        "@bitbaum/accountkit": 14127,
-        "@bitbaum/ai-kit": 13466,
-        "@bitbaum/chatkit": 16119,
-        "@bitbaum/bip-kit": 397,
-        "@bitbaum/limitkit": 415,
-        "@bitbaum/whenkit": 5601,
-        "@bitbaum/chartkit": 5271,
-        "@bitbaum/listkit": 4075,
-        "@bitbaum/searchkit": 5238,
-        "ai-forms": 11405,
-        "@bitbaum/sitekit": 4805,
-        "@bitbaum/threadkit": 350,
-        "@bitbaum/geo-kit": 3486,
-        "@bitbaum/writingkit": 369,
-        "@bitbaum/speechkit": 843,
-        "@bitbaum/paykit": 789
+        "@bitbaum/design-tokens": 10996,
+        "@bitbaum/mail-kit": 14470,
+        "@bitbaum/accountkit": 17558,
+        "@bitbaum/ai-kit": 16610,
+        "@bitbaum/chatkit": 20818,
+        "@bitbaum/bip-kit": 2406,
+        "@bitbaum/limitkit": 1646,
+        "@bitbaum/whenkit": 6859,
+        "@bitbaum/chartkit": 6264,
+        "@bitbaum/listkit": 5212,
+        "@bitbaum/searchkit": 6451,
+        "ai-forms": 13575,
+        "@bitbaum/sitekit": 5449,
+        "@bitbaum/threadkit": 2507,
+        "@bitbaum/geo-kit": 4130,
+        "@bitbaum/writingkit": 833,
+        "@bitbaum/speechkit": 934,
+        "@bitbaum/paykit": 1304
       }
     },
     "clients": {
@@ -409,6 +409,33 @@
       "stars": 3,
       "forks": 1,
       "downloads": 107541,
+      "payingClients": 0,
+      "mrrChf": 0,
+      "originatorSharePaid": 0
+    },
+    {
+      "date": "2026-11-13",
+      "stars": 3,
+      "forks": 1,
+      "downloads": 111641,
+      "payingClients": 0,
+      "mrrChf": 0,
+      "originatorSharePaid": 0
+    },
+    {
+      "date": "2026-11-14",
+      "stars": 3,
+      "forks": 1,
+      "downloads": 128838,
+      "payingClients": 0,
+      "mrrChf": 0,
+      "originatorSharePaid": 0
+    },
+    {
+      "date": "2026-11-15",
+      "stars": 3,
+      "forks": 1,
+      "downloads": 138022,
       "payingClients": 0,
       "mrrChf": 0,
       "originatorSharePaid": 0
