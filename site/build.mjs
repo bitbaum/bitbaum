@@ -22,7 +22,7 @@
 //   node site/build.mjs --require-fresh  fail if any source must fall back to a snapshot
 //   node site/build.mjs --offline  build from the committed snapshots
 //   node site/build.mjs --check    exit 1 if site/dist/ is stale
-import { bodyHash, fingerprint } from "./fingerprint.mjs";
+import { bodyHash, fingerprint, mapHash } from "./fingerprint.mjs";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { MARK_HEADER, MARK_FAVICON } from "./brand-mark.mjs";
 import { loadPackageRecords } from "./package-records.mjs";
@@ -145,7 +145,7 @@ async function fetchOrSnapshot([url, file, what], name) {
       if (res.ok) {
         const text = await res.text();
         const json = JSON.parse(text);
-        if (name) sourceHashes[name] = bodyHash(text);
+        if (name) sourceHashes[name] = name === "map" ? mapHash(text) : bodyHash(text);
         writeFileSync(snapshot, JSON.stringify(json, null, 2) + "\n");
         return json;
       }
