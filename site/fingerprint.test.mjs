@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bodyHash, fingerprint } from "./fingerprint.mjs";
+import { bodyHash, fingerprint, mapHash } from "./fingerprint.mjs";
 
 // The same vector is in forge-ops test-bitbaum-follow.sh: if either side's
 // definition changes, one of the two tests fails instead of the forge
@@ -27,4 +27,14 @@ test("a changed source changes the fingerprint", () => {
 
 test("a build from a snapshot has no fingerprint, so the forge publishes a fresh one", () => {
   assert.equal(fingerprint({ ...hashes, origin: undefined }), null);
+});
+
+// Also in forge-ops test-bitbaum-follow.sh.
+const MAP = '{"generatedAt":"a","summary":{"projects":2,"inFlight":3},"projects":[{"slug":"x","now":{"openRuns":1},"name":"Zürich ü"}]}';
+
+test("the map's fingerprint ignores its live state, as the forge does", () => {
+  assert.equal(mapHash(MAP), "79b3c8d6727fbec17f62dc9732624341c6b7786a0d70fb754a7a3cd89965f0d6");
+  const busier = MAP.replace('"inFlight":3', '"inFlight":9').replace('"openRuns":1', '"openRuns":4');
+  assert.equal(mapHash(busier), mapHash(MAP), "an agent starting work is not new content");
+  assert.notEqual(mapHash(MAP.replace("Zürich", "Bern")), mapHash(MAP), "a changed project is");
 });

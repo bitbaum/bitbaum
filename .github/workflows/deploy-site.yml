@@ -128,8 +128,14 @@ jobs:
           BOX: ubuntu@${{ vars.HETZNER_IP }}
         run: |
           set -euo pipefail
-          diff=$(rsync -rlnc -i --delete --exclude=/sources.json --exclude=/.well-known/ \
+          diff=$(rsync -rlnc -i --delete --exclude=/sources.json --exclude=/.well-known/ --exclude=/map.json \
             -e "ssh -o BatchMode=yes" site/dist/ "$BOX:/opt/bitbaum/app/")
+          # map.json carries the time it was made, so it always differs: compare
+          # it without that (2026-12-15: two runs published for its clock alone).
+          if ! curl -fsS "https://bitbaum.orangecat.ch/map.json?compare=$GITHUB_RUN_ID" | jq -S 'del(.generatedAt)' \
+               | cmp -s - <(jq -S 'del(.generatedAt)' site/dist/map.json); then
+            diff="${diff:+$diff$'\n'}map.json"
+          fi
           if [ -z "$diff" ]; then
             echo "No page differs from the live site."
             echo "changed=false" >> "$GITHUB_OUTPUT"
