@@ -1594,6 +1594,10 @@ if (isMain) {
     if (!bundlesOnly) for (const entry of obsoletePackageDirs) console.error(`stale: dist/packages/${entry.name} — package no longer appears in the catalogue`);
     for (const [rel, html] of files) {
       if (bundlesOnly && !PACKAGE_BUILT(rel)) continue;
+      // What one build read, not output a second build can reproduce: two reads
+      // of Loki's map a minute apart can differ in parts no page shows
+      // (2026-12-15, it failed two publishes whose pages were identical).
+      if (rel === "sources.json") continue;
       const p = join(DIST, rel);
       if (!existsSync(p) || readFileSync(p, "utf8") !== html) {
         const why = rel === "chat.js" ? ` — not built from the installed @bitbaum/chatkit ${CHATKIT_VERSION()} (committed: ${(existsSync(p) ? readFileSync(p, "utf8").match(/@bitbaum\/chatkit (\S+)/)?.[1] : null) ?? "unstamped"})` : "";
