@@ -22,6 +22,7 @@
 //   node site/build.mjs --require-fresh  fail if any source must fall back to a snapshot
 //   node site/build.mjs --offline  build from the committed snapshots
 //   node site/build.mjs --check    exit 1 if site/dist/ is stale
+import { bodyHash, fingerprint } from "./fingerprint.mjs";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { MARK_HEADER, MARK_FAVICON } from "./brand-mark.mjs";
 import { loadPackageRecords } from "./package-records.mjs";
@@ -133,13 +134,18 @@ const BUILDER_SIGN_IN = "https://loki.orangecat.ch/studio/partner";
 
 const ARTICLES = "https://orangecat.ch/articles";
 
-async function fetchOrSnapshot([url, file, what]) {
+// The hash of each source as served, for dist/sources.json (fingerprint.mjs).
+// A source read from its snapshot has none, so its build has no fingerprint.
+const sourceHashes = {};
+async function fetchOrSnapshot([url, file, what], name) {
   const snapshot = join(here, file);
   if (!args.has("--offline")) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
       if (res.ok) {
-        const json = await res.json();
+        const text = await res.text();
+        const json = JSON.parse(text);
+        if (name) sourceHashes[name] = bodyHash(text);
         writeFileSync(snapshot, JSON.stringify(json, null, 2) + "\n");
         return json;
       }
@@ -1527,10 +1533,10 @@ if (isMain) {
   const bundlesOnly = args.has("--check-bundles");
   if (bundlesOnly) args.add("--check");
   if (args.has("--check")) args.add("--offline");
-  const map = await fetchOrSnapshot(SOURCES.map);
-  const packages = await fetchOrSnapshot(SOURCES.packages);
-  const origin = await fetchOrSnapshot(SOURCES.origin);
-  const readings = await fetchOrSnapshot(SOURCES.readings);
+  const map = await fetchOrSnapshot(SOURCES.map, "map");
+  const packages = await fetchOrSnapshot(SOURCES.packages, "packages");
+  const origin = await fetchOrSnapshot(SOURCES.origin, "origin");
+  const readings = await fetchOrSnapshot(SOURCES.readings, "readings");
   const cfg = JSON.parse(readFileSync(join(here, "overrides.json"), "utf8"));
   const hire = JSON.parse(readFileSync(join(here, "hire.json"), "utf8"));
   // Every shown venture's address, asked once (live.mjs). Offline and --check
@@ -1550,6 +1556,7 @@ if (isMain) {
     offline: args.has("--offline"), requireFresh: args.has("--require-fresh"),
   });
   const { all, files, castDoc: castMd } = render({ map, packages, origin, readings, cfg, hire, live, packageRecords });
+  files.set("sources.json", JSON.stringify({ fingerprint: fingerprint(sourceHashes) }) + "\n");
   for (const v of all) {
     if (v.stage !== v.stageTyped) console.warn(`${v.slug}: overrides.json says "${v.stageTyped}" but ${v.url} answers — shown as "${v.stage}". Correct its stage.`);
   }
