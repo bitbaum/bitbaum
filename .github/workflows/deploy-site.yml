@@ -17,15 +17,12 @@ on:
   # The site is a VIEW of Loki's fleet map, and a view rebuilt only on a push
   # here goes stale the moment a project changes there: on 2026-10-18 the work
   # page still called Diplodoctor "not built" hours after Loki knew it was a
-  # running beta, because nobody had pushed to this repo since. Every three
-  # hours the site rebuilds from the live sources; a run that changes no page
-  # stops before committing or publishing anything.
-  # schedule-ok: real work — the site is a view of the map, which changes
-  # without a push here (forge-ops README, "GitHub timers").
-  schedule:
-    - cron: "41 */3 * * *"
+  # running beta. No timer here: the forge compares the live sources with
+  # dist/sources.json every hour and sends `sources-changed` only when they
+  # differ (forge-ops bitbaum-follow.py). The 3-hourly timer it replaces found
+  # nothing in 6 of 8 runs, and GitHub had stopped firing it anyway.
   repository_dispatch:
-    types: [package-registry-updated]
+    types: [package-registry-updated, sources-changed]
 
 # One checked publication from main at a time. Generated snapshots are proposed
 # afterward through the shared first-party PR helper; no workflow pushes main.
@@ -73,28 +70,24 @@ jobs:
           node "$producer/scripts/ci/release-receipt.mjs" --public \
             --root "$GITHUB_WORKSPACE" --repo "$GITHUB_REPOSITORY" \
             --output "$RUNNER_TEMP/bitbaum-release.json"
-      # A timer run tests no new code (main was checked when it merged) and
-      # needs a browser only if a page changed, so it installs one after
-      # "Anything new?" below, and most timer runs end without either.
       - name: Read Playwright revision
         id: playwright
         run: node -p '"version=" + require("playwright/package.json").version' >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Chromium
-        if: github.event_name != 'schedule'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
-      - if: github.event_name != 'schedule'
-        run: pnpm exec playwright install chromium --with-deps
-      - if: github.event_name != 'schedule'
+      - run: pnpm exec playwright install chromium --with-deps
+      # A run started by new data tests no new code: main was checked when it merged.
+      - if: github.event_name != 'repository_dispatch'
         run: pnpm test
       # Every product page says its picture was "taken by a machine when this
       # site was built" — so take it. Until 2026-09-25 nothing did, and Solon's
       # shot was eleven days and a whole redesign stale. A site that fails to
       # load keeps its previous picture (shots.mjs logs FAILED and moves on).
       - name: Retake product screenshots
-        if: github.event_name != 'schedule'
+        if: github.event.action != 'sources-changed'
         run: node site/shots.mjs
       - name: Build from current fleet sources
         env:
@@ -103,46 +96,21 @@ jobs:
         run: node site/build.mjs --require-fresh
       - name: Package card release contract
         run: node site/check-published-packages.mjs < site/dist/packages/index.html
-      # map.json carries the time it was generated, so it differs on every
-      # run; every other file is deterministic. Nothing else changed means
-      # nothing to say, and a scheduled run ends here.
-      - name: Anything new to publish?
-        id: changed
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && git diff --quiet -- site/dist ':(exclude)site/dist/map.json'; then
-            echo "No page changed since the last build; nothing to publish."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Cache Playwright Chromium (timer run with changes)
-        if: github.event_name == 'schedule' && steps.changed.outputs.publish == 'true'
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
-      - if: github.event_name == 'schedule' && steps.changed.outputs.publish == 'true'
-        run: pnpm exec playwright install chromium --with-deps
       - name: Site check
-        if: steps.changed.outputs.publish == 'true'
         run: node site/build.mjs --check
       # No text below WCAG AA in light or dark, on phone or desktop. Light mode
       # once shipped captions at 2.2:1 on the warm sky and nobody saw it here.
       - name: Contrast gate (built dist)
-        if: steps.changed.outputs.publish == 'true'
         run: node site/check-contrast.mjs
       - name: Claims gate (built dist)
-        if: steps.changed.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node site/check-claims.mjs
       # Only the browser checks the fresher data can break; the pull request
       # ran all seven on this code (site/check-browser.sh says why).
       - name: Browser checks the data can break (local dist)
-        if: steps.changed.outputs.publish == 'true'
         run: bash site/check-browser.sh --data
       - name: Stage generator receipt after checked source refresh
-        if: steps.changed.outputs.publish == 'true'
         run: |
           set -euo pipefail
           # Only generated snapshots, pages and cast records may change during build.
@@ -153,7 +121,6 @@ jobs:
           mkdir -p site/dist/.well-known
           cp "$RUNNER_TEMP/bitbaum-release.json" site/dist/.well-known/fleet-release.json
       - name: Configure SSH
-        if: steps.changed.outputs.publish == 'true'
         env:
           HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
           HETZNER_IP: ${{ vars.HETZNER_IP }}
@@ -165,22 +132,19 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$HETZNER_IP" >> ~/.ssh/known_hosts
       - name: Publish and verify public pages
-        if: steps.changed.outputs.publish == 'true'
         env:
           BOX: ubuntu@${{ vars.HETZNER_IP }}
         run: bash site/publish.sh
       - name: Verify served generator package receipt
-        if: steps.changed.outputs.publish == 'true'
         run: |
           node "$RUNNER_TEMP/fleet-receipt-producer/scripts/ci/verify-live-release-receipt.mjs" \
             --url https://bitbaum.orangecat.ch/.well-known/fleet-release.json \
             --expected "$RUNNER_TEMP/bitbaum-release.json"
       - name: Hire form gate (live)
-        if: steps.changed.outputs.publish == 'true'
         run: node site/check-hire.mjs https://bitbaum.orangecat.ch
 
       - name: Load the verified first-party generated PR helper
-        if: steps.changed.outputs.publish == 'true' && env.HAS_FLEET_PAT == 'true'
+        if: env.HAS_FLEET_PAT == 'true'
         uses: actions/checkout@v7
         with:
           repository: bitbaum/fleet
@@ -190,7 +154,7 @@ jobs:
           sparse-checkout: scripts/ci/generated-pr.mjs
           sparse-checkout-cone-mode: false
       - name: Propose the checked published snapshots through normal PR gates
-        if: steps.changed.outputs.publish == 'true' && env.HAS_FLEET_PAT == 'true'
+        if: env.HAS_FLEET_PAT == 'true'
         env:
           GH_TOKEN: ${{ secrets.FLEET_PAT }}
         run: |
