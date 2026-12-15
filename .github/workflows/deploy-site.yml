@@ -116,8 +116,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FLEET_PACKAGES_SHA: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.packages_sha || '' }}
         run: node site/build.mjs --require-fresh
-      - name: Package card release contract
-        run: node site/check-published-packages.mjs < site/dist/packages/index.html
       # A sources-changed run (forge-ops bitbaum-follow.py) compares what it
       # built with what is served, file by file (rsync checksums, nothing sent).
       # The fingerprint also moves when the map changes in a way no page shows
@@ -156,6 +154,11 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
       - if: steps.live.outputs.changed == 'true'
         run: pnpm exec playwright install chromium --with-deps
+      # It opens a browser, so it comes after the comparison: a sources-changed
+      # run has none before it knows a page changed (2026-12-15: failed one).
+      - name: Package card release contract
+        if: steps.live.outputs.changed != 'false'
+        run: node site/check-published-packages.mjs < site/dist/packages/index.html
       - name: Site check
         if: steps.live.outputs.changed != 'false'
         run: node site/build.mjs --check
