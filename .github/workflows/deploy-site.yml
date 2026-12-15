@@ -73,16 +73,22 @@ jobs:
           node "$producer/scripts/ci/release-receipt.mjs" --public \
             --root "$GITHUB_WORKSPACE" --repo "$GITHUB_REPOSITORY" \
             --output "$RUNNER_TEMP/bitbaum-release.json"
+      # A timer run tests no new code (main was checked when it merged) and
+      # needs a browser only if a page changed, so it installs one after
+      # "Anything new?" below, and most timer runs end without either.
       - name: Read Playwright revision
         id: playwright
         run: node -p '"version=" + require("playwright/package.json").version' >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Chromium
+        if: github.event_name != 'schedule'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
-      - run: pnpm exec playwright install chromium --with-deps
-      - run: pnpm test
+      - if: github.event_name != 'schedule'
+        run: pnpm exec playwright install chromium --with-deps
+      - if: github.event_name != 'schedule'
+        run: pnpm test
       # Every product page says its picture was "taken by a machine when this
       # site was built" — so take it. Until 2026-09-25 nothing did, and Solon's
       # shot was eleven days and a whole redesign stale. A site that fails to
@@ -109,6 +115,14 @@ jobs:
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Cache Playwright Chromium (timer run with changes)
+        if: github.event_name == 'schedule' && steps.changed.outputs.publish == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright.outputs.version }}
+      - if: github.event_name == 'schedule' && steps.changed.outputs.publish == 'true'
+        run: pnpm exec playwright install chromium --with-deps
       - name: Site check
         if: steps.changed.outputs.publish == 'true'
         run: node site/build.mjs --check
@@ -122,22 +136,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node site/check-claims.mjs
-      - name: Theme gate against local dist
+      # Only the browser checks the fresher data can break; the pull request
+      # ran all seven on this code (site/check-browser.sh says why).
+      - name: Browser checks the data can break (local dist)
         if: steps.changed.outputs.publish == 'true'
-        run: |
-          python3 -m http.server 8731 --directory site/dist &
-          echo $! > /tmp/bitbaum-http.pid
-          sleep 1
-          failures=0
-          node site/check-theme.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-hire.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-studio.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-responsive.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-packages.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-cast.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-figures.mjs http://127.0.0.1:8731 || failures=1
-          [ "$failures" -eq 0 ]
-          kill "$(cat /tmp/bitbaum-http.pid)" || true
+        run: bash site/check-browser.sh --data
       - name: Stage generator receipt after checked source refresh
         if: steps.changed.outputs.publish == 'true'
         run: |
@@ -234,15 +237,4 @@ jobs:
         run: node site/check-published-packages.mjs < site/dist/packages/index.html
       - run: node site/build.mjs --offline --check
       - name: Verify studio journeys and mobile geometry
-        run: |
-          python3 -m http.server 8731 --directory site/dist &
-          sleep 1
-          failures=0
-          node site/check-theme.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-hire.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-studio.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-responsive.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-packages.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-cast.mjs http://127.0.0.1:8731 || failures=1
-          node site/check-figures.mjs http://127.0.0.1:8731 || failures=1
-          [ "$failures" -eq 0 ]
+        run: bash site/check-browser.sh

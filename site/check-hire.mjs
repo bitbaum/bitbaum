@@ -247,7 +247,10 @@ await p2.waitForSelector("#ask .ck-turn-answer .ck-md", { timeout: 5000 }).catch
 say((await p2.$$("#ask .ck-turn-answer .ck-md")).length >= 1, "a question gets an answer in place");
 // The small chat had the contact box's defect: the first answer left the box
 // to type in under the fold (2026-11-12). It shares the fix.
-await p2.waitForTimeout(400);
+// Wait for the box to come to rest rather than a fixed 400 ms: on a busy CI
+// machine the scroll had not finished in 400 ms and this failed a publish
+// whose page was fine (2026-12-15). Never on screen within 3 s still fails.
+await p2.waitForFunction((s) => { const r = document.querySelector(s)?.getBoundingClientRect(); return Boolean(r) && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }, "#ask .ck-input", { timeout: 3000 }).catch(() => {});
 say(await onScreen(p2, "#ask .ck-input"), "and the box to answer in is still on screen");
 await p2.fill("#ask .chat-handoff input", "someone@example.com");
 await p2.click("#ask .chat-handoff button[type=submit]");
