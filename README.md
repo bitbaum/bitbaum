@@ -53,7 +53,9 @@ node site/check-claims.mjs
 
 For offline development, `node site/build.mjs --offline` uses the committed
 source snapshots. `--check` compares generated output with `site/dist/`; it
-does not publish anything. Browser checks include:
+does not publish anything. `bash site/check-browser.sh` runs the seven
+browser checks of a built `site/dist` (what a pull request runs; a publish runs
+`--data`, the three the fleet data can break). Each also runs against the live site:
 
 ```sh
 node site/check-theme.mjs https://bitbaum.orangecat.ch
