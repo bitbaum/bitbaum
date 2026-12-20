@@ -26,7 +26,7 @@ AI-assisted solo builders run 3–15 projects with no dashboard: no cross-projec
 
 - Views: Control (dispatch + real-time SSE status), Terminal (live PTY per project), Loki chat, Activity timeline, Approvals queue, Projects, plus personal-OS surfaces (Today/People/Money/Goals/Habits)
 - Worktree-per-agent isolation; auto-merge shipping ("nobody merges by hand"); deploy reconciler
-- Fleet Runner desktop app = local executor; hosted execution mid-build (Phase 0 read-only live); multi-tenancy is Phase 3
+- Loki Desktop = local executor (Electron 43, owned `node-pty` terminals + native multi-tab browser); hosted cloud builders live; multi-tenancy active
 - 63+ published essays on architecture/execution (`/thoughts`)
 
 ---
@@ -38,7 +38,7 @@ AI-assisted solo builders run 3–15 projects with no dashboard: no cross-projec
 | Framework | Next.js 16 (App Router, Server Components, Server Actions), TypeScript strict |
 | Database | PostgreSQL 17 (self-hosted) + Drizzle ORM (schema = SSOT for types) |
 | Styling | Tailwind CSS 4 + shadcn/ui, dark-first, four-layer token architecture |
-| Local executor | Fleet Runner desktop app (Electron), zellij-driven PTYs |
+| Local executor | Loki Desktop (Electron 43), owned `node-pty` terminals |
 | Deployment | Self-hosted Hetzner behind Caddy; auto-merge + deploy reconciler |
 
 ---
