@@ -23,7 +23,7 @@ exactly where it is. Drop a map pin on the spot → photo + notes → name the
 person it is meant for and the date it should be opened. The physical capsule
 is deliberately **not** fleet work: agents build the digital half only.
 
-Kicked off 2026-08-04 through FleetCrown's own "Make it happen" hero. Milestone 1
+Kicked off 2026-08-04 through Loki's own "Make it happen" hero. Milestone 1
 (map pin + notes + photo + detail page) is merged as `c516c8b8`.
 
 _Zeitkastli_ is Swiss German for "little time box" — `Kästli`, the diminutive of
