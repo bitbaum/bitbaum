@@ -17,7 +17,10 @@ function publicIdentity(slug, identity) {
   return out;
 }
 
-function publicProject(p) {
+function publicProject(p, editorial) {
+  // The page prints the profile with the editorial override on top
+  // (build.mjs `ventures`); the map agents read must say the same words.
+  const identity = editorial && p.identity ? { ...p.identity, ...editorial } : (editorial ?? p.identity);
   return {
     slug: p.slug,
     name: p.name,
@@ -28,7 +31,7 @@ function publicProject(p) {
     owner: p.owner,
     since: p.since ?? null,
     urls: p.urls ?? {},
-    identity: publicIdentity(p.slug, p.identity),
+    identity: publicIdentity(p.slug, identity),
   };
 }
 
@@ -37,7 +40,7 @@ function publicProject(p) {
  * site shows are listed: the register may carry rows the site does not, and
  * map.json once published client work the pages never named.
  */
-export function publicMap(map, shown = null) {
+export function publicMap(map, shown = null, identities = {}) {
   return {
     generatedAt: map.generatedAt ?? null,
     thesis: map.thesis ?? null,
@@ -45,6 +48,6 @@ export function publicMap(map, shown = null) {
     summary: map.summary ?? null,
     projects: (map.projects ?? [])
       .filter((p) => !shown || shown.has(p.slug))
-      .map(publicProject),
+      .map((p) => publicProject(p, identities?.[p.slug]?.identity ?? null)),
   };
 }

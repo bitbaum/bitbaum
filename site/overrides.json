@@ -74,7 +74,7 @@
       "what": "Run your fleet. From anywhere.",
       "stage": "product",
       "pillar": "Execution",
-      "homeLine": "Direct a fleet of AI agents from anywhere. It built everything on this page.",
+      "homeLine": "Direct a fleet of AI agents from anywhere. The studio builds with it.",
       "tags": [
         "Infrastructure",
         "AI agents"
@@ -182,24 +182,24 @@
     },
     "surf-your-life": {
       "name": "Surf Your Life",
-      "what": "Burnout and long COVID, treated at the biology",
+      "what": "The site and intake of a burnout and long COVID programme",
       "stage": "product",
       "tags": [
         "Health"
       ],
       "order": 9,
-      "story": "A psychiatrist-led programme for burnout and long COVID that works from metabolic biology rather than symptom management. The programme site and its intake."
+      "story": "The site and the intake of a programme for burnout and long COVID. What the programme treats, how, and who leads it is said on its own pages, not here."
     },
     "botsmann": {
       "name": "Botsmann",
-      "what": "Private AI professionals",
+      "what": "AI specialists for law, health and research",
       "stage": "product",
       "tags": [
         "AI agents",
         "Knowledge"
       ],
       "order": 10,
-      "story": "Considered counsel from AI specialists in law, health, research and more \u2014 private by construction. Validating whether people want this, before building more of it."
+      "story": "AI models set up as specialists in law, health, research and more. Messages are answered by outside model providers. Validating whether people want this, before building more of it."
     },
     "sbb-fundbuero": {
       "name": "Nordbahn Fundb\u00fcro",
@@ -209,7 +209,11 @@
         "Public sector"
       ],
       "order": 1,
-      "story": "Report a lost item bound to the real journey from Swiss open transport data, so staff can look while the train is still moving. A concept on mock data \u2014 not affiliated with SBB, built to show them."
+      "story": "Report a lost item bound to the real journey from Swiss open transport data, so staff can look while the train is still moving. A concept on mock data \u2014 not affiliated with SBB, built to show them.",
+      "identity": {
+        "problem": "The assumption this concept tests: a lost item is usually reported after the journey, when the train has moved on, and a report that reached staff on board would find more. No recovery figures are cited; the concept runs on mock data.",
+        "solution": "A passenger reports the item while still on the train; the report is bound to that journey, and on the mock data staff on board see it at once."
+      }
     },
     "heidi": {
       "name": "Heidi",
@@ -250,7 +254,7 @@
         "Knowledge"
       ],
       "order": 12,
-      "story": "Say what is happening, or bring the letter: Causius finds the rules, keeps your deadlines and drafts the reply, on a sealed case file, and nothing leaves without you. Check a letter with no account. Legal assistants help with procedure and filing; licensed lawyers advise and represent where the law reserves the work for them. It never tells anyone to sue."
+      "story": "Say what is happening, or bring the letter: Causius finds the rules, keeps your deadlines and drafts the reply, on a sealed case file, and nothing leaves without you. Check a letter with no account. Legal assistants help with procedure and filing; licensed lawyers advise and represent where the law reserves the work for them; nobody is listed yet. It never tells anyone to sue."
     },
     "skif": {
       "name": "Skif",

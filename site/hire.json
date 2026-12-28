@@ -17,8 +17,8 @@
         "what": "Loki, the studio's assistant, may ask a question or two straight away so the brief is complete. The request lands in the same system the work is run from, and a person at the studio reads everything you wrote. What happens next shows on your private link."
       },
       {
-        "title": "It goes to us, nowhere else",
-        "what": "Stored on our own server in Germany — the infrastructure that runs everything on this site. No CRM, no tracker, no analytics profile, no third party."
+        "title": "Where your words go",
+        "what": "Stored on the studio's server at Hetzner in Germany, the one that serves this site. To form its questions, Loki sends what you write or attach to an AI model provider, and what you speak to one for transcription. An excerpt reaches the studio as a Telegram message and a push notification. No CRM, no tracker, no analytics profile."
       },
       {
         "title": "Leave whenever",

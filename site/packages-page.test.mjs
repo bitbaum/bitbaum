@@ -83,6 +83,16 @@ test("publicMap strips changelog and rewrites solo-founder mission", () => {
   assert.doesNotMatch(out.projects[0].identity.mission, /solo-founder/);
 });
 
+test("publicMap says what the page says where an editorial identity overrides the profile", () => {
+  const map = { projects: [
+    { slug: "a", identity: { problem: "an unsourced figure", vision: "kept" } },
+    { slug: "b", identity: { problem: "untouched" } },
+  ] };
+  const out = publicMap(map, null, { a: { identity: { problem: "the assumption, said as one" } } });
+  assert.deepEqual(out.projects[0].identity, { problem: "the assumption, said as one", vision: "kept" });
+  assert.deepEqual(out.projects[1].identity, { problem: "untouched" });
+});
+
 test("package reference renders pinned docs and real changes without claiming deployed adoption", () => {
   const commit = "a".repeat(40);
   const records = {

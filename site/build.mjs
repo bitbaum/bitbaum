@@ -748,7 +748,7 @@ const CHAT_SCRIPT = `  <script>
 function buildYourselfBand(all, hire, { heading = true } = {}) {
   const by = new Map(all.map((v) => [v.slug, v]));
   const paths = [
-    ["loki", "Build it", "Describe what you want; a fleet of AI agents builds, tests and ships it, and you approve what goes live. The system that built everything on this site."],
+    ["loki", "Build it", "Describe what you want; a fleet of AI agents builds, tests and ships it, and you approve what goes live. The system the studio builds with."],
     ["orangecat", "Earn from it", "Sell it and get paid: pay links, services and backing, settled in Bitcoin straight to your wallet. Nobody holds your money but you."],
     ["solon", "Decide it together", "Run it with others: proposals and one-click votes for a team, a co-op or a community, with a record everyone can see."],
   ].filter(([slug]) => by.get(slug)?.url);
@@ -817,7 +817,7 @@ export function homePage(all, packages, cfg, origin, readings, hire) {
         <span class="kicker quiet">How the work gets done</span>
         <h2 class="headline-caps section-title">Execution, end to end.</h2>
         <ol class="steps">
-          <li><span class="path-n">01</span><span class="step-title">From idea to a running service</span><p>Product, design, engineering and operations in one place: what to build, building it, and keeping it up, monitored and backed up afterwards. One team owns the whole path, so nothing is lost between hand-offs.</p></li>
+          <li><span class="path-n">01</span><span class="step-title">From idea to a running service</span><p>Product, design, engineering and operations in one place: what to build, building it, and keeping it up, monitored and backed up afterwards. One studio owns the whole path, so nothing is lost between hand-offs.</p></li>
           <li><span class="path-n">02</span><span class="step-title">Built on shared parts</span><p>Sign-in, chat, search, mail and design are ${pkgCount} open packages, used across ${adopterRepos.size} repositories. Each is written once and fixed once, so a new product starts from parts that already work in production instead of from nothing. <a class="textlink" href="/packages/">The packages ${ARROW}</a></p></li>
           <li><span class="path-n">03</span><span class="step-title">Your hands on the same system</span><p>Loki is the system the studio builds with, open to anyone. Do the work yourself, bring in an approved builder, or hand it to the studio. Every way ends with something you own and can keep running.</p></li>
         </ol>
@@ -1254,7 +1254,10 @@ ${contact ? `    <section class="section" id="ask">
   return shell({ title: `${v.name} — ${v.what}`, description: v.story || v.what, path: `/${v.slug}/`, body, image: v.shot ? `/shots/${v.slug}.jpg` : undefined, script: contact ? CHAT_SCRIPT : undefined });
 }
 
-export function studioPage() {
+export function studioPage(origin) {
+  // The register lists public repositories only and carries the day it was
+  // written; the page says both, so "every" is never wider than the list.
+  const originDay = origin?.generatedAt ? new Date(origin.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null;
   const pillars = [
     ["/orangecat/", "Earn", "OrangeCat", "Payment links and Bitcoin settlement: turn who you are into income."],
     ["/loki/", "Build", "Loki", "Say what you want; a fleet of AI agents builds, tests and ships it, and you review what goes live."],
@@ -1268,7 +1271,7 @@ export function studioPage() {
     // means nothing to a visitor without its context, and each one had to be
     // re-checked by the claims gate on every build. The registers keep the
     // numbers; the page says what they prove and where to read them.
-    ["Proven origin", `Every repository is stamped in the public <a href="https://github.com/bitbaum/fleet/blob/main/registers/origin.json">origin register</a>, its proof anchored in Bitcoin, and <a href="https://archive.softwareheritage.org/">Software Heritage</a> keeps archived copies.`],
+    ["Proven origin", `Every public repository is stamped in the <a href="https://github.com/bitbaum/fleet/blob/main/registers/origin.json">origin register</a>${originDay ? ` (written ${originDay})` : ""}, its proof anchored in Bitcoin, and <a href="https://archive.softwareheritage.org/">Software Heritage</a> keeps archived copies.`],
     ["Readings, not forecasts", `Downloads, stars and income are recorded as dated readings in <a href="https://github.com/bitbaum/fleet/blob/main/registers/readings.json">Fleet's readings register</a>, our own CI installs included, and nothing here projects them forward.`],
     ["Zürich, hired by the day", `Fixed-price builds, and senior engineering by the day. Rates and the waitlist are on the <a href="${HIRE}">hire page</a>; the code is on <a href="${GITHUB}">GitHub</a>.`],
   ].map(([h, t]) => `          <div class="depth-block"><span class="label">${h}</span><p>${t}</p></div>`).join("\n");
@@ -1497,7 +1500,7 @@ export function render({ map, packages, origin, readings, cfg, hire, live = {}, 
   }
   const shown = shownPackages(packages, cfg);
   for (const p of shown) files.set(`packages/${p.slug}/index.html`, packagePage(p, cfg, all, shown, packageRecords.entries?.[p.slug]));
-  files.set("studio/index.html", studioPage());
+  files.set("studio/index.html", studioPage(origin));
   files.set("hire/index.html", hirePage(all, hire));
   const commissioningOffer = hire.offers.find((o) => o.id === hire.commissioningOffer);
   if (!commissioningOffer) throw new Error("hire.commissioningOffer must name a published offer");
@@ -1507,7 +1510,7 @@ export function render({ map, packages, origin, readings, cfg, hire, live = {}, 
   // request resembles without ever stating a price that is not here.
   files.set("commission.json", JSON.stringify({ version: 1, origin: SITE, availability: hire.availability, offer: commissioningOffer, offers: hire.offers, feedbackToken: LOKI_FEEDBACK.token, course: COURSE }, null, 2) + "\n");
   for (const v of all) files.set(`${v.slug}/index.html`, venturePage(v, all, cfg, hire?.contact?.email));
-  files.set("map.json", JSON.stringify(publicMap(map, new Set(all.map((v) => v.slug))), null, 2) + "\n");
+  files.set("map.json", JSON.stringify(publicMap(map, new Set(all.map((v) => v.slug)), cfg.overrides ?? {}), null, 2) + "\n");
   // Every public page the build writes is in the sitemap, because the sitemap
   // is derived from the same map of files — a page cannot exist and be
   // missing. The unlisted ones are left out on purpose.
