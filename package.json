@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node site/build.mjs",
     "check": "node site/build.mjs --check",
+    "after-floor-bump": "node site/build.mjs --offline",
     "test": "node --test site/*.test.mjs",
     "publish:site": "bash site/publish.sh",
     "check:claims": "node site/check-claims.mjs",
