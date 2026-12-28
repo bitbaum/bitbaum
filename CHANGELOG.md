@@ -2,6 +2,19 @@
 
 Completed changes are recorded here; unfinished work stays in [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-28 — The pages say only what is true
+
+A reader went through every public sentence and asked what shows it. These did not hold, and now say what the code does.
+
+- `/hire/` said of a waitlist request "It goes to us, nowhere else" and "no third party". The words are stored on the studio's server (Hetzner, Falkenstein, Germany, as [Loki's server watch script](https://github.com/bitbaum/loki/blob/main/scripts/hetzner/hcloud-availability.sh) names it), and they also go out: Loki sends them to an AI model provider to form its questions, speech to one for transcription, and an excerpt reaches the studio as a Telegram message and a push notification. The card is now headed "Where your words go" and says all of that.
+- The home page and `/hire/` said Loki "built everything on this page". They say "The studio builds with it."
+- "One team owns the whole path" on the home page reads "One studio": the pages do not say how many people the studio is.
+- `/studio/` said "Every repository is stamped". The origin register lists public repositories only, so it says "Every public repository", with the day the register was written, read from the register.
+- `/surf-your-life/` described a treatment and the profession of the person leading it. The studio built the site and the intake; the page says that and leaves the programme's claims to the programme's own pages.
+- `/sbb-fundbuero/` stated as fact that lost and found in Swiss public transport "has a low recovery rate", with no source. The page calls it the assumption the concept tests and says no figures are cited. `map.json` now carries the same editorial words as the page where a profile is overridden (`site/public-map.mjs`, with a test).
+- `/botsmann/` said "Private AI professionals … private by construction". Messages are answered by outside model providers, and the page says so.
+- `/causius/` now says nobody is listed in its directory yet, as `/diplodoctor/` already did.
+
 ## 2026-11-15 — The site's chat runs chatkit 0.44
 
 - `@bitbaum/chatkit` goes from 0.22 to 0.44 (`^0.44.0`), and `site/dist/chat.js` is rebuilt from it. The chat on the home page, every project page and `/hire/` gets the package's later fixes, among them the microphone and Improve respecting a box's length limit (0.28.1) and the box keeping one shape inside the site's own styles (0.39.1, 0.40.1). The changelog from 0.22 to 0.44 lists nothing that breaks for this site, and its code did not change. There is no other box on the site where a person writes prose: the remaining fields are the email field for a person's reply and two search boxes.
