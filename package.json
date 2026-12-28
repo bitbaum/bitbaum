@@ -22,10 +22,10 @@
     "check:figures": "node site/check-figures.mjs"
   },
   "dependencies": {
-    "@bitbaum/bip-kit": "^0.15.0",
-    "@bitbaum/chatkit": "^0.67.1",
+    "@bitbaum/bip-kit": "^0.18.0",
+    "@bitbaum/chatkit": "^0.71.0",
     "@bitbaum/design-tokens": "1.9.2",
-    "@bitbaum/searchkit": "^0.2.4",
+    "@bitbaum/searchkit": "^0.2.5",
     "listkit": "npm:@bitbaum/listkit@^0.2.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
