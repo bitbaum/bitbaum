@@ -85,10 +85,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Laws and official routes are hard to find and read, and a person with a real problem does not know which body to approach or how.",
-        "solution": "A law library with article pages and Ask the law; proposed changes and decisions; institution profiles with official routes and source links; a filing flow that prepares a draft for the person to review and send. Voice capture and drafts in DE, EN, FR, IT, RU and ES. Prepare-only: Solon never sends on a person's behalf.",
+        "problem": "Groups decide things all the time — boards, villages, associations, co-ops — mostly in meetings nobody minutes and spreadsheets nobody trusts. Afterwards nobody can show who decided what, under which rules, or whether it was carried out.",
+        "solution": "Anyone with a seat puts a question on the record in plain words; members vote with one click under rules the group chose; the result is published with every vote behind it, so everyone can hold the people carrying it out to it.",
         "mission": "Make the law readable, and open to change, for the people it applies to.",
-        "vision": "Anyone can find the rule that applies, see what it says in plain words, and prepare a proposal or filing to the right body in their own language, with the evidence next to it."
+        "vision": "Any group, at any size, from anywhere, governing itself the way Glarus has for centuries: everyone hears the question, everyone sees the vote, everyone knows the result."
       }
     },
     {
@@ -371,8 +371,8 @@
         "solon": null
       },
       "identity": {
-        "problem": "The current lost and found process in Swiss public transport has a low recovery rate due to the time delay between reporting a lost item and the train staff receiving the notification",
-        "solution": "A real-time platform that allows passengers to report lost items and train staff to receive notifications while the item is still on board, increasing the recovery rate",
+        "problem": "The assumption this concept tests: a lost item is usually reported after the journey, when the train has moved on, and a report that reached staff on board would find more. No recovery figures are cited; the concept runs on mock data.",
+        "solution": "A passenger reports the item while still on the train; the report is bound to that journey, and on the mock data staff on board see it at once.",
         "mission": "To increase the recovery rate of lost items in Swiss public transport by providing a real-time platform for passengers to report lost items and for train staff to receive notifications.",
         "vision": "To become the standard solution for lost and found in Swiss public transport, making it easier for passengers to recover their lost items and reducing the workload for train staff."
       }
@@ -393,10 +393,10 @@
         "solon": null
       },
       "identity": {
-        "problem": "Readers cannot tell who is speaking or what a claim rests on, and ordinary people have no easy, safe way to publish their own account with evidence.",
-        "solution": "Examine: paste an article, a PDF or a link and get an inventory of who speaks, what is claimed and by whom, and the techniques used. Voices, Method and Journal pages. Planned: Write mode with guardrails (what I know vs what I was told, source documents with redaction, a pre-publish check for naming people and ongoing proceedings), and endings that route to Solon for complaints or proposals.",
+        "problem": "An article mixes reporting, quotation and argument. Who is speaking, which figures have a source and which step the conclusion rests on are hard to see from the text alone.",
+        "solution": "Two model passes and one check in code: an inventory of the voices, claims and figures, then an assessment against a published catalogue of writing techniques. Every passage the model cites is searched for in the text and dropped if it is not there. It never applies political labels in its own voice, and it says plainly that a model's reading is not a fact-check.",
         "mission": "Make it easy to read the news critically and to publish your own account with its evidence.",
-        "vision": "Citizen journalism that is simple to write and post, where every claim shows its source and every score can be explained and reproduced."
+        "vision": "One page per article to read it, ask about it, check it and answer it, including pieces people write on BiasLens themselves."
       }
     },
     {
